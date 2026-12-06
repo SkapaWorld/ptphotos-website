@@ -55,6 +55,7 @@
   .row output{width:38px;text-align:right;font-size:12px;color:var(--dim)}
   input[type=color]{width:38px;height:28px;border:1px solid var(--line);border-radius:7px;background:none;padding:0;cursor:pointer}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip.mine{border-color:var(--accent)}.chip.mine i{font-style:normal;margin-left:7px;opacity:.6;padding:0 2px}.chip.mine i:hover{opacity:1}
   .chip{font-family:var(--silk);font-size:11.5px;text-transform:uppercase;padding:6px 9px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--panel)}
   .chip.on{border-color:var(--accent);color:var(--accent)}
   .arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:210px;overflow:auto;padding-right:2px}
@@ -221,6 +222,7 @@
       <label class="chk"><input type="checkbox" id="cut"> Cut out the art's background</label>
       <h3>Placement</h3>
       <div class="chips" id="places"></div>
+      <div style="display:flex;gap:8px;margin:8px 0 2px;align-items:center"><button id="spotSave" disabled title="Remember where this logo sits now, so it lands here again on this garment">★ Save this spot</button><span class="note" style="margin:0">The logo returns here whenever you pick it on this garment.</span></div>
       <div class="row prod"><label>Width</label><input type="number" id="win" min="0.25" max="40" step="0.25"><span class="note" style="margin:0">inches wide</span></div>
       <div class="note prod" id="inNote" style="margin:0 0 6px"></div>
       <div class="row"><label>Size</label><input type="range" id="size" min="4" max="70" value="16"><output id="sizeO"></output></div>
@@ -498,6 +500,10 @@ const BUILTIN=[{id:'buttonup',cloth:'poplin',name:'Button-up shirt',sub:'long sl
   {id:'posh',cloth:'tricot',name:'Track jacket',sub:'zip-up · colour block',icon:'🧥',len:27,url:'merch/models/posh.json',pieces:[['white','Main panels',1],['navy','Contrast panels, collar & cuffs'],['hem','Hem band'],['tape','Zipper tape'],['zip','Zipper pull']]}];
 const PATIMG=[{key:'merch/patterns/s-pattern-skapa.png',name:'SKAPA S'}];
 const places=()=>((garments().find(g=>g.id===S.gar)||{}).places||PLACES)[S.side];
+/* My spots: placements you saved, per garment and side. A spot saved with a logo also becomes that logo's home on that garment. */
+let SPOTS={};try{SPOTS=JSON.parse(localStorage.getItem('merch2.spots')||'{}')}catch(e){}
+const spotKey=()=>S.gar+'|'+S.side,mySpots=()=>SPOTS[spotKey()]||[],saveSpots=()=>{try{localStorage.setItem('merch2.spots',JSON.stringify(SPOTS))}catch(e){}};
+const homeSpot=key=>mySpots().find(q=>q.art===key);
 const S={gar:'buttonup',side:'front',color:'#ffffff',orig:false,cut:false,pre:{},prints:{front:null,back:null},pat:{type:'none',c2:'#111114',scale:45,rot:0,key:null,cut:false,name:'',img:null,imgName:'',recolor:false}};
 const PATS=[['none','None'],['stripes','Stripes'],['pin','Pinstripe'],['plaid','Plaid'],['check','Checker'],['dots','Dots'],['camo','Camo'],['tiedye','Tie-dye'],['logo','Logo repeat']];
 const ART=new Map(),UPL=new Map();let BRAND=[],CUSTOM=[],DESIGNS=[],hist=[],fut=[];S.layouts={};S.len={};S.parts={collar:null,cuff:null,placket:null};
@@ -614,7 +620,7 @@ function ui(){const p=cur();
   document.querySelectorAll('#side span').forEach(e=>e.classList.toggle('on',e.dataset.s===S.side));$('sideLbl').textContent='· '+S.side;
   $('cur').innerHTML=p?`<div class="th" style="background-image:url('${p.thumb||p.key}')"></div><div><b>${(p.name||'Your art').replace(/</g,'&lt;')}</b><div class="e">${FIN[p.fin||0]} on the ${S.side}</div></div>`:`<div class="e">No logo on the ${S.side} yet. Pick one below or upload your own.</div>`;
   $('rm').disabled=!p;$('cut').checked=p?!!p.cut:S.cut;renderArts();
-  $('places').innerHTML=places().map(([n],i)=>`<span class="chip ${p&&p.place===n?'on':''}" data-p="${i}">${n}</span>`).join('');
+  $('places').innerHTML=places().map(([n],i)=>`<span class="chip ${p&&p.place===n?'on':''}" data-p="${i}">${n}</span>`).join('')+mySpots().map((q,i)=>`<span class="chip mine ${p&&p.place===q.name?'on':''}" data-m="${i}" title="${q.art?'Home spot for this logo on this garment':'Your saved spot'}">★ ${q.name.replace(/</g,'&lt;')}<i data-x="${i}" title="Forget this spot">×</i></span>`).join('');$('spotSave').disabled=!p;
   for(const id of ['size','px','py','rot'])$(id).disabled=!p;
   if(p){$('size').value=Math.round(p.size*100);$('px').value=Math.round(p.cx*100);$('py').value=Math.round(p.cy*100);$('rot').value=p.rot}
   $('embBox').hidden=!(p&&p.fin===1);if(p&&p.fin===1&&p.emb){$('embK').value=p.emb.k;$('embKO').textContent=p.emb.th.length;
@@ -634,7 +640,7 @@ const snapS=()=>JSON.stringify({color:S.color,orig:S.orig,prints:S.prints,side:S
 let lastPush=0;function push(soft){const now=performance.now();if(soft&&now-lastPush<700){lastPush=now;return}lastPush=now;hist.push(snapS());if(hist.length>60)hist.shift();fut=[]}
 async function restore(j){const o=JSON.parse(j);S.color=o.color;S.orig=o.orig;S.prints=o.prints;S.side=o.side;if(o.pat)S.pat=o.pat;if(o.parts)S.parts=o.parts;await syncArt();ui();View.face(S.side);setViewBtn(S.side)}
 async function setArt(key,name,thumb){push();const old=cur(),pl=places()[0];
-  S.prints[S.side]=Object.assign({key,name,thumb,cut:S.cut,fin:old?old.fin:0,rot:old?old.rot:0},old?{cx:old.cx,cy:old.cy,size:old.size,place:old.place}:{...pl[1],place:pl[0]});
+  S.prints[S.side]=Object.assign({key,name,thumb,cut:S.cut,fin:old?old.fin:0,rot:old?old.rot:0},(h=>h?{cx:h.cx,cy:h.cy,size:h.size,rot:h.rot||0,place:h.name}:old?{cx:old.cx,cy:old.cy,size:old.size,place:old.place}:{...pl[1],place:pl[0]})(homeSpot(key)));
   await syncArt();ui();View.face(S.side);setViewBtn(S.side)}
 function setMove(on){View.V.move=on;$('moveBtn').classList.toggle('go',on);$('gl').classList.toggle('mv',on);$('hint').textContent=on?'drag the logo to move it · press Move logo again when done':'drag to turn · scroll to zoom · drag a logo to move it'}
 function setViewBtn(v){document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
@@ -664,7 +670,13 @@ $('arts').onclick=e=>{const a=e.target.closest('[data-a]');if(a)setArt(a.dataset
 $('artIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const url=URL.createObjectURL(f);UPL.set(url,f);await setArt(url,f.name.replace(/\.[^.]+$/,''),url)}catch(er){toast(er.message)}};
 $('rm').onclick=()=>{if(!cur())return;push();S.prints[S.side]=null;syncArt().then(ui);toast('Logo removed from the '+S.side)};
 $('cut').onchange=async e=>{S.cut=e.target.checked;const p=cur();if(p){push();p.cut=S.cut;await syncArt()}ui()};
-$('places').onclick=e=>{const i=e.target.dataset.p,p=cur();if(i==null)return;if(!p){toast('Pick a logo first');return}push();const [n,v]=places()[+i];Object.assign(p,v,{place:n});apply();ui();View.face(S.side);setViewBtn(S.side)};
+$('spotSave').onclick=()=>{const p=cur();if(!p)return;const base=(p.name||'My spot').replace(/\.[a-z0-9]+$/i,'').slice(0,22),name=(prompt('Name this spot',p.place&&!places().some(([n])=>n===p.place)?p.place:base)||'').trim();if(!name)return;
+  const L=SPOTS[spotKey()]=mySpots().filter(q=>q.name!==name&&q.art!==p.key);L.push({name,cx:p.cx,cy:p.cy,size:p.size,rot:p.rot||0,art:p.key&&!/^blob:/.test(p.key)?p.key:undefined});p.place=name;saveSpots();ui();toast(`Saved "${name}" for this garment's ${S.side}`)};
+$('places').onclick=e=>{const p=cur();
+  if(e.target.dataset.x!=null){const L=mySpots(),q=L[+e.target.dataset.x];if(q&&confirm(`Forget the saved spot "${q.name}"?`)){L.splice(+e.target.dataset.x,1);saveSpots();ui()}return}
+  const mi=(e.target.closest('[data-m]')||{dataset:{}}).dataset.m;
+  if(mi!=null){if(!p){toast('Pick a logo first');return}push();const q=mySpots()[+mi];Object.assign(p,{cx:q.cx,cy:q.cy,size:q.size,rot:q.rot||0,place:q.name});apply();ui();View.face(S.side);setViewBtn(S.side);if(p.fin===1)reStitch();return}
+  const i=e.target.dataset.p;if(i==null)return;if(!p){toast('Pick a logo first');return}push();const [n,v]=places()[+i];Object.assign(p,v,{place:n});apply();ui();View.face(S.side);setViewBtn(S.side)};
 for(const [id,fn] of [['size',(p,v)=>{p.size=v/100;if(p.fin===1)reStitch()}],['px',(p,v)=>{p.cx=v/100;p.place=null}],['py',(p,v)=>{p.cy=v/100;p.place=null}],['rot',(p,v)=>{p.rot=v}]])$(id).oninput=e=>{const p=cur();if(!p)return;push(true);fn(p,+e.target.value);apply();ui()};
 $('fin').onclick=async e=>{const f=e.target.dataset.f,p=cur();if(f==null)return;if(!p){toast('Pick a logo first');return}push();p.fin=+f;await syncArt();ui()};
 $('embK').oninput=e=>{const p=cur();if(!p||!p.emb)return;push(true);p.emb.k=+e.target.value;p.emb.key='';$('embKO').textContent=e.target.value;reStitch()};
