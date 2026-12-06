@@ -255,7 +255,8 @@
     #levels,#gameui,#animate{grid-template-columns:220px minmax(0,1fr) 260px}}
   @media(max-width:860px){main{grid-template-columns:170px minmax(0,1fr) 230px}main.noL{grid-template-columns:minmax(0,1fr) 230px}main.noR{grid-template-columns:170px minmax(0,1fr)}
     main>aside.left .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}}
-  .mtabs{display:none}.mjump{display:none}#mmore{display:none}
+  .mtabs{display:none}.mjump{display:none}#mmore{display:none}#mfullBtn{display:none}
+  .quick{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}.quick span{width:20px;height:20px;border-radius:6px;border:1px solid #ffffff2e;cursor:pointer}.quick span.on{outline:2px solid var(--accent);outline-offset:1px}
   /* phone: art on top, one panel below, switched with the bar at the bottom */
   @media(max-width:700px){
     html,body{font-size:15px;overscroll-behavior:none}body{padding:0}
@@ -290,6 +291,20 @@
     .mtabs span.on{color:#000;background:var(--accent)}
     .stage{grid-template-columns:1fr 1fr;gap:8px}#work .stage canvas{height:auto!important;width:auto!important;max-width:100%;max-height:26vh}
     .empty .big{font-size:26px}.empty img{max-height:60px}
+    /* big sprite: one large outfit view, and a button to give it the whole screen */
+    #center{flex-basis:56vh;flex-basis:56dvh;position:relative}body[data-mtab=r] #center{flex-basis:47vh;flex-basis:47dvh}
+    #work:not([data-view=compare]):not([data-view=original]):not([data-view=sheet]) .stage{grid-template-columns:minmax(0,1fr)!important}
+    #work:not([data-view=compare]):not([data-view=original]):not([data-view=sheet]) .stage .box:first-child,#work:not([data-view=compare]):not([data-view=original]):not([data-view=sheet]) .sheetview{display:none}
+    #work .stage .box{padding:8px}#work .stage .box .lbl{margin-bottom:4px}#work .checker{min-height:0}
+    #work .stage canvas{height:46vh!important;height:46dvh!important;width:auto!important;max-width:100%;max-height:none!important}
+    body[data-mtab=r] #work .stage canvas{height:37vh!important;height:37dvh!important}
+    body.mmore #work .stage canvas{height:30vh!important;height:30dvh!important}
+    #mfullBtn{display:block;position:absolute;right:16px;top:16px;z-index:4;padding:9px 12px;font-size:14px;background:#000a;border-radius:12px}
+    body.mfull main>aside,body.mfull .mtabs,body.mfull nav.tabs{display:none!important}body.mfull #center{flex:1 1 0}
+    body.mfull #work .stage canvas{height:74vh!important;height:74dvh!important}
+    /* fast colours: one tap on a swatch recolours the part */
+    .quick{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -4px 2px;padding:2px 4px 6px}.quick span{flex:none;width:38px;height:38px;border-radius:10px}
+    #groups .swatches,#partsNote{display:none}#groups .group{padding:10px 12px;margin-bottom:8px}
     button,.btn{padding:10px 13px}#toast{bottom:70px;max-width:92vw;white-space:normal;text-align:center;border-radius:14px}
   }
 </style>
@@ -436,6 +451,7 @@
         <img src="models/brand/b17-skapa-tag.png" alt="SKAPA"><div class="big">PICK A <span>SPRITE</span></div>
         <div class="muted">Pick a model from the menu on the left, or click <b>Link sprites folder</b><br>to add more SKAPA sprite PNGs. Nothing is changed in the originals.</div>
       </div>
+      <button id="mfullBtn" title="Sprite full screen">⤢</button>
       <div id="work" hidden>
         <div class="viewrow"><span class="tag">Show</span><div class="gmseg" id="viewSeg" style="margin:0;flex:1;max-width:520px"><span data-v="all">Everything</span><span data-v="compare">Before / after</span><span data-v="outfit">Outfit only</span><span data-v="original">Original</span><span data-v="sheet">Full sheet</span></div></div>
         <div id="famStrip" hidden></div>
@@ -833,6 +849,7 @@ function renderRight(){
     return `<div class="group"><div class="top"><span class="name">${g.name}</span>
       <input type="color" data-g="${gi}" value="${g.pick&&o.swaps[g.colors[0]]?g.pick:cur}">
       <button class="small" data-greset="${gi}">reset</button><button class="small" data-gdel="${gi}">×</button></div>
+      <div class="quick">${QUICK.map(q=>`<span data-gq="${gi}" data-col="${q}" style="background:${q}" class="${(g.pick||'').toLowerCase()===q&&o.swaps[g.colors[0]]?'on':''}"></span>`).join('')}</div>
       <div class="swatches">${g.colors.map(h=>sw(h,o)).join('')}</div></div>`}).join('')
     :`<div class="muted">No parts set up for ${c} yet. Select swatches below and make a part (e.g. Shirt).</div>`;
   const f=Object.assign({},FX0,o.fx||{});$('fxH').value=f.h;$('fxS').value=f.s;$('fxB').value=f.b;$('fxA').value=f.ta;$('fxT').value=f.tint;
@@ -944,6 +961,7 @@ $('addOutfit').onclick=()=>{const c=S.cur?.scope;if(!c)return;const n=$('newOutf
   S.outfits[c].push({name:n,swaps:{...outfit(c).swaps},board:outfit(c).board?{...outfit(c).board}:undefined,fx:outfit(c).fx?{...outfit(c).fx}:undefined});S.active[c]=S.outfits[c].length-1;$('newOutfit').value='';save();renderRight();draw();
   toast(`Saved "${n}" — keep tweaking, changes save to it`)};
 $('resetOutfit').onclick=()=>{const o=outfit(S.cur.scope);if(S.active[S.cur.scope]===0){toast('Original stays original');return}o.swaps={};delete o.board;delete o.fx;save();renderRight();draw()};
+const QUICK=['#111114','#f4f4ec','#8d8f96','#ef4650','#ff7a1a','#ffc531','#2fd651','#17963a','#7fd6ff','#2a6bff','#1f2a5a','#7a2bd6','#ff5fa8'];
 function editable(){const c=S.cur.scope;if(S.active[c]===0){
   S.outfits[c].push({name:`New outfit ${S.outfits[c].length}`,swaps:{}});S.active[c]=S.outfits[c].length-1;toast('Started a new outfit (Original is kept as-is)')}
   return outfit(c)}
@@ -955,6 +973,7 @@ document.querySelector('aside.right').addEventListener('input',e=>{
 });
 document.querySelector('aside.right').addEventListener('click',e=>{
   const t=e.target,c=S.cur?.scope;if(!c)return;
+  if(t.dataset.gq!=null){const g=S.groups[c][+t.dataset.gq],o=editable();g.pick=t.dataset.col;Object.assign(o.swaps,groupSwaps(g,t.dataset.col));save();draw();renderRight();return}
   if(t.dataset.greset!=null){const g=S.groups[c][+t.dataset.greset],o=outfit(c);g.colors.forEach(h=>delete o.swaps[h]);delete g.pick;save();renderRight();draw()}
   if(t.dataset.gdel!=null){S.groups[c].splice(+t.dataset.gdel,1);save();renderRight()}
   const swEl=t.closest('#allColors .sw');
@@ -1482,6 +1501,7 @@ window.Anim=(()=>{
 })();
 
 ;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));const a=document.querySelector('main>aside.right');if(t==='r'&&a)a.scrollTop=0};
+  const mf=document.getElementById('mfullBtn');if(mf)mf.onclick=()=>{const on=document.body.classList.toggle('mfull');mf.textContent=on?'✕':'⤢'};
   const mm=document.getElementById('mmore');if(mm)mm.onclick=()=>document.body.classList.toggle('mmore');
   const j=document.getElementById('mjump');if(j)j.onclick=e=>{const k=e.target.dataset.j;if(!k)return;const a=document.querySelector('main>aside.right'),hs=[...a.querySelectorAll('h3')];
     const el=k==='partsH'?document.getElementById('partsH'):k==='boardBox'?document.getElementById('boardBox'):k==='outfits'?document.getElementById('outfitsH'):k==='fx'?hs.find(h=>/changers/i.test(h.textContent)):hs.find(h=>/advanced|all colors/i.test(h.textContent));
