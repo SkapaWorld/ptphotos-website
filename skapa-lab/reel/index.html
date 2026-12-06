@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Reel Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reel Kit"><meta name="theme-color" content="#0c0c0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  /* Reel Kit: turn a folder of finished photos into everything a reel needs. Nothing leaves this device. */
+  :root{--bg:#0c0c0d;--case:#161618;--panel:#1d1d20;--line:#2c2c31;--text:#ececec;--dim:#8b8b93;--accent:#ff4d3d;--accent2:#ffb02e;--ok:#3ddc84;
+    --dot:'Doto',monospace;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+  *{box-sizing:border-box}[hidden]{display:none!important}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14.5px}
+  body{padding:14px}
+  .case{max-width:1280px;margin:0 auto;background:var(--case);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  header{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .ttl{font-family:var(--dot);font-weight:900;font-size:22px;letter-spacing:1px}.ttl b{color:var(--accent)}
+  .sp{flex:1}
+  button,.btn{font:600 13px var(--sans);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+  button:hover,.btn:hover{border-color:#55555e}button:disabled{opacity:.35;cursor:default}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.small{padding:6px 9px;font-size:12px}
+  a.btn{text-decoration:none;display:inline-block}
+  main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+  section{padding:18px;min-width:0}section+section{border-left:1px solid var(--line)}
+  h2{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);font-weight:400;margin:22px 0 10px;display:flex;gap:8px;align-items:center}
+  h2:first-child{margin-top:0}h2 i{font-style:normal;background:var(--accent);color:#fff;border-radius:99px;width:20px;height:20px;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+  .note{color:var(--dim);font-size:12.5px;line-height:1.45}
+  .drop{border:1.5px dashed #44444c;border-radius:16px;padding:26px 14px;text-align:center;cursor:pointer;background:#131315}
+  .drop.over{border-color:var(--accent);background:#ff4d3d14}.drop b{display:block;font-size:16px;margin-bottom:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}
+  .ph{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;border:2px solid transparent}
+  .ph.on{border-color:var(--accent)}.ph .n{position:absolute;left:4px;top:4px;background:var(--accent);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font:700 11px var(--mono);padding:0 5px}
+  .ph .t{position:absolute;right:4px;bottom:4px;background:#000a;color:#fff;border-radius:5px;font:10px var(--mono);padding:1px 4px}
+  .ph .h{position:absolute;right:4px;top:4px;background:var(--accent2);color:#111;border-radius:5px;font:700 9.5px var(--mono);padding:1px 4px}
+  .row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.row label{color:var(--dim);font-size:12.5px;flex:0 0 96px}
+  input[type=text],select,textarea{background:#111113;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px 10px;font:inherit;min-width:0;flex:1}
+  textarea{width:100%;min-height:120px;resize:vertical;font:13px/1.45 var(--mono)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+  .seg span{flex:1;text-align:center;padding:8px 8px;font:600 12px var(--sans);cursor:pointer;background:var(--panel);color:var(--dim);white-space:nowrap}
+  .seg span.on{background:var(--accent);color:#fff}
+  .strip{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+  .strip .ph{flex:0 0 64px;aspect-ratio:9/16}
+  .stage{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  #pv{width:216px;height:384px;border-radius:14px;background:#000;border:1px solid var(--line)}
+  .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+  .out{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111}.out img{width:100%;display:block}.out div{font:10.5px var(--mono);color:var(--dim);padding:4px 6px}
+  .checks{display:grid;gap:6px}.ck{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;line-height:1.35}
+  .ck b{flex:0 0 18px;height:18px;border-radius:99px;display:grid;place-items:center;font-size:11px;color:#111;background:var(--ok)}.ck.bad b{background:var(--accent);color:#fff}.ck.info b{background:var(--accent2)}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#111;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:860px){body{padding:0}.case{border:0;border-radius:0}main{display:block}section+section{border-left:0;border-top:1px solid var(--line)}.row label{flex-basis:100%}#pv{width:162px;height:288px}}
+</style>
+</head>
+<body>
+<div class="case">
+  <header>
+    <div class="ttl">REEL <b>KIT</b></div>
+    <span class="note">Photos in, reel pieces out. Nothing is uploaded: it all happens on this device.</span>
+    <div class="sp"></div>
+    <a class="btn" href="../">All labs</a>
+    <button class="go" id="zipBtn" disabled>Save reel kit (.zip)</button>
+  </header>
+  <main>
+    <section>
+      <h2><i>1</i> Add the finished photos</h2>
+      <div class="drop" id="drop"><b>Tap to choose photos</b><span class="note">or drop a folder of exported JPGs here · colour and B&amp;W can be mixed</span><input type="file" id="files" accept="image/*" multiple hidden></div>
+      <div class="row" style="margin-top:10px"><span class="note" id="count">No photos yet.</span><div class="sp"></div><button class="small" id="auto" disabled title="Picks a spread of verticals across the shoot">Suggest picks</button><button class="small" id="clear" disabled>Clear picks</button></div>
+      <div class="grid" id="grid"></div>
+      <h2><i>2</i> Order of the reel</h2>
+      <div class="note">Tap a photo above to add or remove it. The first one is the hook: the frame the AI clip starts and ends on.</div>
+      <div class="strip" id="strip"></div>
+      <div class="row"><button class="small" id="mvL" disabled>◂ Earlier</button><button class="small" id="mvR" disabled>Later ▸</button><button class="small" id="mkHook" disabled>Make this the hook</button><button class="small" id="rmSel" disabled>Remove</button></div>
+    </section>
+    <section>
+      <h2><i>3</i> What is it</h2>
+      <div class="seg" id="kind"><span data-k="wedding" class="on">Wedding</span><span data-k="volleyball">Volleyball</span><span data-k="event">Event</span><span data-k="skapa">SKAPA</span></div>
+      <div class="row"><label>Names / title</label><input type="text" id="names" placeholder="first names, team or event"></div>
+      <div class="row"><label>Place tag</label><input type="text" id="tag" value="@littlewhitechapel" placeholder="@venue, team or partner"></div>
+      <div class="row"><label>Your handle</label><input type="text" id="handle" value="@ptphotos.vegas" placeholder="@your handle"></div>
+      <h2><i>4</i> Preview</h2>
+      <div class="stage">
+        <canvas id="pv" width="540" height="960"></canvas>
+        <div style="flex:1;min-width:180px">
+          <div class="row"><label>Each photo</label><select id="beat"><option value="0.6">0.6 s (fast)</option><option value="0.9" selected>0.9 s</option><option value="1.3">1.3 s (slow)</option></select></div>
+          <div class="row"><label>Hook holds</label><select id="hookT"><option value="2">2 s</option><option value="3" selected>3 s</option><option value="5">5 s</option></select></div>
+          <div class="row"><label>Wide photos</label><select id="wide"><option value="blur" selected>Whole photo, soft background</option><option value="fill">Fill the screen (crops sides)</option><option value="stack">Stack two wides</option></select></div>
+          <div class="row"><button id="play" disabled>▶ Play</button><button id="rec" disabled title="Records the preview as a video file you can post or send to Misha">● Save preview video</button></div>
+          <div class="note" id="recNote">The preview video is a draft with straight cuts. The AI hook clip replaces the first photo when it is ready.</div>
+        </div>
+      </div>
+      <h2><i>5</i> AI hook prompt</h2>
+      <div class="row"><label>Fun effect</label><select id="fx"></select></div>
+      <textarea id="prompt" spellcheck="false"></textarea>
+      <div class="row"><button class="small" id="cpPrompt">Copy prompt</button><span class="note">Upload the hook frame from the kit as the first image.</span></div>
+      <h2><i>6</i> Caption</h2>
+      <textarea id="caption"></textarea>
+      <div class="row"><button class="small" id="cpCap">Copy caption</button><button class="small" id="reCap">Rewrite from the fields</button></div>
+      <h2><i>7</i> Rule check</h2>
+      <div class="checks" id="checks"></div>
+      <h2>In the kit</h2>
+      <div class="outs" id="outs"></div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+let DL;(async()=>{try{DL=window.claude?.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
+async function download(blob,name){
+  if(DL){try{await DL.save({filename:name,data:blob});toast('Saved '+name)}catch(e){toast(e?.code==='declined'?'Save cancelled':'Could not save: '+(e?.message||e?.code||'error'))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const S={photos:[],order:[],sel:-1,kind:'wedding',capEdited:false,playing:false};
+const FX=[['Confetti','a burst of soft confetti falls around them and settles'],['Flower petals','rose petals drift down through the frame on a light breeze'],['Light sweep','a warm beam of light sweeps across the scene and sparkles on the highlights'],['Neon hearts','small neon hearts float up from behind them and fade out'],['Fireworks','fireworks bloom in the sky or background behind them'],['Slow push-in','the camera pushes in very slowly, then eases back out'],['Butterflies','a few butterflies fly through the frame and out again'],['Vegas lights','the lights in the background twinkle and bokeh glows drift past']];
+$('fx').innerHTML=FX.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');
+/* ---------- loading ---------- */
+async function addFiles(list){const fs=[...list].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!fs.length){toast('No photos found there');return}
+  toast(`Reading ${fs.length} photos…`);
+  for(const f of fs){try{const bmp=await createImageBitmap(f),s=Math.min(1,260/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,c.width,c.height);
+      // tiny fingerprint: tells colour from B&W, and spots the same photo saved both ways
+      const k=document.createElement('canvas');k.width=k.height=8;const kx=k.getContext('2d',{willReadFrequently:true});kx.drawImage(bmp,0,0,8,8);const d=kx.getImageData(0,0,8,8).data;let sat=0;const lum=[];for(let i=0;i<d.length;i+=4){sat+=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]);lum.push(.3*d[i]+.59*d[i+1]+.11*d[i+2])}
+      S.photos.push({name:f.name,file:f,bmp,w:bmp.width,h:bmp.height,vert:bmp.height>bmp.width*1.05,th:c.toDataURL('image/jpeg',.7),bw:sat/64<9,lum})}catch(e){}}
+  render();toast(`${S.photos.length} photos ready`)}
+const drop=$('drop');drop.onclick=()=>$('files').click();$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=async e=>{e.preventDefault();drop.classList.remove('over');const out=[],walk=async en=>{if(en.isFile)out.push(await new Promise(r=>en.file(r)));else if(en.isDirectory){const rd=en.createReader();for(;;){const b=await new Promise(r=>rd.readEntries(r));if(!b.length)break;for(const c of b)await walk(c)}}};
+  const items=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);if(items.length){for(const en of items)await walk(en);addFiles(out)}else addFiles(e.dataTransfer.files)};
+/* ---------- picking ---------- */
+const same=(a,b)=>{let d=0;for(let i=0;i<64;i++)d+=Math.abs(a.lum[i]-b.lum[i]);return d/64<7};
+function toggle(i){const at=S.order.indexOf(i);if(at>=0){S.order.splice(at,1);S.sel=Math.min(S.sel,S.order.length-1)}else{S.order.push(i);S.sel=S.order.length-1}render()}
+function suggest(){const col=S.photos.map((p,i)=>i).filter(i=>!S.photos[i].bw),pool=col.length>=6?col:S.photos.map((p,i)=>i),v=pool.filter(i=>S.photos[i].vert),src=v.length>=6?v:pool,n=Math.min(10,src.length),pick=[];
+  for(let k=0;k<n;k++){const i=src[Math.round(k*(src.length-1)/Math.max(1,n-1))];if(!pick.includes(i)&&!pick.some(j=>same(S.photos[i],S.photos[j])))pick.push(i)}
+  S.order=pick;S.sel=0;render();toast(`Picked ${pick.length} spread across the shoot. Swap any you like.`)}
+function render(){const n=S.photos.length;$('count').textContent=n?`${n} photos · ${S.photos.filter(p=>p.vert).length} tall, ${S.photos.filter(p=>!p.vert).length} wide · ${S.order.length} picked`:'No photos yet.';
+  $('grid').innerHTML=S.photos.map((p,i)=>{const at=S.order.indexOf(i);return`<div class="ph ${at>=0?'on':''}" data-i="${i}" title="${p.name}" style="background-image:url(${p.th})">${at>=0?`<span class="n">${at+1}</span>`:''}${at===0?'<span class="h">HOOK</span>':''}<span class="t">${p.bw?'B&W':p.vert?'tall':'wide'}</span></div>`}).join('');
+  $('strip').innerHTML=S.order.map((i,k)=>`<div class="ph ${k===S.sel?'on':''}" data-k="${k}" style="background-image:url(${S.photos[i].th})"><span class="n">${k+1}</span>${k===0?'<span class="h">HOOK</span>':''}</div>`).join('')||'<span class="note">Nothing picked yet.</span>';
+  const any=S.order.length>0;for(const id of ['zipBtn','play','rec','clear'])$(id).disabled=!any;$('auto').disabled=!n;for(const id of ['mvL','mvR','mkHook','rmSel'])$(id).disabled=S.sel<0||!any;
+  if(!S.capEdited)$('caption').value=caption();$('prompt').value=prompt();checks();outs();frame0()}
+$('grid').onclick=e=>{const p=e.target.closest('[data-i]');if(p)toggle(+p.dataset.i)};
+$('strip').onclick=e=>{const p=e.target.closest('[data-k]');if(p){S.sel=+p.dataset.k;render()}};
+$('auto').onclick=suggest;$('clear').onclick=()=>{S.order=[];S.sel=-1;render()};
+$('mvL').onclick=()=>{const k=S.sel;if(k>0){[S.order[k-1],S.order[k]]=[S.order[k],S.order[k-1]];S.sel--;render()}};
+$('mvR').onclick=()=>{const k=S.sel;if(k>=0&&k<S.order.length-1){[S.order[k+1],S.order[k]]=[S.order[k],S.order[k+1]];S.sel++;render()}};
+$('mkHook').onclick=()=>{const k=S.sel;if(k>0){const [v]=S.order.splice(k,1);S.order.unshift(v);S.sel=0;render()}};
+$('rmSel').onclick=()=>{if(S.sel>=0){S.order.splice(S.sel,1);S.sel=Math.min(S.sel,S.order.length-1);render()}};
+$('kind').onclick=e=>{const k=e.target.dataset.k;if(!k)return;S.kind=k;document.querySelectorAll('#kind span').forEach(s=>s.classList.toggle('on',s.dataset.k===k));
+  $('tag').value=k==='wedding'?'@littlewhitechapel':'';$('handle').value=k==='skapa'?'':'@ptphotos.vegas';S.capEdited=false;render()};
+for(const id of ['names','tag','handle'])$(id).oninput=()=>{if(!S.capEdited)$('caption').value=caption();$('prompt').value=prompt();checks()};
+$('caption').oninput=()=>{S.capEdited=true;checks()};$('reCap').onclick=()=>{S.capEdited=false;$('caption').value=caption();checks()};
+$('fx').onchange=()=>{$('prompt').value=prompt()};
+const copy=async(t,what)=>{try{await navigator.clipboard.writeText(t);toast(what+' copied')}catch(e){toast('Select the text and copy it by hand')}};
+$('cpPrompt').onclick=()=>copy($('prompt').value,'Prompt');$('cpCap').onclick=()=>copy($('caption').value,'Caption');
+/* ---------- words ---------- */
+function caption(){const n=$('names').value.trim(),tag=$('tag').value.trim(),h=$('handle').value.trim(),k=S.kind;
+  if(k==='wedding')return `${n?`Congratulations ${n}!`:'Congratulations to these two!'} It was an honor to photograph your day.\n\n${tag?`Thank you ${tag} for having us.\n`:''}Photos by ${h}\n\nGetting married in Las Vegas? Message us to book your photos.\n\n#lasvegaswedding #vegaswedding #vegasweddingphotographer #elopement #ptphotos`;
+  if(k==='volleyball')return `${n||'Game day'}. Every point, every dig.\n\n${tag?`${tag}\n`:''}Photos by ${h}\n\nWant your team's season on camera? Message us.\n\n#volleyball #clubvolleyball #lasvegasvolleyball #sportsphotography #ptphotos`;
+  if(k==='skapa')return `${n||'SKAPA'}.\n\n${h?h+'\n\n':''}#skapa #skapaworld #zeke #skateboarding #pixelart #streetwear`;
+  return `${n||'What a night'}.\n\n${tag?`${tag}\n`:''}Photos by ${h}\n\nBooking events in Las Vegas. Message us.\n\n#lasvegasevents #eventphotographer #vegasphotographer #ptphotos`}
+function prompt(){const fx=FX[+$('fx').value||0][1],people=S.kind==='skapa'?'the character':'the people';
+  return `Image to video, vertical 9:16, about 4 seconds.\n\nStart on the uploaded photo exactly as it is: frame 1 must be this photo with no change.\nThen ${fx}.\nEnd on the same photo again: the last frame must match the first frame, so it cuts back to the real photo with no visible jump.\n\nKeep ${people} exactly as photographed: same faces, same bodies, same clothes, same poses. Do not add, remove or reshape anyone. Photorealistic.\nThe effect happens around them, never on them.\nNo text, no captions, no logos, no watermarks anywhere in the video.\nNo new people, no camera cut, no change of location.`}
+/* ---------- drawing ---------- */
+function cover(x,b,dx,dy,dw,dh,fy=.38){const s=Math.max(dw/b.width,dh/b.height),sw=dw/s,sh=dh/s,sx=(b.width-sw)/2,sy=Math.max(0,Math.min(b.height-sh,(b.height-sh)*fy));x.drawImage(b,sx,sy,sw,sh,dx,dy,dw,dh)}
+function contain(x,b,dx,dy,dw,dh){const s=Math.min(dw/b.width,dh/b.height),w=b.width*s,h=b.height*s;x.drawImage(b,dx+(dw-w)/2,dy+(dh-h)/2,w,h)}
+function reelFrame(x,W,H,k){const i=S.order[k],p=S.photos[i],mode=$('wide').value;x.fillStyle='#000';x.fillRect(0,0,W,H);if(!p)return;
+  if(p.vert||mode==='fill'){cover(x,p.bmp,0,0,W,H);return}
+  if(mode==='stack'){const nx=S.photos[S.order[k+1]];if(nx&&!nx.vert){const g=Math.round(W*.012);cover(x,p.bmp,0,0,W,(H-g)/2,.4);cover(x,nx.bmp,0,(H+g)/2,W,(H-g)/2,.4);return}}
+  x.save();x.filter=`blur(${Math.round(W/22)}px) brightness(.55)`;cover(x,p.bmp,-W*.08,-H*.08,W*1.16,H*1.16);x.restore();contain(x,p.bmp,0,0,W,H)}
+function collage(kind){const g=14;if(kind==='v3'){const v=S.order.filter(i=>S.photos[i].vert).slice(0,3);if(v.length<3)return null;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1350);const w=(1080-g*4)/3;v.forEach((i,k)=>cover(x,S.photos[i].bmp,g+k*(w+g),g,w,1350-2*g));return c}
+  const h=S.order.filter(i=>!S.photos[i].vert).slice(0,3);if(h.length<3)return null;const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1920);const hh=(1920-g*4)/3;h.forEach((i,k)=>cover(x,S.photos[i].bmp,g,g+k*(hh+g),1080-2*g,hh,.45));return c}
+function frame0(){const x=$('pv').getContext('2d');if(S.order.length)reelFrame(x,540,960,Math.max(0,S.sel));else{x.fillStyle='#000';x.fillRect(0,0,540,960);x.fillStyle='#555';x.font='600 26px Inter Tight,sans-serif';x.textAlign='center';x.fillText('Pick photos to preview',270,480)}}
+$('wide').onchange=()=>{frame0();outs()};
+/* ---------- preview + video ---------- */
+function timeline(){const b=+$('beat').value,h=+$('hookT').value,stack=$('wide').value==='stack',t=[];for(let k=0;k<S.order.length;k++){t.push({k,d:k===0?h:b});if(stack&&k>0){const a=S.photos[S.order[k]],n=S.photos[S.order[k+1]];if(a&&n&&!a.vert&&!n.vert)k++}}return t}
+let raf=0;function stop(){S.playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play';frame0()}
+function run(x,W,H,done){const tl=timeline(),t0=performance.now();let last=-1;const tick=now=>{let t=(now-t0)/1000,i=0;while(i<tl.length&&t>=tl[i].d){t-=tl[i].d;i++}if(i>=tl.length){done&&done();return}if(i!==last){reelFrame(x,W,H,tl[i].k);last=i}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(S.playing){stop();return}S.playing=true;$('play').textContent='❚❚ Stop';run($('pv').getContext('2d'),540,960,stop)};
+$('rec').onclick=async()=>{if(!window.MediaRecorder){toast('This browser cannot record video. The zip still has every frame.');return}stop();const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');reelFrame(x,1080,1920,0);
+  const type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',rec=new MediaRecorder(c.captureStream(30),{mimeType:type||undefined,videoBitsPerSecond:9e6}),parts=[];
+  rec.ondataavailable=e=>e.data.size&&parts.push(e.data);rec.onstop=()=>{const ext=/mp4/.test(rec.mimeType)?'mp4':'webm';download(new Blob(parts,{type:rec.mimeType}),base()+'-preview.'+ext);$('rec').disabled=false;$('rec').textContent='● Save preview video';$('recNote').textContent=ext==='webm'?'Saved as .webm. Instagram wants .mp4: open this page in Safari to get .mp4, or send the .webm to Misha.':'Saved as .mp4, ready to post or send.'};
+  $('rec').disabled=true;$('rec').textContent='Recording…';rec.start();const pv=$('pv').getContext('2d'),mirror=setInterval(()=>pv.drawImage(c,0,0,540,960),80);run(x,1080,1920,()=>{clearInterval(mirror);setTimeout(()=>rec.stop(),200)})};
+/* ---------- checks ---------- */
+function checks(){const o=S.order.map(i=>S.photos[i]),out=[],add=(cls,t)=>out.push(`<div class="ck ${cls}"><b>${cls==='bad'?'!':cls==='info'?'i':'✓'}</b><span>${t}</span></div>`);
+  if(!o.length){$('checks').innerHTML='<div class="note">Pick photos to see the checks.</div>';return}
+  let dup=0;for(let a=0;a<o.length;a++)for(let b=a+1;b<o.length;b++)if(o[a].bw!==o[b].bw&&same(o[a],o[b]))dup++;
+  dup?add('bad',`${dup} photo${dup>1?'s are':' is'} picked in both colour and B&W. Keep one version of each.`):add('','No photo is posted twice in colour and B&W.');
+  o[0].bw?add('info','The hook is B&W. AI clips usually look better starting from the colour version.'):add('','The hook is a colour photo.');
+  o[0].vert?add('','The hook is a tall photo, so it fills the phone screen.'):add('info','The hook is a wide photo. A tall one fills the screen and grabs more.');
+  const cap=$('caption').value,tag=$('tag').value.trim();if(S.kind==='wedding')(tag&&cap.includes(tag))?add('',`The caption thanks and tags ${tag}.`):add('bad','The caption does not tag the chapel. Add the thank-you and tag.');
+  /no text/i.test($('prompt').value)&&/same faces/i.test($('prompt').value)?add('','The AI prompt keeps people unchanged, bans text, and starts and ends on the real frame.'):add('bad','The AI prompt lost one of its rules (no text, same faces, same first and last frame).');
+  add('info',S.kind==='wedding'?'Wedding reel: keep it to this couple only, no non-wedding photos mixed in.':'Not a wedding: keep wedding photos out of this one.');
+  o.length<5?add('info',`${o.length} photos picked. Six to ten makes a fuller reel.`):o.length>14?add('info',`${o.length} photos picked. Over 14 runs long; the best ten hit harder.`):add('',`${o.length} photos: a good length.`);
+  $('checks').innerHTML=out.join('')}
+/* ---------- the kit ---------- */
+const base=()=>(($('names').value.trim()||S.kind)+' reel kit').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');
+function outs(){if(!S.order.length){$('outs').innerHTML='<span class="note">Hook frame, reel frames, two collages, the prompt and the caption.</span>';return}
+  const items=[];const t=document.createElement('canvas');t.width=216;t.height=384;reelFrame(t.getContext('2d'),216,384,0);items.push([t.toDataURL('image/jpeg',.7),'hook frame']);
+  for(const [k,n] of [['v3','3 tall · feed'],['h3','3 wide · story']]){const c=collage(k);if(c){const s=document.createElement('canvas');s.width=216;s.height=Math.round(216*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);items.push([s.toDataURL('image/jpeg',.7),n])}}
+  $('outs').innerHTML=items.map(([u,n])=>`<div class="out"><img src="${u}" alt=""><div>${n}</div></div>`).join('')+`<div class="out"><div style="padding:14px 8px;font-size:12px;color:var(--text)">${timeline().length} reel frames<br>1080 × 1920</div><div>frames</div></div>`}
+const blob=(c,q=.92)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+$('zipBtn').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (offline?)');return}const btn=$('zipBtn'),old=btn.textContent;btn.disabled=true;
+  try{const z=new JSZip(),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),tl=timeline();
+    reelFrame(x,1080,1920,0);z.file('1 hook frame (upload to the AI as frame 1).jpg',await blob(c,.95));
+    for(let n=0;n<tl.length;n++){btn.textContent=`Frame ${n+1}/${tl.length}…`;reelFrame(x,1080,1920,tl[n].k);z.file(`2 reel frames/${String(n+1).padStart(2,'0')}.jpg`,await blob(c))}
+    const v=collage('v3'),h=collage('h3');if(v)z.file('3 collages/3 tall - feed 1080x1350.jpg',await blob(v));if(h)z.file('3 collages/3 wide - story 1080x1920.jpg',await blob(h));
+    z.file('4 AI hook prompt.txt',$('prompt').value);z.file('5 caption.txt',$('caption').value);
+    z.file('6 order and timing.txt',tl.map((t,n)=>`${String(n+1).padStart(2,'0')}  ${t.d}s  ${S.photos[S.order[t.k]].name}${n===0?'   <- hook':''}`).join('\n')+`\n\nTotal about ${tl.reduce((a,t)=>a+t.d,0).toFixed(1)} s. Kind: ${S.kind}.`);
+    for(const i of S.order)z.file('7 originals/'+S.photos[i].name,S.photos[i].file);
+    btn.textContent='Zipping…';await download(await z.generateAsync({type:'blob',compression:'STORE'}),base()+'.zip')}catch(e){toast('Could not build the kit: '+(e&&e.message||e))}
+  btn.disabled=false;btn.textContent=old};
+for(const id of ['beat','hookT'])$(id).onchange=outs;
+render();
+</script>
+</body>
+</html>
