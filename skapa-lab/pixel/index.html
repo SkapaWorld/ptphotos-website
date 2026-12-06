@@ -255,7 +255,7 @@
     #levels,#gameui,#animate{grid-template-columns:220px minmax(0,1fr) 260px}}
   @media(max-width:860px){main{grid-template-columns:170px minmax(0,1fr) 230px}main.noL{grid-template-columns:minmax(0,1fr) 230px}main.noR{grid-template-columns:170px minmax(0,1fr)}
     main>aside.left .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}}
-  .mtabs{display:none}
+  .mtabs{display:none}.mjump{display:none}
   /* phone: art on top, one panel below, switched with the bar at the bottom */
   @media(max-width:700px){
     html,body{font-size:15px;overscroll-behavior:none}body{padding:0}
@@ -271,6 +271,14 @@
     body[data-mtab=r] aside.left,body[data-mtab=r] aside.ll,body[data-mtab=r] aside.gl,body[data-mtab=r] aside.al{display:none!important}
     body:not([data-mtab=r]) aside.right,body:not([data-mtab=r]) aside.lr,body:not([data-mtab=r]) aside.gr,body:not([data-mtab=r]) aside.ar{display:none!important}
     aside[hidden]{display:none!important}
+    body[data-mtab=r] #center{flex-basis:34vh;flex-basis:34dvh}
+    body[data-mtab=r] .viewrow{display:none}body[data-mtab=r] #work .stage canvas{max-height:19vh}body[data-mtab=r] #work .stage .box{padding-bottom:6px}
+    body[data-mtab=r] main>aside.right{display:flex!important;flex-direction:column}
+    main>aside.right>*{flex:none}#mjump{order:-10}#partsH{order:-6;margin-top:6px}#partsNote{order:-5}#groups{order:-4}
+    .mjump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;position:sticky;top:-12px;background:var(--case);z-index:3;margin:0 -2px}
+    .mjump span{flex:none;padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;background:var(--panel)}
+    .mjump span:first-child{border-color:var(--accent);color:var(--accent)}
+    aside input[type=color]{width:52px!important;height:38px!important;flex:0 0 52px!important}
     html,body{overflow-x:hidden;max-width:100vw}.case,main{max-width:100vw;min-width:0}#center,#levels>section,#gameui>section,#animate>section,main>aside,#levels>aside,#gameui>aside,#animate>aside{min-width:0;width:100%;max-width:100vw;overflow-x:hidden}
     .viewrow{flex-wrap:wrap}.viewrow .gmseg{max-width:100%!important;flex:1 1 100%!important;overflow-x:auto}#work .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#work .stage .box{min-width:0;overflow:hidden}
     .mtabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid var(--line);background:#000;padding-bottom:env(safe-area-inset-bottom)}
@@ -446,7 +454,8 @@
     </section>
 
     <aside class="right">
-      <h3>Outfits</h3>
+      <div class="mjump" id="mjump"><span data-j="partsH">Change colors</span><span data-j="fx">Whole sprite</span><span data-j="boardBox">Board</span><span data-j="outfits">Outfits</span><span data-j="adv">All colors</span></div>
+      <h3 id="outfitsH">Outfits</h3>
       <div id="outfitList"></div>
       <div class="row" style="margin-top:8px">
         <input type="text" id="newOutfit" placeholder="new outfit name">
@@ -486,7 +495,7 @@
     </aside>
   </main>
 </div>
-<div class="mtabs" id="mtabs"><span data-t="l" class="on">Menu</span><span data-t="r">Tools</span></div><div id="toast"></div><button id="fsExit" hidden>✕ Exit full screen <small>Esc</small></button>
+<div class="mtabs" id="mtabs"><span data-t="l" class="on">Menu</span><span data-t="r">Colors &amp; tools</span></div><div id="toast"></div><button id="fsExit" hidden>✕ Exit full screen <small>Esc</small></button>
 
 <script>
 /* ---------- state ---------- */
@@ -1467,7 +1476,10 @@ window.Anim=(()=>{
   return{add,open(){A.open=true;srcCache.clear();renderPick();renderPresets();refresh();requestAnimationFrame(loop)},close(){A.open=false}};
 })();
 
-;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t))}})();
+;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));const a=document.querySelector('main>aside.right');if(t==='r'&&a)a.scrollTop=0};
+  const j=document.getElementById('mjump');if(j)j.onclick=e=>{const k=e.target.dataset.j;if(!k)return;const a=document.querySelector('main>aside.right'),hs=[...a.querySelectorAll('h3')];
+    const el=k==='partsH'?document.getElementById('partsH'):k==='boardBox'?document.getElementById('boardBox'):k==='outfits'?document.getElementById('outfitsH'):k==='fx'?hs.find(h=>/changers/i.test(h.textContent)):hs.find(h=>/advanced|all colors/i.test(h.textContent));
+    if(el&&el.offsetParent!==null)a.scrollTo({top:el.offsetTop-a.offsetTop-46,behavior:'smooth'})}})();
 </script>
 </body>
 </html>
