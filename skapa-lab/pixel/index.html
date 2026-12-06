@@ -1122,6 +1122,14 @@ const Levels=(()=>{
   async function bakeArt(pl){
     const pc=piece(pl),base=await ensure(pc.src);if(!pl.art||!pc.face){pl.baked=null;return}
     const c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(base,0,0);
+    if(pc.wall){ // walls: the art goes straight on top, the wall shows through wherever the art is see-through
+      const [bx,by,bw,bh]=pc.face;x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();
+      if(pl.art.kind==='text'){let size=Math.floor(bh*0.7);x.font=`900 ${size}px Doto, 'JetBrains Mono', monospace`;x.textAlign='center';x.textBaseline='middle';
+        while(x.measureText(pl.art.text).width>bw*0.94&&size>6){size--;x.font=`900 ${size}px Doto, 'JetBrains Mono', monospace`}
+        x.lineWidth=Math.max(2,size/9);x.strokeStyle='#111';x.strokeText(pl.art.text,bx+bw/2,by+bh/2+1);x.fillStyle=pl.art.color||'#ff4d3d';x.fillText(pl.art.text,bx+bw/2,by+bh/2+1)}
+      else{let src;if(pl.art.kind==='sprite'){const sh=S.sheets.find(s=>s.path===pl.art.path);if(sh){const t=document.createElement('canvas'),fw=Math.floor(sh.w/(sh.frames||1));t.width=fw;t.height=sh.h;t.getContext('2d').putImageData(sh.data,0,0,0,0,fw,sh.h);src=t}}else src=pl.art.canvas;
+        if(src){const k=Math.min(bw/src.width,bh/src.height),w=src.width*k,h=src.height*k;x.imageSmoothingEnabled=!(pl.art.kind==='sprite'||k>=1);x.drawImage(src,bx+(bw-w)/2,by+(bh-h)/2,w,h)}}
+      x.restore();pl.baked=c;return}
     const {m,box:[bx,by,bw,bh]}=faceMask(pc,base),art=document.createElement('canvas');art.width=base.width;art.height=base.height;const a=art.getContext('2d');a.imageSmoothingEnabled=false;
     a.fillStyle=pl.art.bg||'#111';a.fillRect(bx,by,bw,bh);
     if(pl.art.kind==='text'){const fs=Math.floor(bh*0.6);a.font=`900 ${fs}px Doto, 'JetBrains Mono', monospace`;a.fillStyle=pl.art.color||'#ff4d3d';a.textAlign='center';a.textBaseline='middle';
@@ -1139,7 +1147,7 @@ const Levels=(()=>{
     $('lvSel').innerHTML=`<div class="box" style="margin-bottom:10px;text-align:center"><img src="${pc.src}" style="max-height:90px;image-rendering:pixelated"><div class="muted">${esc(pc.name)}</div></div>
       <label class="rng" style="display:flex;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim)">Size <input type="range" id="plS" min="30" max="250" value="${Math.round((pl.s||1)*100)}" style="flex:1"></label>
       <div class="row" style="flex-wrap:wrap;margin-top:6px"><button class="small" id="plFlip">Flip</button><button class="small" id="plFront">To front</button><button class="small" id="plBack">To back</button><button class="small" id="plDel">Remove</button></div>
-      ${sign?`<h3>Art on this sign</h3>
+      ${sign?`<h3>${pc.wall?'Art on this wall':'Art on this sign'}</h3>
       <div class="row"><input type="text" id="sgText" placeholder="text, e.g. SKAPA" value="${esc(pl.art&&pl.art.kind==='text'?pl.art.text:'')}"><input type="color" id="sgColor" value="${pl.art&&pl.art.color||'#ff4d3d'}"><input type="color" id="sgBg" value="${pl.art&&pl.art.bg||'#111111'}"></div>
       <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="small" id="sgTextGo">Put text</button><label class="btn small" style="padding:4px 10px;font-size:11px">Upload art<input type="file" id="sgUp" accept="image/*" hidden></label><button class="small" id="sgClear">Original sign</button><button class="small" id="sgSave">Save sign PNG</button></div>
       <div class="muted" style="margin-top:8px;font-size:12px">Or tap a character to put on the board:</div>
