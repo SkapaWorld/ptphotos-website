@@ -255,7 +255,7 @@
     #levels,#gameui,#animate{grid-template-columns:220px minmax(0,1fr) 260px}}
   @media(max-width:860px){main{grid-template-columns:170px minmax(0,1fr) 230px}main.noL{grid-template-columns:minmax(0,1fr) 230px}main.noR{grid-template-columns:170px minmax(0,1fr)}
     main>aside.left .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}}
-  .mtabs{display:none}.mjump{display:none}
+  .mtabs{display:none}.mjump{display:none}#mmore{display:none}
   /* phone: art on top, one panel below, switched with the bar at the bottom */
   @media(max-width:700px){
     html,body{font-size:15px;overscroll-behavior:none}body{padding:0}
@@ -271,6 +271,10 @@
     body[data-mtab=r] aside.left,body[data-mtab=r] aside.ll,body[data-mtab=r] aside.gl,body[data-mtab=r] aside.al{display:none!important}
     body:not([data-mtab=r]) aside.right,body:not([data-mtab=r]) aside.lr,body:not([data-mtab=r]) aside.gr,body:not([data-mtab=r]) aside.ar{display:none!important}
     aside[hidden]{display:none!important}
+    /* simpler phone screen: the less-used controls sit behind the More button */
+    header .spacer{display:none}#mmore{display:inline-flex;margin-left:auto;padding:8px 12px;font-size:11px}body.mmore #mmore{color:#000;background:var(--accent);border-color:var(--accent)}
+    .hdrtools{display:none;flex:1 1 100%;order:8;flex-wrap:wrap}body.mmore .hdrtools{display:flex}
+    #work .viewrow,#work .controls{display:none}body.mmore:not([data-mtab=r]) #work .viewrow{display:flex}body.mmore #work .controls{display:flex;flex-wrap:wrap;gap:8px}
     body[data-mtab=r] #center{flex-basis:34vh;flex-basis:34dvh}
     body[data-mtab=r] .viewrow{display:none}body[data-mtab=r] #work .stage canvas{max-height:19vh}body[data-mtab=r] #work .stage .box{padding-bottom:6px}
     body[data-mtab=r] main>aside.right{display:flex!important;flex-direction:column}
@@ -298,6 +302,7 @@
     <nav class="tabs" id="tabs"><button class="on" data-tab="characters"><span class="n">1</span>Characters</button><button data-tab="levels"><span class="n">2</span>Levels</button><button data-tab="gameui"><span class="n">3</span>Game UI</button><button data-tab="animate"><span class="n">4</span>Animate</button></nav>
     <div class="spacer"></div>
     <span class="status" id="status"></span>
+    <button class="hbtn" id="mmore" title="Files, export, view and playback options">⋯ More</button>
     <div class="hdrtools" id="hdrtools">
     <label class="btn" title="Add a folder of sprite PNGs">+ Folder<input id="folderIn" type="file" webkitdirectory directory multiple hidden></label>
     <label class="btn" title="Add sprite PNG files">+ Files<input id="filesIn" type="file" accept="image/png" multiple hidden></label>
@@ -1477,6 +1482,7 @@ window.Anim=(()=>{
 })();
 
 ;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));const a=document.querySelector('main>aside.right');if(t==='r'&&a)a.scrollTop=0};
+  const mm=document.getElementById('mmore');if(mm)mm.onclick=()=>document.body.classList.toggle('mmore');
   const j=document.getElementById('mjump');if(j)j.onclick=e=>{const k=e.target.dataset.j;if(!k)return;const a=document.querySelector('main>aside.right'),hs=[...a.querySelectorAll('h3')];
     const el=k==='partsH'?document.getElementById('partsH'):k==='boardBox'?document.getElementById('boardBox'):k==='outfits'?document.getElementById('outfitsH'):k==='fx'?hs.find(h=>/changers/i.test(h.textContent)):hs.find(h=>/advanced|all colors/i.test(h.textContent));
     if(el&&el.offsetParent!==null)a.scrollTo({top:el.offsetTop-a.offsetTop-46,behavior:'smooth'})}})();
