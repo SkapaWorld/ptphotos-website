@@ -120,15 +120,20 @@ $('fx').innerHTML=FX.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')
 /* ---------- loading ---------- */
 async function addFiles(list){const fs=[...list].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!fs.length){toast('No photos found there');return}
   toast(`Reading ${fs.length} photos…`);
-  for(const f of fs){try{const bmp=await createImageBitmap(f),s=Math.min(1,260/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,c.width,c.height);
+  let done=0;for(const f of fs){try{const bmp=await createImageBitmap(f,{resizeWidth:480,resizeQuality:'medium'}),s=Math.min(1,260/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,c.width,c.height);
       // tiny fingerprint: tells colour from B&W, and spots the same photo saved both ways
       const k=document.createElement('canvas');k.width=k.height=8;const kx=k.getContext('2d',{willReadFrequently:true});kx.drawImage(bmp,0,0,8,8);const d=kx.getImageData(0,0,8,8).data;let sat=0;const lum=[];for(let i=0;i<d.length;i+=4){sat+=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]);lum.push(.3*d[i]+.59*d[i+1]+.11*d[i+2])}
-      S.photos.push({name:f.name,file:f,bmp,w:bmp.width,h:bmp.height,vert:bmp.height>bmp.width*1.05,th:c.toDataURL('image/jpeg',.7),bw:sat/64<9,lum})}catch(e){}}
+      S.photos.push({name:f.name,file:f,sm:bmp,big:null,vert:bmp.height>bmp.width*1.05,th:c.toDataURL('image/jpeg',.7),bw:sat/64<9,lum});if(++done%8===0){$('count').textContent=`Reading… ${done} of ${fs.length}`;await new Promise(r=>setTimeout(r))}}catch(e){}}
   render();toast(`${S.photos.length} photos ready`)}
 const drop=$('drop');drop.onclick=()=>$('files').click();$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
 drop.ondrop=async e=>{e.preventDefault();drop.classList.remove('over');const out=[],walk=async en=>{if(en.isFile)out.push(await new Promise(r=>en.file(r)));else if(en.isDirectory){const rd=en.createReader();for(;;){const b=await new Promise(r=>rd.readEntries(r));if(!b.length)break;for(const c of b)await walk(c)}}};
   const items=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);if(items.length){for(const en of items)await walk(en);addFiles(out)}else addFiles(e.dataTransfer.files)};
+/* full-size pictures are only kept for the photos in the reel, so a big shoot does not fill the phone's memory */
+const pic=p=>p.big||p.sm;
+async function big(p){if(p.big||p.loading)return p.loading;p.loading=(async()=>{try{p.big=await createImageBitmap(p.file,p.vert?{resizeHeight:2400,resizeQuality:'high'}:{resizeWidth:2400,resizeQuality:'high'})}catch(e){try{p.big=await createImageBitmap(p.file)}catch(_){}}p.loading=null})();return p.loading}
+function tidy(){const keep=new Set(S.order);S.photos.forEach((p,i)=>{if(!keep.has(i)&&p.big){p.big.close&&p.big.close();p.big=null}})}
+async function sharpen(){tidy();const need=S.order.map(i=>S.photos[i]).filter(p=>!p.big);if(!need.length)return;await Promise.all(need.map(big));frame0();outs()}
 /* ---------- picking ---------- */
 const same=(a,b)=>{let d=0;for(let i=0;i<64;i++)d+=Math.abs(a.lum[i]-b.lum[i]);return d/64<7};
 function toggle(i){const at=S.order.indexOf(i);if(at>=0){S.order.splice(at,1);S.sel=Math.min(S.sel,S.order.length-1)}else{S.order.push(i);S.sel=S.order.length-1}render()}
@@ -139,7 +144,7 @@ function render(){const n=S.photos.length;$('count').textContent=n?`${n} photos 
   $('grid').innerHTML=S.photos.map((p,i)=>{const at=S.order.indexOf(i);return`<div class="ph ${at>=0?'on':''}" data-i="${i}" title="${p.name}" style="background-image:url(${p.th})">${at>=0?`<span class="n">${at+1}</span>`:''}${at===0?'<span class="h">HOOK</span>':''}<span class="t">${p.bw?'B&W':p.vert?'tall':'wide'}</span></div>`}).join('');
   $('strip').innerHTML=S.order.map((i,k)=>`<div class="ph ${k===S.sel?'on':''}" data-k="${k}" style="background-image:url(${S.photos[i].th})"><span class="n">${k+1}</span>${k===0?'<span class="h">HOOK</span>':''}</div>`).join('')||'<span class="note">Nothing picked yet.</span>';
   const any=S.order.length>0;for(const id of ['zipBtn','play','rec','clear'])$(id).disabled=!any;$('auto').disabled=!n;for(const id of ['mvL','mvR','mkHook','rmSel'])$(id).disabled=S.sel<0||!any;
-  if(!S.capEdited)$('caption').value=caption();$('prompt').value=prompt();checks();outs();frame0()}
+  if(!S.capEdited)$('caption').value=caption();$('prompt').value=prompt();checks();outs();frame0();sharpen()}
 $('grid').onclick=e=>{const p=e.target.closest('[data-i]');if(p)toggle(+p.dataset.i)};
 $('strip').onclick=e=>{const p=e.target.closest('[data-k]');if(p){S.sel=+p.dataset.k;render()}};
 $('auto').onclick=suggest;$('clear').onclick=()=>{S.order=[];S.sel=-1;render()};
@@ -166,11 +171,11 @@ function prompt(){const fx=FX[+$('fx').value||0][1],people=S.kind==='skapa'?'the
 function cover(x,b,dx,dy,dw,dh,fy=.38){const s=Math.max(dw/b.width,dh/b.height),sw=dw/s,sh=dh/s,sx=(b.width-sw)/2,sy=Math.max(0,Math.min(b.height-sh,(b.height-sh)*fy));x.drawImage(b,sx,sy,sw,sh,dx,dy,dw,dh)}
 function contain(x,b,dx,dy,dw,dh){const s=Math.min(dw/b.width,dh/b.height),w=b.width*s,h=b.height*s;x.drawImage(b,dx+(dw-w)/2,dy+(dh-h)/2,w,h)}
 function reelFrame(x,W,H,k){const i=S.order[k],p=S.photos[i],mode=$('wide').value;x.fillStyle='#000';x.fillRect(0,0,W,H);if(!p)return;
-  if(p.vert||mode==='fill'){cover(x,p.bmp,0,0,W,H);return}
-  if(mode==='stack'){const nx=S.photos[S.order[k+1]];if(nx&&!nx.vert){const g=Math.round(W*.012);cover(x,p.bmp,0,0,W,(H-g)/2,.4);cover(x,nx.bmp,0,(H+g)/2,W,(H-g)/2,.4);return}}
-  x.save();x.filter=`blur(${Math.round(W/22)}px) brightness(.55)`;cover(x,p.bmp,-W*.08,-H*.08,W*1.16,H*1.16);x.restore();contain(x,p.bmp,0,0,W,H)}
-function collage(kind){const g=14;if(kind==='v3'){const v=S.order.filter(i=>S.photos[i].vert).slice(0,3);if(v.length<3)return null;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1350);const w=(1080-g*4)/3;v.forEach((i,k)=>cover(x,S.photos[i].bmp,g+k*(w+g),g,w,1350-2*g));return c}
-  const h=S.order.filter(i=>!S.photos[i].vert).slice(0,3);if(h.length<3)return null;const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1920);const hh=(1920-g*4)/3;h.forEach((i,k)=>cover(x,S.photos[i].bmp,g,g+k*(hh+g),1080-2*g,hh,.45));return c}
+  if(p.vert||mode==='fill'){cover(x,pic(p),0,0,W,H);return}
+  if(mode==='stack'){const nx=S.photos[S.order[k+1]];if(nx&&!nx.vert){const g=Math.round(W*.012);cover(x,pic(p),0,0,W,(H-g)/2,.4);cover(x,pic(nx),0,(H+g)/2,W,(H-g)/2,.4);return}}
+  x.save();x.filter=`blur(${Math.round(W/22)}px) brightness(.55)`;cover(x,pic(p),-W*.08,-H*.08,W*1.16,H*1.16);x.restore();contain(x,pic(p),0,0,W,H)}
+function collage(kind){const g=14;if(kind==='v3'){const v=S.order.filter(i=>S.photos[i].vert).slice(0,3);if(v.length<3)return null;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1350);const w=(1080-g*4)/3;v.forEach((i,k)=>cover(x,pic(S.photos[i]),g+k*(w+g),g,w,1350-2*g));return c}
+  const h=S.order.filter(i=>!S.photos[i].vert).slice(0,3);if(h.length<3)return null;const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1080,1920);const hh=(1920-g*4)/3;h.forEach((i,k)=>cover(x,pic(S.photos[i]),g,g+k*(hh+g),1080-2*g,hh,.45));return c}
 function frame0(){const x=$('pv').getContext('2d');if(S.order.length)reelFrame(x,540,960,Math.max(0,S.sel));else{x.fillStyle='#000';x.fillRect(0,0,540,960);x.fillStyle='#555';x.font='600 26px Inter Tight,sans-serif';x.textAlign='center';x.fillText('Pick photos to preview',270,480)}}
 $('wide').onchange=()=>{frame0();outs()};
 /* ---------- preview + video ---------- */
@@ -178,7 +183,7 @@ function timeline(){const b=+$('beat').value,h=+$('hookT').value,stack=$('wide')
 let raf=0;function stop(){S.playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play';frame0()}
 function run(x,W,H,done){const tl=timeline(),t0=performance.now();let last=-1;const tick=now=>{let t=(now-t0)/1000,i=0;while(i<tl.length&&t>=tl[i].d){t-=tl[i].d;i++}if(i>=tl.length){done&&done();return}if(i!==last){reelFrame(x,W,H,tl[i].k);last=i}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(S.playing){stop();return}S.playing=true;$('play').textContent='❚❚ Stop';run($('pv').getContext('2d'),540,960,stop)};
-$('rec').onclick=async()=>{if(!window.MediaRecorder){toast('This browser cannot record video. The zip still has every frame.');return}stop();const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');reelFrame(x,1080,1920,0);
+$('rec').onclick=async()=>{if(!window.MediaRecorder){toast('This browser cannot record video. The zip still has every frame.');return}stop();await Promise.all(S.order.map(i=>big(S.photos[i])));const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');reelFrame(x,1080,1920,0);
   const type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',rec=new MediaRecorder(c.captureStream(30),{mimeType:type||undefined,videoBitsPerSecond:9e6}),parts=[];
   rec.ondataavailable=e=>e.data.size&&parts.push(e.data);rec.onstop=()=>{const ext=/mp4/.test(rec.mimeType)?'mp4':'webm';download(new Blob(parts,{type:rec.mimeType}),base()+'-preview.'+ext);$('rec').disabled=false;$('rec').textContent='● Save preview video';$('recNote').textContent=ext==='webm'?'Saved as .webm. Instagram wants .mp4: open this page in Safari to get .mp4, or send the .webm to Misha.':'Saved as .mp4, ready to post or send.'};
   $('rec').disabled=true;$('rec').textContent='Recording…';rec.start();const pv=$('pv').getContext('2d'),mirror=setInterval(()=>pv.drawImage(c,0,0,540,960),80);run(x,1080,1920,()=>{clearInterval(mirror);setTimeout(()=>rec.stop(),200)})};
@@ -202,7 +207,7 @@ function outs(){if(!S.order.length){$('outs').innerHTML='<span class="note">Hook
   $('outs').innerHTML=items.map(([u,n])=>`<div class="out"><img src="${u}" alt=""><div>${n}</div></div>`).join('')+`<div class="out"><div style="padding:14px 8px;font-size:12px;color:var(--text)">${timeline().length} reel frames<br>1080 × 1920</div><div>frames</div></div>`}
 const blob=(c,q=.92)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
 $('zipBtn').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (offline?)');return}const btn=$('zipBtn'),old=btn.textContent;btn.disabled=true;
-  try{const z=new JSZip(),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),tl=timeline();
+  try{btn.textContent='Loading full-size…';await Promise.all(S.order.map(i=>big(S.photos[i])));const z=new JSZip(),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),tl=timeline();
     reelFrame(x,1080,1920,0);z.file('1 hook frame (upload to the AI as frame 1).jpg',await blob(c,.95));
     for(let n=0;n<tl.length;n++){btn.textContent=`Frame ${n+1}/${tl.length}…`;reelFrame(x,1080,1920,tl[n].k);z.file(`2 reel frames/${String(n+1).padStart(2,'0')}.jpg`,await blob(c))}
     const v=collage('v3'),h=collage('h3');if(v)z.file('3 collages/3 tall - feed 1080x1350.jpg',await blob(v));if(h)z.file('3 collages/3 wide - story 1080x1920.jpg',await blob(h));
