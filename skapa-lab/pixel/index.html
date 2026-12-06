@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <title>SKAPA Pixel Lab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pixel Lab"><meta name="theme-color" content="#030304"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
@@ -239,6 +238,25 @@
   main.noL #animate>aside.al,main.noR #animate>aside.ar{display:none}
   main.noL #animate{grid-template-columns:minmax(0,1fr) 310px}main.noR #animate{grid-template-columns:270px minmax(0,1fr)}main.noL.noR #animate{grid-template-columns:minmax(0,1fr)}
   main.noL #animate>section{padding-left:38px}
+  /* ===== Draw: frame-by-frame pixel editor ===== */
+  #dw{position:fixed;inset:0;z-index:60;background:var(--bg,#070709);display:flex;flex-direction:column;color:var(--text,#f4f4ec)}
+  #dw[hidden]{display:none}
+  .dwbar{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#0d0d11}
+  .dwbar b{font-family:var(--px);font-size:11px;color:var(--accent)}.dwbar input[type=text]{max-width:200px;min-width:0;flex:1 1 120px}.dwbar .sp{flex:1}
+  .dwmain{flex:1;min-height:0;display:flex}
+  .dwtools{flex:0 0 216px;border-right:1px solid var(--line);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+  .dwtools .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .dwtools button{padding:9px 4px;font-size:12px}.dwtools button.on,.dwfb button.on{background:var(--accent);color:#04140a;border-color:var(--accent)}
+  .dwpal{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.dwpal span{aspect-ratio:1;border-radius:5px;border:1px solid #ffffff33;cursor:pointer}.dwpal span.on{outline:2px solid var(--accent);outline-offset:1px}
+  .dwtools label{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--dim)}.dwtools input[type=range]{flex:1;min-width:0}
+  .dwstage{flex:1;min-width:0;overflow:auto;display:grid;place-items:center;background:#16161b;padding:10px}
+  #dwCv{image-rendering:pixelated;touch-action:none;cursor:crosshair;box-shadow:0 0 0 1px #ffffff22;background:repeating-conic-gradient(#2a2b33 0% 25%,#1f2027 0% 50%) 0 0/16px 16px}
+  .dwfb{display:flex;gap:6px;align-items:center;padding:6px 10px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:12px;color:var(--dim)}
+  .dwstrip{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#000;border-top:1px solid var(--line);min-height:86px}
+  .dwstrip .fr{flex:0 0 64px;height:64px;border:1.5px solid var(--line);border-radius:8px;background:#1b1b23 center/contain no-repeat;image-rendering:pixelated;position:relative;cursor:pointer}
+  .dwstrip .fr.on{border-color:var(--accent)}.dwstrip .fr i{position:absolute;left:3px;top:2px;font:normal 9px var(--mono,monospace);color:var(--dim)}
+  @media(max-width:700px){.dwmain{flex-direction:column}.dwtools{flex:0 0 auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px;gap:8px}.dwtools .dwx{display:none}.dwtools .tl{flex:1 1 100%;overflow-x:auto}.dwtools .dwpal{flex:1 1 100%;overflow-x:auto;padding:2px}
+    .dwtools .tl{display:flex}.dwtools .tl button{padding:10px 12px;white-space:nowrap}.dwpal{display:flex}.dwpal span{flex:0 0 30px;height:30px}.dwtools label{white-space:nowrap}.dwtools>*{flex:0 0 auto}.dwstrip .fr{flex-basis:54px;height:54px}.dwbar label{display:none}}
   .anline{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#000;border:1px solid var(--line);border-radius:12px;min-height:118px;align-items:stretch}
   .clip{flex:0 0 104px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;position:relative;text-align:center}
   .clip.on{border-color:var(--accent);background:#2fd6511c}.clip.live{box-shadow:0 0 0 2px var(--accent2)}
@@ -429,7 +447,7 @@
         <div class="grid" id="anPick"></div>
       </aside>
       <section>
-        <div class="viewrow" style="flex-wrap:wrap"><span class="tag">Animation</span><input type="text" id="anName" placeholder="name it, e.g. Push ollie land" style="max-width:240px"><button class="small" id="anSave">Save</button><select id="anSaved" style="width:auto;max-width:210px"></select><button class="small" id="anNew">New</button><button class="small" id="anDel">Delete</button></div>
+        <div class="viewrow" style="flex-wrap:wrap"><span class="tag">Animation</span><input type="text" id="anName" placeholder="name it, e.g. Push ollie land" style="max-width:240px"><button class="small" id="anSave">Save</button><select id="anSaved" style="width:auto;max-width:210px"></select><button class="small" id="anNew">New</button><button class="small" id="anDel">Delete</button><button class="small primary" id="dwFromChain" title="Open these frames in the pixel editor and change them by hand">✎ Draw on these frames</button></div>
         <div class="box"><div class="lbl"><span>Preview</span><span id="anInfo"></span></div><div class="checker" id="anStage" style="min-height:300px"><canvas id="anCv"></canvas></div></div>
         <div class="controls"><button class="small" id="anPlay">❚❚ Pause</button><label>FPS <input type="range" id="anFps" min="1" max="24" value="10"></label><span id="anFpsV">10</span><label>Frame <input type="range" id="anScrub" min="0" max="0" value="0" style="width:200px"></label><label>Zoom <input type="range" id="anZoom" min="1" max="10" value="5"></label></div>
         <h3 style="margin-top:18px">Chain <span class="muted" style="text-transform:none;letter-spacing:0;font-size:11px">· clips play left to right · tap one to edit it</span></h3>
@@ -439,6 +457,10 @@
       <aside class="ar">
         <h3>Selected clip</h3>
         <div id="anClip"></div>
+        <h3>Draw your own</h3>
+        <div class="muted" style="margin-bottom:8px">Make a brand new animation pixel by pixel, or reopen one you drew.</div>
+        <select id="dwSaved" style="width:100%"><option value="">My drawings…</option></select>
+        <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px;font-size:12.5px">New: <input type="number" id="dwNW" value="64" min="8" max="512" style="width:58px" title="width in pixels"> × <input type="number" id="dwNH" value="64" min="8" max="512" style="width:58px" title="height in pixels"> px · <input type="number" id="dwNN" value="4" min="1" max="64" style="width:50px" title="frames"> frames <button class="small" id="dwNew">＋ Blank</button></div>
         <h3>Save the animation</h3>
         <div class="row" style="flex-wrap:wrap"><button class="small primary" id="anSheet">Sprite sheet PNG</button><button class="small" id="anGif">GIF</button><select id="anGifScale" style="width:auto" title="GIF size"><option value="2">GIF ×2</option><option value="4" selected>GIF ×4</option><option value="6">GIF ×6</option></select></div>
         <div class="row" style="margin-top:8px"><button class="small" id="anToLab">＋ Add to Characters</button></div>
@@ -466,7 +488,7 @@
           <label><input type="checkbox" id="play" checked> Play</label>
           <span id="dims"></span>
           <div style="flex:1"></div>
-          <button class="small" id="toChain" title="Add this sprite as a clip in the Animate tab">＋ Add to chain</button>
+          <button class="small" id="toChain" title="Add this sprite as a clip in the Animate tab">＋ Add to chain</button><button class="small" id="toDraw" title="Open this sprite in the pixel editor and redraw its frames">✎ Draw on it</button>
           <button class="small" id="savePng">Save this sheet</button>
           <button class="small" id="toGame" title="Save this character's outfit as game-size sheets, ready for the Send to Unity shortcut on your Desktop" style="border-color:var(--accent);color:var(--accent)">🎮 Send outfit to game</button>
         </div>
@@ -1497,7 +1519,8 @@ window.Anim=(()=>{
     const first=sheetOf(A.clips[0]),name=$('anName').value.trim()||'New animation',ch=first?first.char:'Zeke';
     c.toBlob(async b=>{const ok=await addImage(b,`made/${name}-${Date.now()}.png`,{char:ch,name,folder:ch+' · My animations',frames:A.frames.length});if(ok){CANON={};renderChips();renderList();renderPick();toast(`"${name}" is in Characters under ${ch} · My animations`)}},'image/png')};
   $('toChain').onclick=()=>{if(!S.cur)return;add(S.cur);toast(`Added "${S.cur.name}" to the chain (Animate tab)`)};
-  return{add,open(){A.open=true;srcCache.clear();renderPick();renderPresets();refresh();requestAnimationFrame(loop)},close(){A.open=false}};
+  function frameCanvases(){flatten();return A.frames.map(F=>{const c=document.createElement('canvas');c.width=A.W;c.height=A.H;drawFrame(c.getContext('2d'),F,0);return c})}
+  return{add,srcOf,frameCanvases,char:()=>{const f=A.clips[0]&&sheetOf(A.clips[0]);return f?f.char:A.char},open(){A.open=true;srcCache.clear();renderPick();renderPresets();refresh();requestAnimationFrame(loop);if(window.Draw)Draw.listSaved()},close(){A.open=false}};
 })();
 
 ;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));const a=document.querySelector('main>aside.right');if(t==='r'&&a)a.scrollTop=0};
@@ -1507,5 +1530,143 @@ window.Anim=(()=>{
     const el=k==='partsH'?document.getElementById('partsH'):k==='boardBox'?document.getElementById('boardBox'):k==='outfits'?document.getElementById('outfitsH'):k==='fx'?hs.find(h=>/changers/i.test(h.textContent)):hs.find(h=>/advanced|all colors/i.test(h.textContent));
     if(el&&el.offsetParent!==null)a.scrollTo({top:el.offsetTop-a.offsetTop-46,behavior:'smooth'})}})();
 </script>
+<div id="dw" hidden>
+  <div class="dwbar"><b>✎ DRAW</b><input type="text" id="dwName" placeholder="name this animation"><span class="sp"></span>
+    <button class="small" id="dwUndo" title="Undo">↶</button><button class="small" id="dwRedo" title="Redo">↷</button><button class="small" id="dwPlay">▶ Play</button>
+    <label>FPS <input type="range" id="dwFps" min="1" max="24" value="10" style="width:90px"></label>
+    <button class="small" id="dwPng" title="Download the sprite sheet">PNG</button><button class="small primary" id="dwSave" title="Keep it, and add it to Characters">Save</button><button class="small" id="dwClose">✕</button></div>
+  <div class="dwmain">
+    <div class="dwtools">
+      <div class="tl" id="dwTools"><button data-t="pen" class="on" title="Pencil (B)">✎ Pen</button><button data-t="erase" title="Eraser (E)">◻ Erase</button><button data-t="fill" title="Fill (G)">▨ Fill</button><button data-t="pick" title="Pick a colour from the picture (I)">◉ Pick</button><button data-t="move" title="Slide the whole frame (V)">✥ Move</button><button data-t="pan" title="Scroll around when zoomed in">✋ Pan</button></div>
+      <label>Size <input type="range" id="dwSize" min="1" max="6" value="1"><span id="dwSizeV">1</span></label>
+      <label>Zoom <button class="small" id="dwZo">−</button><span id="dwZv"></span><button class="small" id="dwZi">＋</button></label>
+      <label><input type="checkbox" id="dwOnion" checked> Ghost of last frame</label>
+      <label class="dwx"><input type="checkbox" id="dwMir"> Mirror left/right</label>
+      <label class="dwx"><input type="checkbox" id="dwGrid" checked> Grid</label>
+      <label>Colour <input type="color" id="dwCol" value="#111114"></label>
+      <div class="dwpal" id="dwPal"></div>
+    </div>
+    <div class="dwstage" id="dwStage"><canvas id="dwCv"></canvas></div>
+  </div>
+  <div class="dwfb"><span id="dwInfo"></span><span style="flex:1"></span><button class="small" id="dwAdd" title="New empty frame after this one">＋ Blank</button><button class="small" id="dwDup" title="Copy this frame">⧉ Copy</button><button class="small" id="dwL">◂</button><button class="small" id="dwR">▸</button><button class="small" id="dwFlip" title="Flip this frame left/right">⇋ Flip</button><button class="small" id="dwClr" title="Empty this frame">Clear</button><button class="small" id="dwDel">Remove</button></div>
+  <div class="dwstrip" id="dwStrip"></div>
+</div>
+<script>
+/* ================= Draw: make or change an animation one pixel and one frame at a time ================= */
+window.Draw=(()=>{
+  const $=id=>document.getElementById(id);
+  const D={frames:[],cur:0,W:32,H:32,tool:'pen',col:'#111114',size:1,z:8,undo:[],redo:[],playing:false,id:null,char:'Zeke',timer:0,down:null};
+  const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true});return c};
+  const ctx=c=>c.getContext('2d',{willReadFrequently:true});
+  const cap=()=>Math.max(6,Math.min(60,Math.floor(48e6/(D.W*D.H*4))));
+  /* ---- saved drawings (kept in this browser) ---- */
+  const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('skapa-pixel-draw',1);r.onupgradeneeded=()=>r.result.createObjectStore('drawn',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+    async all(){try{const d=await DB.open();return await new Promise(res=>{const q=d.transaction('drawn').objectStore('drawn').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}catch(e){return[]}},
+    async put(o){try{const d=await DB.open();await new Promise((res,rej)=>{const t=d.transaction('drawn','readwrite');t.objectStore('drawn').put(o);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}},
+    async del(id){try{const d=await DB.open();d.transaction('drawn','readwrite').objectStore('drawn').delete(id)}catch(e){}}};
+  /* ---- view ---- */
+  function fit(){const s=$('dwStage'),w=s.clientWidth-24,h=s.clientHeight-24;D.z=Math.max(1,Math.min(40,Math.floor(Math.min(w/D.W,h/D.H))))}
+  function paint(){const cv=$('dwCv'),z=D.z,W=D.W*z,H=D.H*z;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=W+'px';cv.style.height=H+'px';$('dwZv').textContent='×'+z;
+    const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);
+    if($('dwOnion').checked&&D.frames.length>1&&!D.playing){x.globalAlpha=.28;x.drawImage(D.frames[(D.cur-1+D.frames.length)%D.frames.length],0,0,W,H);x.globalAlpha=1}
+    x.drawImage(D.frames[D.cur],0,0,W,H);
+    if($('dwGrid').checked&&z>=6&&!D.playing){x.strokeStyle='#ffffff14';x.lineWidth=1;x.beginPath();for(let i=1;i<D.W;i++){x.moveTo(i*z+.5,0);x.lineTo(i*z+.5,H)}for(let j=1;j<D.H;j++){x.moveTo(0,j*z+.5);x.lineTo(W,j*z+.5)}x.stroke()}
+    if($('dwMir').checked&&!D.playing){x.strokeStyle='#2fd65188';x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke()}
+    $('dwInfo').textContent=`frame ${D.cur+1} of ${D.frames.length} · ${D.W}×${D.H}px`}
+  const thumb=c=>{const s=Math.max(1,Math.floor(96/Math.max(c.width,c.height)))||1,k=mk(Math.max(1,Math.round(c.width*Math.min(1,96/c.width)*(c.width<96?s:1))),Math.max(1,Math.round(c.height*Math.min(1,96/c.width)*(c.width<96?s:1)))),x=k.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,k.width,k.height);return k.toDataURL()};
+  function strip(only){const el=$('dwStrip');if(only!=null&&el.children[only]){el.children[only].style.backgroundImage=`url(${thumb(D.frames[only])})`;return}
+    el.innerHTML=D.frames.map((f,i)=>`<div class="fr ${i===D.cur?'on':''}" data-i="${i}" style="background-image:url(${thumb(f)})"><i>${i+1}</i></div>`).join('');const on=el.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+  function palette(){const m=new Map();for(const f of D.frames){const d=ctx(f).getImageData(0,0,D.W,D.H).data,st=Math.max(1,Math.floor(d.length/4/40000))*4;for(let i=0;i<d.length;i+=st){if(d[i+3]<200)continue;const k=(d[i]<<16|d[i+1]<<8|d[i+2]);m.set(k,(m.get(k)||0)+1)}}
+    const top=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,18).map(([k])=>'#'+k.toString(16).padStart(6,'0')),base=['#111114','#f4f4ec','#ef4650','#ff7a1a','#ffc531','#2fd651','#2a6bff','#7a2bd6','#ff5fa8','#8d8f96'];
+    const all=[...new Set([...top,...base])].slice(0,30);$('dwPal').innerHTML=all.map(c=>`<span data-c="${c}" class="${c===D.col?'on':''}" style="background:${c}"></span>`).join('')}
+  function setCol(c){D.col=c;$('dwCol').value=c;document.querySelectorAll('#dwPal span').forEach(e=>e.classList.toggle('on',e.dataset.c===c))}
+  function setTool(t){D.tool=t;document.querySelectorAll('#dwTools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('dwCv').style.cursor=t==='pan'?'grab':t==='move'?'move':'crosshair'}
+  /* ---- undo ---- */
+  const snap=i=>({i,d:ctx(D.frames[i]).getImageData(0,0,D.W,D.H)});
+  const snapAll=()=>({all:D.frames.map(f=>ctx(f).getImageData(0,0,D.W,D.H)),cur:D.cur});
+  function push(s){D.undo.push(s);if(D.undo.length>cap())D.undo.shift();D.redo=[];D.dirty=true}
+  function restore(s){if(s.all){const inv=snapAll();D.frames=s.all.map(d=>{const c=mk(D.W,D.H);ctx(c).putImageData(d,0,0);return c});D.cur=Math.min(s.cur,D.frames.length-1);strip();return inv}
+    const inv=snap(s.i);ctx(D.frames[s.i]).putImageData(s.d,0,0);D.cur=s.i;strip();return inv}
+  function undo(){const s=D.undo.pop();if(!s)return;D.redo.push(restore(s));paint()}
+  function redo(){const s=D.redo.pop();if(!s)return;D.undo.push(restore(s));paint()}
+  /* ---- drawing ---- */
+  function dot(x,px,py,erase){const n=D.size,o=Math.floor((n-1)/2),put=(a,b)=>{if(erase)x.clearRect(a-o,b-o,n,n);else x.fillRect(a-o,b-o,n,n)};put(px,py);if($('dwMir').checked)put(D.W-1-px,py)}
+  function line(x,a,b,c,d,erase){let dx=Math.abs(c-a),dy=-Math.abs(d-b),sx=a<c?1:-1,sy=b<d?1:-1,e=dx+dy;for(;;){dot(x,a,b,erase);if(a===c&&b===d)break;const e2=2*e;if(e2>=dy){e+=dy;a+=sx}if(e2<=dx){e+=dx;b+=sy}}}
+  function fill(px,py){const c=D.frames[D.cur],x=ctx(c),id=x.getImageData(0,0,D.W,D.H),d=id.data,W=D.W,H=D.H,q=(py*W+px)*4,t=[d[q],d[q+1],d[q+2],d[q+3]],n=[parseInt(D.col.slice(1,3),16),parseInt(D.col.slice(3,5),16),parseInt(D.col.slice(5,7),16),255];
+    if(t.every((v,i)=>v===n[i]))return;const same=j=>d[j]===t[0]&&d[j+1]===t[1]&&d[j+2]===t[2]&&d[j+3]===t[3],st=[px,py];
+    while(st.length){const y=st.pop(),x0=st.pop();let a=x0;while(a>=0&&same((y*W+a)*4))a--;a++;let up=false,dn=false;for(;a<W&&same((y*W+a)*4);a++){const j=(y*W+a)*4;d[j]=n[0];d[j+1]=n[1];d[j+2]=n[2];d[j+3]=255;
+        if(y>0){const s=same(((y-1)*W+a)*4);if(s&&!up){st.push(a,y-1);up=true}else if(!s)up=false}if(y<H-1){const s=same(((y+1)*W+a)*4);if(s&&!dn){st.push(a,y+1);dn=true}else if(!s)dn=false}}}
+    x.putImageData(id,0,0)}
+  const at=e=>{const r=$('dwCv').getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*D.W),Math.floor((e.clientY-r.top)/r.height*D.H)]};
+  const inb=(x,y)=>x>=0&&y>=0&&x<D.W&&y<D.H;
+  function down(e){if(D.playing)return;e.preventDefault();const cv=$('dwCv');try{cv.setPointerCapture(e.pointerId)}catch(_){}const [px,py]=at(e),c=D.frames[D.cur],x=ctx(c);
+    if(D.tool==='pan'){const s=$('dwStage');D.down={pan:[e.clientX,e.clientY,s.scrollLeft,s.scrollTop]};return}
+    if(D.tool==='pick'){if(inb(px,py)){const d=x.getImageData(px,py,1,1).data;if(d[3]>0){setCol('#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join(''));setTool('pen')}}return}
+    push(snap(D.cur));
+    if(D.tool==='fill'){if(inb(px,py))fill(px,py);paint();strip(D.cur);return}
+    if(D.tool==='move'){D.down={mv:[px,py],img:x.getImageData(0,0,D.W,D.H)};return}
+    x.fillStyle=D.col;dot(x,px,py,D.tool==='erase');D.down={p:[px,py]};paint()}
+  function move(e){if(!D.down)return;const [px,py]=at(e),c=D.frames[D.cur],x=ctx(c);
+    if(D.down.pan){const s=$('dwStage'),p=D.down.pan;s.scrollLeft=p[2]-(e.clientX-p[0]);s.scrollTop=p[3]-(e.clientY-p[1]);return}
+    if(D.down.mv){x.clearRect(0,0,D.W,D.H);x.putImageData(D.down.img,px-D.down.mv[0],py-D.down.mv[1]);paint();return}
+    x.fillStyle=D.col;line(x,D.down.p[0],D.down.p[1],px,py,D.tool==='erase');D.down.p=[px,py];paint()}
+  function up(){if(!D.down)return;const pan=D.down.pan;D.down=null;if(!pan)strip(D.cur)}
+  /* ---- frames ---- */
+  function sel(i){D.cur=Math.max(0,Math.min(D.frames.length-1,i));document.querySelectorAll('#dwStrip .fr').forEach((e,k)=>e.classList.toggle('on',k===D.cur));paint()}
+  function play(on){D.playing=on;$('dwPlay').textContent=on?'❚❚ Stop':'▶ Play';clearInterval(D.timer);if(on)D.timer=setInterval(()=>{D.cur=(D.cur+1)%D.frames.length;sel(D.cur)},1000/+$('dwFps').value);else paint()}
+  function sheet(){const c=mk(D.W*D.frames.length,D.H),x=c.getContext('2d');D.frames.forEach((f,i)=>x.drawImage(f,i*D.W,0));return c}
+  const nm=()=>$('dwName').value.trim()||'My animation';
+  async function save(){const name=nm();$('dwName').value=name;if(!D.id)D.id='d'+Date.now();const c=sheet(),b=await new Promise(r=>c.toBlob(r,'image/png'));
+    const ok=await DB.put({id:D.id,name,W:D.W,H:D.H,n:D.frames.length,fps:+$('dwFps').value,char:D.char,png:b,at:Date.now()});D.dirty=false;
+    if(c.width<=16000)await toLab({id:D.id,name,n:D.frames.length,char:D.char,png:b});
+    toast(ok?`Saved "${name}" · it is in Characters under ${D.char} · My drawings`:'Saved for this visit only (this browser would not keep it)');listSaved()}
+  const inLab=new Map();
+  async function toLab(r){try{const path=`drawn/${r.id}.png`,s=S.sheets.find(q=>q.path===path);
+      if(s){const img=await createImageBitmap(r.png),c=new OffscreenCanvas(img.width,img.height),x=c.getContext('2d');x.drawImage(img,0,0);const data=x.getImageData(0,0,img.width,img.height),pal=new Map();
+        for(let i=0;i<data.data.length;i+=4){if(!data.data[i+3])continue;const k=hex(data.data[i],data.data[i+1],data.data[i+2]);pal.set(k,(pal.get(k)||0)+1)}
+        Object.assign(s,{data,w:img.width,h:img.height,frames:r.n,name:r.name,palette:pal,thumb:null});for(const k of Object.keys(s))if(k[0]==='_')delete s[k];if(typeof THUMBS!=='undefined'&&THUMBS.delete)THUMBS.delete(s.path)}
+      else await addImage(r.png,path,{char:r.char||'Zeke',name:r.name,folder:(r.char||'Zeke')+' · My drawings',frames:r.n});
+      CANON={};renderChips();renderList();if(S.cur&&S.cur.path===path&&typeof select==='function')select(S.cur)}catch(e){console.warn(e)}}
+  async function listSaved(){const all=(await DB.all()).sort((a,b)=>b.at-a.at),el=$('dwSaved');if(el)el.innerHTML='<option value="">My drawings…</option>'+all.map(a=>`<option value="${a.id}">${esc(a.name)} (${a.n}f · ${a.W}×${a.H})</option>`).join('');return all}
+  /* ---- open ---- */
+  function start(frames,o={}){D.frames=frames;D.W=frames[0].width;D.H=frames[0].height;D.cur=0;D.undo=[];D.redo=[];D.id=o.id||null;D.char=o.char||'Zeke';D.dirty=false;$('dwName').value=o.name||'';if(o.fps)$('dwFps').value=o.fps;
+    $('dw').hidden=false;setTool('pen');requestAnimationFrame(()=>{fit();palette();strip();paint()})}
+  function blank(w,h,n){const fr=[];for(let i=0;i<n;i++)fr.push(mk(w,h));start(fr,{})}
+  function fromSheet(img,n,o){const fw=Math.floor(img.width/n),fr=[];for(let i=0;i<n;i++){const c=mk(fw,img.height);c.getContext('2d').drawImage(img,i*fw,0,fw,img.height,0,0,fw,img.height);fr.push(c)}start(fr,o)}
+  async function openSaved(id){const r=(await DB.all()).find(a=>a.id===id);if(!r)return;fromSheet(await createImageBitmap(r.png),r.n,{id:r.id,name:r.name,fps:r.fps,char:r.char})}
+  function close(){if(D.dirty&&!confirm('Close without saving your changes?'))return;play(false);$('dw').hidden=true}
+  /* ---- events ---- */
+  const cv=$('dwCv');cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  $('dwTools').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t)};
+  $('dwPal').onclick=e=>{const s=e.target.closest('[data-c]');if(s){setCol(s.dataset.c);if(D.tool==='erase'||D.tool==='pick')setTool('pen')}};
+  $('dwCol').oninput=e=>setCol(e.target.value);$('dwSize').oninput=e=>{D.size=+e.target.value;$('dwSizeV').textContent=D.size};
+  for(const id of ['dwOnion','dwMir','dwGrid'])$(id).onchange=paint;
+  $('dwZi').onclick=()=>{D.z=Math.min(48,D.z+(D.z<8?1:2));paint()};$('dwZo').onclick=()=>{D.z=Math.max(1,D.z-(D.z<=8?1:2));paint()};
+  $('dwStrip').onclick=e=>{const f=e.target.closest('[data-i]');if(f){play(false);sel(+f.dataset.i)}};
+  $('dwUndo').onclick=undo;$('dwRedo').onclick=redo;$('dwPlay').onclick=()=>play(!D.playing);$('dwFps').oninput=()=>{if(D.playing)play(true)};
+  const struct=fn=>{play(false);push(snapAll());fn();strip();paint()};
+  $('dwAdd').onclick=()=>struct(()=>{D.frames.splice(D.cur+1,0,mk(D.W,D.H));D.cur++});
+  $('dwDup').onclick=()=>struct(()=>{const c=mk(D.W,D.H);c.getContext('2d').drawImage(D.frames[D.cur],0,0);D.frames.splice(D.cur+1,0,c);D.cur++});
+  $('dwDel').onclick=()=>{if(D.frames.length<2){toast('An animation needs at least one frame');return}struct(()=>{D.frames.splice(D.cur,1);D.cur=Math.min(D.cur,D.frames.length-1)})};
+  $('dwL').onclick=()=>{if(D.cur>0)struct(()=>{[D.frames[D.cur-1],D.frames[D.cur]]=[D.frames[D.cur],D.frames[D.cur-1]];D.cur--})};
+  $('dwR').onclick=()=>{if(D.cur<D.frames.length-1)struct(()=>{[D.frames[D.cur+1],D.frames[D.cur]]=[D.frames[D.cur],D.frames[D.cur+1]];D.cur++})};
+  $('dwFlip').onclick=()=>{push(snap(D.cur));const c=D.frames[D.cur],k=mk(D.W,D.H),x=k.getContext('2d');x.translate(D.W,0);x.scale(-1,1);x.drawImage(c,0,0);const y=ctx(c);y.clearRect(0,0,D.W,D.H);y.drawImage(k,0,0);strip(D.cur);paint()};
+  $('dwClr').onclick=()=>{push(snap(D.cur));ctx(D.frames[D.cur]).clearRect(0,0,D.W,D.H);strip(D.cur);paint()};
+  $('dwSave').onclick=save;$('dwClose').onclick=close;
+  $('dwPng').onclick=()=>sheet().toBlob(b=>download(b,`${nm().replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')}_${D.frames.length}f_${D.W}x${D.H}.png`),'image/png');
+  window.addEventListener('keydown',e=>{if($('dw').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();
+    if((e.metaKey||e.ctrlKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return}if(e.metaKey||e.ctrlKey)return;
+    const t={b:'pen',e:'erase',g:'fill',i:'pick',v:'move'}[k];if(t)setTool(t);else if(k==='arrowleft'||k===',')sel(D.cur-1);else if(k==='arrowright'||k==='.')sel(D.cur+1);else if(k===' '){e.preventDefault();play(!D.playing)}else if(k==='escape')close();e.stopPropagation()},true);
+  window.addEventListener('resize',()=>{if(!$('dw').hidden){fit();paint()}});
+  /* ---- ways in ---- */
+  function openChain(){const fr=window.Anim&&Anim.frameCanvases?Anim.frameCanvases():[];if(!fr.length){toast('The chain is empty: add a clip, or start a blank one');return}start(fr,{name:$('anName').value.trim(),fps:+$('anFps').value,char:Anim.char()})}
+  function openSprite(sh){if(!sh)return;const src=Anim.srcOf(sh),n=Math.max(1,sh.frames||1);fromSheet(src,n,{name:sh.name+' (mine)',char:sh.char})}
+  function openBlank(){const w=Math.max(8,Math.min(512,parseInt($('dwNW').value,10)||64)),h=Math.max(8,Math.min(512,parseInt($('dwNH').value,10)||64)),n=Math.max(1,Math.min(64,parseInt($('dwNN').value,10)||4));blank(w,h,n)}
+  setTimeout(async()=>{try{for(const r of await listSaved())if(r.n*r.W<=16000)await toLab(r)}catch(e){}},1800);
+  $('dwFromChain').onclick=openChain;$('dwNew').onclick=openBlank;$('dwSaved').onchange=e=>{if(e.target.value)openSaved(e.target.value);e.target.value=''};$('toDraw').onclick=()=>{if(S.cur)openSprite(S.cur)};
+  return{openChain,openSprite,openBlank,openSaved,listSaved,D};
+})();
+</script>
+
 </body>
 </html>
