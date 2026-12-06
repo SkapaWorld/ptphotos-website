@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <title>SKAPA Merch Lab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Merch Lab"><meta name="theme-color" content="#070709"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
@@ -303,7 +302,7 @@ async function loadGLB(buf){
 /* built-in garments ship as geometry JSON + JPEG textures (same data as the .glb, in web-friendly files) */
 async function loadPacked(url,G){const j=await (await fetch(url)).json(),b=(s,T)=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer)};
   const im0=async u=>{if(!u)return null;try{return await createImageBitmap(await (await fetch(u)).blob())}catch(e){return null}};
-  if(j.v===2){const IM=new Map(),imc=u=>{if(!u)return null;if(!IM.has(u))IM.set(u,im0(u));return IM.get(u)},ps=[];for(const q of j.pieces)ps.push({P:b(q.p,Float32Array),N:b(q.n,Float32Array),U:b(q.u,Float32Array),I:b(q.i,Uint32Array),key:q.key,def:q.col,rgb:q.rgb,base:await imc((G&&G.skin&&G.skin[q.key])||q.base||j.base),nrm:await imc(q.nrm||j.nrm)});
+  if(j.v===2){const IM=new Map(),imc=u=>{if(!u)return null;if(!IM.has(u))IM.set(u,im0(u));return IM.get(u)},ps=[];for(const q of j.pieces)ps.push({P:b(q.p,Float32Array),N:b(q.n,Float32Array),U:b(q.u,Float32Array),I:b(q.i,Uint32Array),A:q.a?b(q.a,Uint8Array):null,key:q.key,def:q.col,rgb:q.rgb,base:await imc((G&&G.skin&&G.skin[q.key])||q.base||j.base),nrm:await imc(q.nrm||j.nrm)});
     let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9],tris=0;for(const q of ps){tris+=q.I.length/3;for(let i=0;i<q.P.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],q.P[i+k]);mx[k]=Math.max(mx[k],q.P[i+k])}}
     const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],s=2/Math.max(mx[1]-mn[1],1e-6);for(const q of ps)for(let i=0;i<q.P.length;i+=3)for(let k=0;k<3;k++)q.P[i+k]=(q.P[i+k]-c[k])*s;
     return{parts:ps.map(q=>({...q,color:q.rgb?[...q.rgb,1]:[1,1,1,1],orm:null,hasUV:true,shared:true})),half:[(mx[0]-mn[0])*s/2,1,(mx[2]-mn[2])*s/2],tris}}
@@ -311,18 +310,31 @@ async function loadPacked(url,G){const j=await (await fetch(url)).json(),b=(s,T)
   const im=async u=>{if(!u)return null;try{return await createImageBitmap(await (await fetch(u)).blob())}catch(e){return null}};
   let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<P.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],P[i+k]);mx[k]=Math.max(mx[k],P[i+k])}
   const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],s=2/Math.max(mx[1]-mn[1],1e-6);for(let i=0;i<P.length;i+=3)for(let k=0;k<3;k++)P[i+k]=(P[i+k]-c[k])*s;
-  return{parts:[{P,N,U,I,color:[1,1,1,1],base:await im(j.base),nrm:await im(j.nrm),orm:await im(j.orm),hasUV:true}],half:[(mx[0]-mn[0])*s/2,1,(mx[2]-mn[2])*s/2],tris:I.length/3}}
+  return{parts:[{P,N,U,I,A:j.a?b(j.a,Uint8Array):null,color:[1,1,1,1],base:await im(j.base),nrm:await im(j.nrm),orm:await im(j.orm),hasUV:true}],half:[(mx[0]-mn[0])*s/2,1,(mx[2]-mn[2])*s/2],tris:I.length/3}}
 
+/* cloth looks: kind, threads per unit (a garment is 2 units tall), weave depth, edge sheen */
+const FAB={jersey:[1,190,.55,.55],fleece:[2,120,.8,.75],denim:[3,150,.7,.3],poplin:[4,260,.4,.35],tricot:[5,230,.3,.7],cord:[6,70,1,.4],tape:[3,120,.5,.2],metal:[7,0,0,0],plastic:[8,0,0,0]};
+const fabFor=G=>{const o={_:FAB[G.cloth||'jersey']};for(const [k,label] of G.pieces||[]){const f=(G.fab||{})[k]||(/zip(?!.*tape)|metal|buckle|snap|rivet/i.test(k+' '+label)?'metal':/button/i.test(k+' '+label)?'plastic':/string|cord|lace/i.test(k+' '+label)?'cord':/tape/i.test(k+' '+label)?'tape':null);if(f)o[k]=FAB[f]}return o};
 const BGS={dark:{n:'Dark studio',c:['#2a2b33','#16161b','#0c0c10']},white:{n:'White',c:['#ffffff','#f1f1ee','#dcdcd8']},green:{n:'SKAPA green',c:['#5cf07a','#2fd651','#17963a']},none:{n:'No background'}};
 /* ============ viewer ============ */
 const View=(()=>{
   const VS=`#version 300 es
-  layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aUV;
+  layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec2 aUV;layout(location=3) in vec2 aA;out vec2 vA;
   uniform mat4 uMVP;uniform mat3 uRot,uPre;out vec3 vP,vNm,vW,vN;out vec2 vUV;
-  void main(){vec3 p=uPre*aP,n=uPre*aN;vP=p;vNm=normalize(n);vW=uRot*p;vN=uRot*n;vUV=aUV;gl_Position=uMVP*vec4(p,1.);}`;
+  void main(){vec3 p=uPre*aP,n=uPre*aN;vP=p;vNm=normalize(n);vW=uRot*p;vN=uRot*n;vUV=aUV;vA=aA;gl_Position=uMVP*vec4(p,1.);}`;
   const FS=`#version 300 es
   precision highp float;
-  in vec3 vP,vNm,vW,vN;in vec2 vUV;
+  in vec3 vP,vNm,vW,vN;in vec2 vUV,vA;
+  uniform vec4 uFab; // cloth: kind, threads per unit, weave depth, sheen
+  float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+1.),f.x),f.y);}
+  float wv(vec2 p,float k){
+    if(k<1.5){float x=abs(fract(p.x)-.5);return .55*(1.-2.*x)+.45*(.5+.5*sin(6.2832*(p.y*.8-x*1.1)));} // jersey knit: columns of little V loops
+    if(k<2.5){float x=abs(fract(p.x)-.5);return .3*(1.-2.*x)+.25*(.5+.5*sin(6.2832*(p.y*.8-x)))+.45*vn(p*1.7);} // heavy fleece knit, a bit fuzzy
+    if(k<3.5){return (.5+.5*sin(6.2832*(p.x+p.y)*.5))*(.72+.28*sin(6.2832*(p.x-p.y)*.5));} // twill / denim diagonal
+    if(k<4.5){return .5+.5*sin(3.1416*p.x)*sin(3.1416*p.y);} // plain shirt weave
+    if(k<5.5){return abs(cos(3.1416*p.x));} // smooth tricot ribs
+    return .5+.5*sin(6.2832*(p.x*.6+p.y));} // twisted cord
   uniform sampler2D uBase,uNrm,uORM,uD0,uD1,uPat,uE0,uE1;uniform float uThr;uniform vec4 uPt; // pattern: on, repeats, cos, sin
   uniform float uLa,uChk;uniform vec4 uLt;uniform float uLh;uniform vec4 uZp,uZc,uZu,uZk; // zones: (collarY,collarX,cuffX,cuffY) and colours for collar, cuffs, placket (a = on)
   uniform float uZw;uniform vec4 uZt; // collar point: tipX, tipY, innerX, outerX
@@ -342,7 +354,7 @@ const View=(()=>{
   vec3 pat(vec2 p){p=vec2(uPt.z*p.x-uPt.w*p.y,uPt.w*p.x+uPt.z*p.y)*uPt.y;return lin(texture(uPat,vec2(p.x,-p.y)).rgb);}
   void main(){
     vec3 base=uCol*(uHasBase>.5?lin(texture(uBase,vUV).rgb):vec3(.78));
-    float lum=dot(base,vec3(.2126,.7152,.0722)),rel=pow(clamp(lum/uAvg,0.02,1.5),.55);
+    float lum=dot(base,vec3(.2126,.7152,.0722)),rel=pow(clamp(lum/uAvg,0.02,1.5),.55);rel=rel>1.?1.+(rel-1.)*.35:rel;
     vec3 col=mix(base,uTint*rel,uTintAmt);
     float zr=length(vP.xz),zy=uZp.x+.55*max(0.,zr-.17)+(vP.z<0.?.1:0.),zc=max(smoothstep(zy-.012,zy+.012,vP.y)*(1.-smoothstep(uZp.y-.02,uZp.y+.02,zr)),uZt.x>0.&&vP.z>0.?tri(vec2(abs(vP.x),vP.y),vec2(uZt.z,uZp.x+.04),vec2(uZt.x,uZt.y),vec2(uZt.w,uZp.x+.03)):0.),zu=smoothstep(uZp.z-.02,uZp.z+.02,abs(vP.x))*(1.-smoothstep(uZp.w-.015,uZp.w+.015,vP.y)),zk=(1.-smoothstep(uZw-.006,uZw+.006,abs(vP.x)))*step(0.,vP.z)*(1.-zc);
     if(uPt.x>.5){vec3 w=pow(abs(vNm),vec3(5.));w/=(w.x+w.y+w.z);col=(pat(vP.xy)*w.z+pat(vP.zy)*w.x+pat(vP.xz)*w.y)*rel;}
@@ -353,6 +365,14 @@ const View=(()=>{
       vec3 m=texture(uNrm,vUV).xyz*2.-1.;N=normalize(mat3(T*im,B*im,N)*m);}
     vec3 orm=uHasORM>.5?texture(uORM,vUV).rgb:vec3(1.,.8,0.);
     float rough=clamp(orm.g,.45,1.),ao=mix(1.,orm.r,.6),specK=.035;
+    if(uFab.x>.5&&uFab.x<6.5){ // cloth: fine weave you see up close, soft unevenness from afar
+      rough=uHasORM>.5?rough:(uFab.x>4.5&&uFab.x<5.5?.62:.86);specK=uFab.x>4.5&&uFab.x<5.5?.02:.005;
+      vec3 q=vP*uFab.y;float px=max(length(fwidth(q)),1e-5),fade=1.-smoothstep(.12,.42,px);
+      if(fade>.01){vec3 w=pow(abs(vNm),vec3(6.));w/=(w.x+w.y+w.z);float h=wv(q.xy,uFab.x)*w.z+wv(q.zy,uFab.x)*w.x+wv(q.xz,uFab.x)*w.y;
+        vec3 dpx=dFdx(vW),dpy=dFdy(vW);float dhx=dFdx(h),dhy=dFdy(h);vec3 r1=cross(dpy,N),r2=cross(N,dpx);float det=dot(dpx,r1);
+        N=normalize(abs(det)*N-sign(det)*(dhx*r1+dhy*r2)*uFab.z*fade*.4/uFab.y);col*=1.-.2*uFab.z*fade*(1.-h);}
+      col*=.972+.056*(vn(vP.xy*23.+vP.z*17.)*.5+vn(vP.zy*57.+vP.x*41.)*.5);
+    }else if(uFab.x>7.5){rough=.3;specK=.3;}
     rawA=0.;rawF=0.;vec2 d0,d1;float e0,e1;vec3 t0,t1;vec4 k0=decal(uD0,uE0,uR0,uS0,1.,d0,e0,t0),k1=decal(uD1,uE1,uR1,uS1,-1.,d1,e1,t1);
     bool f0=k0.a>=k1.a;vec4 k=f0?k0:k1,S=f0?uS0:uS1;vec2 dd=f0?d0:d1;float ed=f0?e0:e1;vec3 dat=f0?t0:t1;
     if(k.a>0.003){vec3 kc=lin(k.rgb);
@@ -368,14 +388,21 @@ const View=(()=>{
         rough=mix(rough,mix(.42,.3,sat),cov);specK=mix(specK,mix(.09,.2,sat),cov);ao*=1.-(.35+.25*sat)*clamp(abs(ed)*3.,0.,1.)*cov;
         col=mix(col,kc,cov);
       }else col=mix(col,kc*mix(1.,clamp(rel,.6,1.),.55),k.a*S.w);}
-    vec3 V=normalize(vec3(0.,0.,uDist)-vW);
+    vec3 V=normalize(vec3(0.,0.,uDist)-vW);float nv=max(dot(N,V),0.);
     float la=.56+uLa;vec3 L1=normalize(vec3(sin(la)*.94,uLh,cos(la)*.94)),L2=normalize(vec3(-.8,.15,.5)),L3=normalize(vec3(.2,.6,-1.));
-    float a1=max((dot(N,L1)+.3)/1.3,0.),a2=max((dot(N,L2)+.45)/1.45,0.),a3=max(dot(N,L3),0.);
-    vec3 amb=mix(vec3(.17,.17,.2),vec3(.4,.41,.45),N.y*.5+.5);
-    vec3 light=amb*uLt.w+vec3(1.,.97,.92)*a1*.95*uLt.x+vec3(.72,.8,1.)*a2*.3*uLt.y+vec3(1.)*a3*.25*uLt.z;
-    vec3 H=normalize(L1+V);float sp=pow(max(dot(N,H),0.),mix(120.,10.,rough))*specK*(1.6-rough)*5.*uLt.x;
-    float rim=pow(1.-max(dot(N,V),0.),3.)*.1*uLt.z;
-    vec3 c=col*light*ao+vec3(sp)+rim*(.4+col);
+    float aoV=gl_FrontFacing?vA.x:vA.y*.8;aoV=mix(1.,aoV*aoV,.72);ao*=aoV;
+    vec3 c;
+    if(uFab.x>6.5&&uFab.x<7.5&&k.a<.5){ // metal: mirrors the studio (soft box, side strip, back light)
+      vec3 R=reflect(-V,N);float e=mix(.07,.5,smoothstep(-.7,.8,R.y))*uLt.w+smoothstep(.5,.92,dot(R,L1))*2.4*uLt.x+smoothstep(.7,.96,dot(R,L2))*.9*uLt.y+smoothstep(.55,.9,dot(R,L3))*.9*uLt.z;
+      vec3 F0=mix(vec3(.82),clamp(col*1.9,0.,1.),.55);c=F0*(e+pow(1.-nv,4.)*.5)*mix(.45,1.,ao);
+    }else{
+      float a1=max((dot(N,L1)+.3)/1.3,0.),a2=max((dot(N,L2)+.45)/1.45,0.),a3=max(dot(N,L3),0.);
+      vec3 amb=mix(vec3(.12,.12,.15),vec3(.35,.36,.4),N.y*.5+.5);
+      vec3 light=(amb*uLt.w+vec3(.72,.8,1.)*a2*.3*uLt.y)*ao+vec3(1.,.97,.92)*a1*.9*uLt.x*mix(1.,ao,.55)+vec3(1.)*a3*.25*uLt.z*mix(1.,ao,.4);
+      vec3 H=normalize(L1+V);float sp=pow(max(dot(N,H),0.),mix(90.,7.,rough))*specK*(1.6-rough)*3.2*uLt.x*mix(.4,1.,ao);
+      float rim=pow(1.-nv,3.)*.05*uLt.z*ao;
+      vec3 shn=(col*.85+.1)*uFab.w*pow(1.-nv,2.6)*.2*(uLt.w*.5+a1*uLt.x*.5+a3*uLt.z*.9)*ao;
+      c=col*.9*light+vec3(sp)+rim*(.15+col)+shn;}
     c=c/(1.+c*.22);c=pow(c,vec3(1./2.2));
     if(uChk>.5&&rawA>.05)c=mix(c,mix(vec3(1.,.15,.1),vec3(.1,.95,.3),smoothstep(.5,.88,rawF)),.6);
     o=vec4(c,1.);}`;
@@ -392,15 +419,16 @@ const View=(()=>{
   function init(canvas){cv=canvas;gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:false});if(!gl)throw new Error('no webgl2');
     prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
-    for(const n of ['uMVP','uRot','uPre','uBase','uNrm','uORM','uD0','uD1','uHasBase','uHasNrm','uHasORM','uAvg','uTintAmt','uDist','uTint','uCol','uR0','uR1','uS0','uS1','uPat','uPt','uLa','uChk','uE0','uE1','uThr','uLt','uLh','uZp','uZc','uZu','uZk','uZw','uZt'])U[n]=gl.getUniformLocation(prog,n);
+    for(const n of ['uMVP','uRot','uPre','uBase','uNrm','uORM','uD0','uD1','uHasBase','uHasNrm','uHasORM','uAvg','uTintAmt','uDist','uTint','uCol','uR0','uR1','uS0','uS1','uPat','uPt','uLa','uChk','uE0','uE1','uThr','uLt','uLh','uZp','uZc','uZu','uZk','uZw','uZt','uFab'])U[n]=gl.getUniformLocation(prog,n);
     V.etex={front:tex(null),back:tex(null)};V.ptex=tex(null);white=tex(null);V.dtex={front:tex(null),back:tex(null)};
     for(const s of ['front','back']){gl.bindTexture(gl.TEXTURE_2D,V.dtex[s]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
-    gl.enable(gl.DEPTH_TEST);requestAnimationFrame(frame)}
+    gl.vertexAttrib2f(3,1,1);gl.enable(gl.DEPTH_TEST);requestAnimationFrame(frame)}
   function avgLum(bmp){if(!bmp)return .58;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(bmp,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let s=0;
     for(let i=0;i<d.length;i+=4)s+=.2126*Math.pow(d[i]/255,2.2)+.7152*Math.pow(d[i+1]/255,2.2)+.0722*Math.pow(d[i+2]/255,2.2);return Math.max(.05,s/1024)}
   function setModel(m){const dead=new Set();for(const p of V.parts){gl.deleteVertexArray(p.vao);for(const t of [p.tb,p.tn,p.to])if(t&&t!==white)dead.add(t)}dead.forEach(t=>gl.deleteTexture(t));const TX=new Map(),tx1=b=>{if(!TX.has(b))TX.set(b,tex(b));return TX.get(b)},plum=h=>{const c=[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));return Math.max(.03,.2126*c[0]+.7152*c[1]+.0722*c[2])};
     V.parts=m.parts.map(p=>{const vao=gl.createVertexArray();gl.bindVertexArray(vao);
       [[p.P,3],[p.N,3],[p.U,2]].forEach(([a,n],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)});
+      if(p.A){gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,p.A,gl.STATIC_DRAW);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,2,gl.UNSIGNED_BYTE,true,0,0)}
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.I,gl.STATIC_DRAW);
       const c=p.color;
       return{vao,n:p.I.length,key:p.key,tb:p.base?tx1(p.base):white,tn:p.nrm&&p.hasUV?tx1(p.nrm):null,to:p.orm&&p.hasUV?tx1(p.orm):null,hb:p.base?1:0,col:[c[0],c[1],c[2]],avg:p.def?plum(p.def):p.base?avgLum(p.base)*(.2126*c[0]+.7152*c[1]+.0722*c[2]):Math.max(.05,.78*(.2126*c[0]+.7152*c[1]+.0722*c[2]))}});
@@ -430,6 +458,7 @@ const View=(()=>{
       gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,p.tb);gl.uniform1i(U.uBase,0);gl.uniform1f(U.uHasBase,p.hb);
       gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,p.tn||white);gl.uniform1i(U.uNrm,1);gl.uniform1f(U.uHasNrm,p.tn?1:0);
       gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,p.to||white);gl.uniform1i(U.uORM,2);gl.uniform1f(U.uHasORM,p.to?1:0);
+      gl.uniform4fv(U.uFab,(V.fab&&(V.fab[p.key]||V.fab._))||FAB.jersey);
       if(p.key){const o=V.pieces[p.key]||{};gl.uniform3fv(U.uTint,(o.tint||V.tint).map(v=>Math.pow(v,2.2)));gl.uniform1f(U.uTintAmt,o.tint?1:o.main?V.tintAmt:0);gl.uniform4f(U.uPt,o.main?V.pat.on:0,V.pat.rep,Math.cos(V.pat.rot),Math.sin(V.pat.rot));gl.uniform4fv(U.uZk,o.zk?V.zk:[0,0,0,0]);if(V.skin&&o.main){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,V.skin);gl.uniform1f(U.uHasBase,1);gl.uniform1f(U.uTintAmt,0);gl.uniform4f(U.uPt,0,1,1,0)}}gl.uniform1f(U.uAvg,p.avg);gl.uniform3fv(U.uCol,p.col);gl.drawElements(gl.TRIANGLES,p.n,gl.UNSIGNED_INT,0)}
     gl.bindVertexArray(null)}
   let lastT=0;
@@ -457,12 +486,12 @@ const PLACES={front:[['Left chest',{cx:.2,cy:.44,size:.1}],['Right chest',{cx:-.
 const HAT={front:[['Front panel',{cx:0,cy:.2,size:.3}],['Front small',{cx:0,cy:.2,size:.16}],['Side of front',{cx:.3,cy:.15,size:.14}]],back:[['Back',{cx:0,cy:.1,size:.2}],['Back strap',{cx:0,cy:-.25,size:.12}]]};
 const PANTS={front:[['Leg',{cx:.3,cy:.15,size:.12}],['Center',{cx:0,cy:-.15,size:.25}],['Hip',{cx:.32,cy:.45,size:.08}]],back:[['Center',{cx:0,cy:0,size:.25}],['Corner',{cx:-.3,cy:.4,size:.1}]]};
 const HOODP={front:[['Left chest',{cx:.28,cy:.33,size:.1}],['Right chest',{cx:-.28,cy:.33,size:.1}],...PLACES.front.slice(2)],back:PLACES.back};
-const BUILTIN=[{id:'buttonup',name:'Button-up shirt',sub:'long sleeve · real pieces',icon:'👔',len:30,url:'merch/models/dress.json',same:true,placket:.062,pieces:[['body','Body',1],['collar','Collar'],['cuff','Cuffs'],['yoke','Back yoke'],['pocket','Chest pocket'],['placket','Button strip'],['buttons','Buttons',2]]},
+const BUILTIN=[{id:'buttonup',cloth:'poplin',name:'Button-up shirt',sub:'long sleeve · real pieces',icon:'👔',len:30,url:'merch/models/dress.json',same:true,placket:.062,pieces:[['body','Body',1],['collar','Collar'],['cuff','Cuffs'],['yoke','Back yoke'],['pocket','Chest pocket'],['placket','Button strip'],['buttons','Buttons',2]]},
   {id:'zeketee',name:"Zeke's tee",sub:'from the game · hem tag',icon:'👕',len:28,url:'merch/models/zeketee.json',uvpat:{tiedye:['Tie-dye','merch/models/zeke-shirt-tiedye.jpg'],daisies:['Daisies','merch/models/zeke-shirt-daisies.jpg']},pieces:[['shirt','Shirt',1],['tag','Hem tag']]},
-  {id:'hoodie',name:'Zip hoodie',places:HOODP,sub:"from Zeke's wardrobe · real pieces",icon:'🧥',len:27,url:'merch/models/hoodie.json',same:true,pieces:[['body','Body & sleeves',1],['hood','Hood'],['pocket','Pockets'],['strings','Drawstrings'],['tape','Zipper tape'],['zip','Zipper',2]]},
-  {id:'hoodieb',name:'Zip hoodie · purple sleeve',places:HOODP,sub:'edited in Blender · 7 pieces',icon:'🧥',len:27,url:'merch/models/hoodie-blender.json',pieces:[['Body_and_sleeves','Body & right sleeve',1],['Hood','Hood'],['Left_sleeve','Left sleeve'],['Pockets','Pockets'],['Drawstrings','Drawstrings'],['Zipper_tape','Zipper tape'],['Zipper','Zipper',2]]},
-  {id:'zekejeans',name:"Zeke's jeans",sub:'from the game · as made',icon:'👖',len:30,url:'merch/models/zekejeans.json',asMade:true,places:PANTS,pieces:[['jeans','Jeans',1]]},
-  {id:'posh',name:'Track jacket',sub:'zip-up · colour block',icon:'🧥',len:27,url:'merch/models/posh.json',pieces:[['white','Main panels',1],['navy','Contrast panels, collar & cuffs'],['hem','Hem band'],['tape','Zipper tape'],['zip','Zipper pull']]}];
+  {id:'hoodie',cloth:'fleece',name:'Zip hoodie',places:HOODP,sub:"from Zeke's wardrobe · real pieces",icon:'🧥',len:27,url:'merch/models/hoodie.json',same:true,pieces:[['body','Body & sleeves',1],['hood','Hood'],['pocket','Pockets'],['strings','Drawstrings'],['tape','Zipper tape'],['zip','Zipper',2]]},
+  {id:'hoodieb',cloth:'fleece',name:'Zip hoodie · purple sleeve',places:HOODP,sub:'edited in Blender · 7 pieces',icon:'🧥',len:27,url:'merch/models/hoodie-blender.json',pieces:[['Body_and_sleeves','Body & right sleeve',1],['Hood','Hood'],['Left_sleeve','Left sleeve'],['Pockets','Pockets'],['Drawstrings','Drawstrings'],['Zipper_tape','Zipper tape'],['Zipper','Zipper',2]]},
+  {id:'zekejeans',cloth:'denim',name:"Zeke's jeans",sub:'from the game · as made',icon:'👖',len:30,url:'merch/models/zekejeans.json',asMade:true,places:PANTS,pieces:[['jeans','Jeans',1]]},
+  {id:'posh',cloth:'tricot',name:'Track jacket',sub:'zip-up · colour block',icon:'🧥',len:27,url:'merch/models/posh.json',pieces:[['white','Main panels',1],['navy','Contrast panels, collar & cuffs'],['hem','Hem band'],['tape','Zipper tape'],['zip','Zipper pull']]}];
 const PATIMG=[{key:'merch/patterns/s-pattern-skapa.png',name:'SKAPA S'}];
 const places=()=>((garments().find(g=>g.id===S.gar)||{}).places||PLACES)[S.side];
 const S={gar:'buttonup',side:'front',color:'#ffffff',orig:false,cut:false,pre:{},prints:{front:null,back:null},pat:{type:'none',c2:'#111114',scale:45,rot:0,key:null,cut:false,name:'',img:null,imgName:'',recolor:false}};
@@ -572,7 +601,7 @@ const inch=p=>{const a=artOf(p),L=glen();return{w:p.size*L*a.fw,h:p.size*L*a.fh,
 const f2=v=>(Math.round(v*4)/4).toFixed(2).replace(/\.?0+$/,'');
 function apply(){const V=View.V,Z=gNow().zones,lz=h=>h?[...hex3(h).map(v=>Math.pow(v,2.2)),1]:[0,0,0,0];
   if(Z){V.zp=[Z.collar[0],Z.collar[1],Z.cuff[0],Z.cuff[1]];V.zw=Z.placket;V.zt=Z.tip||[0,0,0,0];V.zc=lz(S.parts.collar);V.zu=lz(S.parts.cuff);V.zk=lz(S.parts.placket)}else{V.zp=[9,0,9,-9];V.zw=0;V.zt=[0,0,0,0];V.zc=V.zu=V.zk=[0,0,0,0]}
-  V.pieces={};{const G=gNow();for(const [k,,m] of G.pieces||[])V.pieces[k]={main:m===1||(!!G.same&&!m&&!S.parts[k]),zk:m===1,tint:m!==1&&S.parts[k]?hex3(S.parts[k]):null};if(G.placket){V.zw=G.placket;V.zk=lz(S.parts.placket)}}V.thr=2*Math.PI/(THREAD_IN*2/glen());V.tint=hex3(S.color);V.tintAmt=S.orig?0:1;
+  V.pieces={};V.fab=fabFor(gNow());{const G=gNow();for(const [k,,m] of G.pieces||[])V.pieces[k]={main:m===1||(!!G.same&&!m&&!S.parts[k]),zk:m===1,tint:m!==1&&S.parts[k]?hex3(S.parts[k]):null};if(G.placket){V.zw=G.placket;V.zk=lz(S.parts.placket)}}V.thr=2*Math.PI/(THREAD_IN*2/glen());V.tint=hex3(S.color);V.tintAmt=S.orig?0:1;
   for(const s of ['front','back']){const p=S.prints[s],d=V.dec[s];if(p){d.cx=p.cx;d.cy=p.cy;d.size=p.size;d.rot=p.rot*Math.PI/180*(s==='back'?-1:1);d.fin=p.fin;d.ink=1}else d.on=0}
   V.dirty=true}
 async function syncArt(){for(const s of ['front','back']){const p=S.prints[s];if(!p){View.setDecalArt(s,null);continue}const art=await artCanvas(p.key,p.cut);if(p.fin===1){const st=stitch(p,art);View.setDecalArt(s,st.color);View.setStitch(s,st.data)}else{View.setDecalArt(s,art);View.setStitch(s,null)}}apply();await syncPat()}
