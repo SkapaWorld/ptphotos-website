@@ -72,7 +72,8 @@
   input[type=number]{width:72px}
   body[data-mode=photo] .prod,body[data-mode=photo] .gameonly,body[data-mode=prod] .gameonly,body[data-mode=prod] .photoonly,body[data-mode=game] .nogame,body[data-mode=game] .photoonly,body[data-mode=game] .prod{display:none!important}
   #mode span{padding:8px 12px}
-  body[data-outfit=hoodie] .origonly,body[data-outfit=tee-blender] .origonly,body:not([data-outfit=hoodie]):not([data-outfit=tee-blender]) .hoodonly{display:none!important}
+  body[data-outfit]:not([data-outfit=tee]) .origonly,body:not([data-outfit]) .hoodonly,body[data-outfit=tee] .hoodonly{display:none!important}
+  #zoutfit{flex-wrap:wrap}#zoutfit span{flex:1 1 30%}
   aside>div>h3:first-child{margin-top:18px}aside>div:first-child>h3:first-child{margin-top:0}
   #zk{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#23242e}
   .slot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.slot .chip{text-align:center;border-radius:10px}
@@ -168,7 +169,7 @@
     <aside class="r">
       <div class="gameonly">
         <h3>Outfit</h3>
-        <div class="seg" id="zoutfit"><span data-o="tee" class="on" title="The game's own frames">Tee · game</span><span data-o="tee-blender" title="Zeke redrawn in Blender: patterns and art stay locked to the shirt">Tee · new</span><span data-o="hoodie">Zip hoodie</span></div>
+        <div class="seg" id="zoutfit"><span data-o="tee" class="on" title="The game's own frames">Tee · game</span><span data-o="tee-blender" title="Zeke redrawn in Blender: patterns and art stay locked to the shirt">Tee · new</span><span data-o="hoodie">Zip hoodie</span><span data-o="pullover" title="Zeke's own hoodie from the 2021 files, zipped up">Hoodie · closed</span><span data-o="openhood" title="Zeke's own hoodie from the 2021 files, worn open over his tee">Hoodie · open</span></div>
         <div class="note hoodonly">Drawn fresh in Blender for all 123 frames, so colour, patterns and art sit on the fabric and move with it exactly.</div>
         <h3>Color</h3>
         <div class="sws" id="zsws"></div>
