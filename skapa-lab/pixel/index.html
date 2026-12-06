@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>SKAPA Pixel Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Pixel Lab"><meta name="theme-color" content="#030304"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  :root{
+    --bg:#0c0c0d; --case:#161618; --panel:#1d1d20; --line:#2c2c31; --text:#ececec; --dim:#8b8b93;
+    --accent:#ff4d3d; --accent2:#ffb02e; --ok:#46d37a;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter Tight',system-ui,sans-serif; --dot:'Doto',var(--mono);
+  }
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px}
+  body{padding:18px}
+  .case{height:calc(100vh - 36px);background:var(--case);border:1px solid var(--line);border-radius:28px;
+        box-shadow:inset 0 1px 0 #ffffff10,0 30px 80px #000a;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--dot);font-weight:900;font-size:30px;letter-spacing:2px;line-height:1;white-space:nowrap}
+  .status{white-space:nowrap}
+  @media(max-width:1500px){header .tag,#status{display:none}}
+  .hdrtools{display:flex;gap:10px;align-items:center}
+  .logo span{color:var(--accent)}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px}
+  header .spacer{flex:1}
+  button,.btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;background:var(--panel);
+    color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  button:hover,.btn:hover{border-color:#55555c}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.small{padding:4px 10px;font-size:11px}
+  button:disabled{opacity:.4;cursor:default}
+  main{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;min-height:0}
+  nav.tabs{display:flex;gap:4px;margin-left:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  nav.tabs button{border:0;background:none;padding:6px 13px;color:var(--dim)}
+  nav.tabs button.on{background:var(--accent);color:#fff}
+  nav.tabs button .n{opacity:.6;margin-right:5px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 5px;cursor:pointer;min-width:0}
+  .tile:hover{border-color:#55555c}
+  .tile.on{border-color:var(--accent);background:#2fd6511c}
+  .tile .th{height:62px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#2a2a2f}
+  .tile img{max-width:100%;max-height:60px;image-rendering:pixelated}
+  .tile .nm{font-size:10.5px;line-height:1.2;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .fr{font-family:var(--mono);font-size:9px;color:var(--dim)}
+  .tile .star{position:absolute;top:3px;right:5px;font-size:13px;color:#ffffff40;line-height:1}
+  .tile .star.on{color:var(--accent2)}
+  .tile:hover .star{color:#ffffffaa}.tile:hover .star.on{color:var(--accent2)}
+  .gh{font-family:var(--mono);font-size:10px;color:var(--accent2);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px;display:flex;justify-content:space-between}
+  .soon{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:14px;padding:40px}
+  .soon .big{font-family:var(--dot);font-size:46px;font-weight:900;letter-spacing:3px}
+  .soon ul{text-align:left;color:var(--dim);line-height:1.8;font-size:14px}
+  aside,section{min-height:0;overflow:auto;padding:16px}
+  aside.left{border-right:1px solid var(--line)}
+  aside.right{border-left:1px solid var(--line)}
+  h3{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin:18px 0 8px}
+  h3:first-child{margin-top:0}
+  input[type=text],input[type=search],input[type=number],select{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:10px;padding:7px 10px;font-family:var(--mono);font-size:12px;width:100%}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--dim)}
+  .chip.on{color:var(--text);border-color:var(--accent);background:#2fd6511c}
+  .sheet{padding:7px 9px;border-radius:10px;cursor:pointer;font-size:12px;display:flex;justify-content:space-between;gap:6px}
+  .sheet:hover{background:var(--panel)}
+  .sheet.on{background:#ff4d3d22;outline:1px solid #ff4d3d66}
+  .sheet small{color:var(--dim);font-family:var(--mono);font-size:10px}
+  .folder{font-family:var(--mono);font-size:10px;color:var(--accent2);margin:12px 0 4px;text-transform:uppercase;letter-spacing:1px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .box .lbl{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+  .checker{background-color:#3a3a40;background-image:linear-gradient(45deg,#44444a 25%,transparent 25%),linear-gradient(-45deg,#44444a 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#44444a 75%),linear-gradient(-45deg,transparent 75%,#44444a 75%);
+    background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:240px;overflow:hidden}
+  canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+  .stage canvas{max-width:100%;height:auto!important;object-fit:contain}
+  .stage .box{min-width:0}
+  #boardBox h3{margin-top:18px}
+  .sheetview{margin-top:14px}
+  .sheetview .checker{min-height:auto;padding:10px;overflow-x:auto;justify-content:flex-start}
+  .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .controls label{display:flex;gap:6px;align-items:center}
+  .controls input[type=number]{width:64px}
+  .group{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;background:var(--panel)}
+  .group .top{display:flex;align-items:center;gap:8px}
+  .group .name{flex:1;font-weight:600}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sw{position:relative;width:34px;height:34px;border-radius:9px;border:1px solid #0006;cursor:pointer;overflow:hidden}
+  .sw .new{position:absolute;right:0;bottom:0;width:50%;height:50%;border-top-left-radius:6px;border:1px solid #0008}
+  .sw.sel{outline:2px solid var(--accent2);outline-offset:1px}
+  .sw input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  input[type=color]{width:38px;height:30px;border:none;background:none;padding:0;cursor:pointer}
+  .outfit{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;font-size:13px}
+  .outfit:hover{background:var(--panel)}
+  .outfit.on{background:#2fd65122;box-shadow:inset 0 0 0 1px var(--accent)}
+  .outfit .n{flex:1;cursor:pointer}
+  .dots{display:flex;gap:3px}
+  .dots i{width:10px;height:10px;border-radius:3px;display:block}
+  .row{display:flex;gap:8px;align-items:center}
+  .muted{color:var(--dim);font-size:12px;line-height:1.5}
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:14px}
+  .empty .big{font-family:var(--dot);font-size:44px;font-weight:900;letter-spacing:3px}
+  .status{font-family:var(--mono);font-size:11px;color:var(--ok)}
+  #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line);border-radius:999px;
+    padding:10px 18px;font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none}
+  #toast.show{opacity:1}
+
+
+  /* ---- levels ---- */
+  #levels{grid-column:1/-1;display:grid;grid-template-columns:270px minmax(0,1fr) 310px;min-height:0}
+  #levels>aside,#levels>section{min-height:0;overflow:auto;padding:16px}
+  #levels>aside.ll{border-right:1px solid var(--line)}#levels>aside.lr{border-left:1px solid var(--line)}
+  .lvbtn{display:block;width:100%;text-align:left;margin-bottom:6px;border-radius:12px;padding:10px 12px}
+  .lvbtn.on{border-color:var(--accent);background:#2fd6511c}
+  .lyr{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;font-size:13px}
+  .lyr:hover{background:var(--panel)}.lyr input{accent-color:var(--accent)}.lyr small{margin-left:auto;color:var(--dim);font-family:var(--mono);font-size:10px}
+  .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .pc{background:#2a2a2f;border:1px solid var(--line);border-radius:10px;height:64px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+  .pc img{max-width:88%;max-height:56px;image-rendering:pixelated}.pc .k{position:absolute;bottom:2px;left:5px;font-family:var(--mono);font-size:8px;color:var(--accent2)}
+  .scene{background:#111;border-radius:16px;overflow:hidden;border:1px solid var(--line);touch-action:none}
+  .scene canvas{width:100%;display:block;image-rendering:pixelated;cursor:default}
+  .lvctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .sprpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-height:170px;overflow:auto;margin-top:6px}
+  .sprpick div{background:#2a2a2f;border-radius:8px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid transparent}
+  .sprpick div:hover{border-color:var(--accent)}.sprpick img{max-height:40px;max-width:90%;image-rendering:pixelated}
+
+  #gameui{grid-column:1/-1;display:grid;grid-template-columns:270px minmax(0,1fr) 300px;min-height:0}
+  #gameui>aside,#gameui>section{min-height:0;overflow:auto;padding:16px}
+  #gameui>aside.gl{border-right:1px solid var(--line)}#gameui>aside.gr{border-left:1px solid var(--line)}
+  #gameui input[type=color]{width:34px;height:28px;border:none;background:none;padding:0;cursor:pointer}
+  #gameui label.rng{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0}#gameui label.rng input{flex:1}
+  #gameui .kits{display:flex;flex-direction:column;gap:6px}
+  #gameui .kit{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--panel)}
+  #gameui .kit.on{border-color:var(--accent);background:#2fd6511c}
+  #gameui .kit .sw{display:flex;gap:3px;position:static;width:auto;height:auto;border:0;border-radius:0;overflow:visible;cursor:inherit}
+  #gameui .kit .sw i{width:12px;height:12px;border-radius:3px;display:block;border:1px solid #0006}
+  #gameui .kit b{flex:1;font-weight:600}
+  #gameui .crow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+  #gameui .seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  #gameui .seg span{flex:1;text-align:center;font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:999px;cursor:pointer;color:var(--dim)}
+  #gameui .seg span.on{background:var(--accent);color:#fff}
+  #gameui label.rng{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0}
+  #gameui label.rng input{flex:1}
+  #gameui .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  #gameui .el{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer}
+  #gameui .el.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  #gameui .el .stage{border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:150px;padding:14px}
+  #gameui .el canvas{max-width:100%;height:auto}
+  #gameui .el .nm{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:8px;display:flex;justify-content:space-between}
+  #gameui .bgseg{display:flex;gap:6px;margin-bottom:12px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  #gameui .bgseg i{width:20px;height:20px;border-radius:6px;cursor:pointer;border:1px solid #fff3;display:block}
+  #gameui .muted{color:var(--dim);font-size:12px;line-height:1.5}
+  #gameui .row{display:flex;gap:8px;align-items:center}
+
+  /* ---- SKAPA brand skin, taken from the game's own UI and the SKAPA tag: night black, chalk-white outlines, LED green, coin gold, a little Vegas purple ---- */
+  :root{--bg:#030304;--case:#0b0b0e;--panel:#141419;--line:#27272f;--text:#f1f1ea;--dim:#8f8f9b;--accent:#2fd651;--accent2:#ffc531;--hot:#ef4650;--chalk:#f4f4ec;--ok:#2fd651;
+    --px:'Press Start 2P',var(--mono);--silk:'Silkscreen',var(--mono)}
+  body{background:radial-gradient(1100px 560px at 78% -12%,#231245 0,transparent 62%),radial-gradient(900px 520px at -5% 112%,#0c2a15 0,transparent 60%),var(--bg)}
+  .case{border:2px solid #2d2d38;box-shadow:0 0 0 1px #000,0 30px 90px #000d}
+  header{background:linear-gradient(#121218,#0b0b0e)}
+  .logo{display:flex;align-items:center;gap:14px;font-family:var(--px);font-size:13px;font-weight:400;letter-spacing:1px}
+  .logo img{height:40px;filter:drop-shadow(0 0 10px #2fd65155)}
+  h3,.tag,.gh,.muted b{font-family:var(--silk)}h3{font-size:11.5px;letter-spacing:1px;color:#a9a9b6}
+  .gh{color:var(--accent2);font-size:11px;border-bottom:1px dashed #33333d;padding-bottom:4px}
+  button,.btn{font-family:var(--silk);border-radius:10px;background:#000;border:1.5px solid #3b3b47;letter-spacing:.5px}
+  button:hover,.btn:hover{border-color:var(--chalk)}
+  button.primary{background:#000;color:var(--accent);border:2px solid var(--chalk);font-family:var(--px);font-size:10px;box-shadow:0 0 16px #2fd65130;padding:9px 14px}
+  button.primary:hover:not(:disabled){background:var(--accent);color:#000}
+  nav.tabs{background:#000;border-radius:12px;border-color:#2d2d38;padding:4px}
+  nav.tabs button{font-family:var(--px);font-size:9px;border-radius:8px;border:0;padding:8px 12px;background:none}
+  nav.tabs button.on{background:#000;color:var(--accent);box-shadow:inset 0 0 0 2px var(--chalk)}
+  nav.tabs button .n{color:var(--accent2);opacity:1}
+  .tile{border-radius:10px}.tile .th{background:#1b1b23}
+  .tile.on,.chip.on,.lvbtn.on,#gameui .kit.on{background:#2fd6511c;border-color:var(--accent)}
+  #gameui .seg span.on{background:#000;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--chalk)}
+  .empty .big{font-family:var(--px);font-size:22px;line-height:1.7;letter-spacing:1px;color:var(--chalk)}.empty .big span{color:var(--accent)}
+  .empty img{width:min(420px,60%);filter:drop-shadow(0 0 26px #2fd65140)}
+  input[type=range]{accent-color:var(--accent)}input[type=checkbox]{accent-color:var(--accent)}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a2a34;border-radius:8px;border:2px solid var(--case)}::-webkit-scrollbar-thumb:hover{background:#3d3d4a}
+  /* ---- families: versions of one sprite live in one stack ---- */
+  .grid{grid-auto-flow:dense}
+  .tile.stack .th{box-shadow:4px -4px 0 -1px #1b1b23,4px -4px 0 0 #3b3b47,8px -8px 0 -1px #1b1b23,8px -8px 0 0 #33333d;margin:8px 8px 0 0}
+  .tile.stack.open{border-color:var(--accent2)}
+  .tile .cnt{position:absolute;top:4px;left:6px;z-index:2;font-family:var(--px);font-size:8px;color:#000;background:var(--accent2);border-radius:5px;padding:3px 4px}
+  .tile.stack .fr{color:var(--accent2)}
+  .fam{grid-column:1/-1;border:1.5px solid var(--accent2);border-radius:12px;padding:8px;background:#17140a}
+  .famh{display:flex;justify-content:space-between;font-family:var(--silk);font-size:11px;color:var(--accent2);margin-bottom:6px;text-transform:uppercase}
+  .famh b{cursor:pointer;color:var(--dim)}
+  #famStrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  label.rng{display:flex;align-items:center;gap:8px;font-family:var(--silk);font-size:11px;color:var(--dim);margin:7px 0}label.rng input[type=range]{flex:1;min-width:0}label.rng span{width:38px;text-align:right;color:var(--text)}
+  label.rng input[type=color]{width:34px;height:24px;border:0;background:none;padding:0}
+  .gmseg{display:flex;gap:3px;background:#000;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:14px}
+  .gmseg span{flex:1;text-align:center;font-family:var(--silk);font-size:11px;padding:7px 4px;border-radius:7px;cursor:pointer;color:var(--dim)}
+  .gmseg span.on{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--chalk)}
+  .gmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:8px}
+  .gmt{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;text-align:center}
+  .gmt:hover{border-color:#55555c}.gmt.on{border-color:var(--accent);background:#2fd6511c}
+  .gmt .th{height:74px;display:flex;align-items:center;justify-content:center;background:#23232c;border-radius:7px}
+  .gmt canvas{max-width:94%;max-height:68px}.gmt .nm{font-size:10.5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+  .gmprev{background:repeating-conic-gradient(#2a2a33 0 25%,#202028 0 50%) 0 0/14px 14px;border-radius:12px;min-height:170px;display:flex;align-items:center;justify-content:center;padding:12px}
+  .gmprev canvas{max-width:100%;max-height:260px}
+
+  /* ---- room to see the art: collapsible side panels, view modes, full screen ---- */
+  main{position:relative}
+  .hbtn{padding:7px 10px;font-size:11px;display:flex;gap:6px;align-items:center}.hbtn.off{color:var(--dim);border-style:dashed}
+  @media(max-width:1250px){.hbtn span{display:none}}
+  main.noL{grid-template-columns:minmax(0,1fr) 330px}main.noR{grid-template-columns:300px minmax(0,1fr)}main.noL.noR{grid-template-columns:minmax(0,1fr)}
+  main.noL>aside.left,main.noL #levels>aside.ll,main.noL #gameui>aside.gl,main.noR>aside.right,main.noR #levels>aside.lr,main.noR #gameui>aside.gr{display:none}
+  main.noL #levels{grid-template-columns:minmax(0,1fr) 310px}main.noR #levels{grid-template-columns:270px minmax(0,1fr)}main.noL.noR #levels{grid-template-columns:minmax(0,1fr)}
+  main.noL #gameui{grid-template-columns:minmax(0,1fr) 300px}main.noR #gameui{grid-template-columns:270px minmax(0,1fr)}main.noL.noR #gameui{grid-template-columns:minmax(0,1fr)}
+  .edge{position:absolute;top:46%;z-index:6;writing-mode:vertical-rl;padding:14px 6px;font-family:var(--px);font-size:8px;letter-spacing:2px;color:var(--accent);border:2px solid var(--chalk);background:#000}
+  .edge.l{left:0;border-left:0;border-radius:0 10px 10px 0}.edge.r{right:0;border-right:0;border-radius:10px 0 0 10px}
+  .edge:hover{background:var(--accent);color:#000}
+  .viewrow{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  #work[data-view=compare] .sheetview,#work[data-view=outfit] .sheetview,#work[data-view=original] .sheetview,#work[data-view=sheet] .stage{display:none}
+  #work[data-view=outfit] .stage,#work[data-view=original] .stage{grid-template-columns:1fr}
+  #work[data-view=outfit] .stage .box:first-child,#work[data-view=original] .stage .box:last-child{display:none}
+  #work[data-view=outfit] .stage canvas,#work[data-view=original] .stage canvas{height:min(58vh,760px)!important;width:auto!important;max-width:100%}
+  #work[data-view=compare] .stage canvas{height:min(50vh,640px)!important;width:auto!important;max-width:100%}
+  #work[data-view=sheet] .sheetview .checker{min-height:50vh;align-items:center}
+  body.fs{padding:0}body.fs .case{height:100vh;border-radius:0;border:0;grid-template-rows:1fr}body.fs header,body.fs .edge{display:none!important}
+  body.fs #work .viewrow{position:sticky;top:0;z-index:4}
+  body.fs #work[data-view=outfit] .stage canvas,body.fs #work[data-view=original] .stage canvas{height:calc(100vh - 210px)!important}
+  body.fs #work[data-view=compare] .stage canvas{height:calc(100vh - 230px)!important}
+  body.fs #work[data-view=sheet] .sheetview .checker{min-height:calc(100vh - 190px)}
+  #fsExit{position:fixed;top:12px;right:14px;z-index:50;background:#000c;border:2px solid var(--chalk);color:var(--accent);font-family:var(--px);font-size:9px;padding:9px 12px;backdrop-filter:blur(6px)}
+  #fsExit small{color:var(--dim);margin-left:6px}
+  .divbtn{position:absolute;top:12px;z-index:7;width:24px;height:30px;padding:0;border-radius:8px;background:#000;border:2px solid var(--chalk);color:var(--accent);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .divbtn:hover{background:var(--accent);color:#000}.divbtn.shut{border-left:0;border-radius:0 8px 8px 0}
+  main.noL #center,main.noL #levels>section,main.noL #gameui>section{padding-left:38px}
+
+  /* ---- Animate tab: chain clips into new animations ---- */
+  #animate{grid-column:1/-1;display:grid;grid-template-columns:270px minmax(0,1fr) 310px;min-height:0}
+  #animate>aside,#animate>section{min-height:0;overflow:auto;padding:16px}
+  #animate>aside.al{border-right:1px solid var(--line)}#animate>aside.ar{border-left:1px solid var(--line)}
+  main.noL #animate>aside.al,main.noR #animate>aside.ar{display:none}
+  main.noL #animate{grid-template-columns:minmax(0,1fr) 310px}main.noR #animate{grid-template-columns:270px minmax(0,1fr)}main.noL.noR #animate{grid-template-columns:minmax(0,1fr)}
+  main.noL #animate>section{padding-left:38px}
+  .anline{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#000;border:1px solid var(--line);border-radius:12px;min-height:118px;align-items:stretch}
+  .clip{flex:0 0 104px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;position:relative;text-align:center}
+  .clip.on{border-color:var(--accent);background:#2fd6511c}.clip.live{box-shadow:0 0 0 2px var(--accent2)}
+  .clip .th{height:56px;display:flex;align-items:center;justify-content:center;background:#1b1b23;border-radius:7px}.clip img{max-height:52px;max-width:92%;image-rendering:pixelated}
+  .clip .nm{font-size:10.5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clip .fr{font-family:var(--mono);font-size:9px;color:var(--accent2)}
+  .clip .no{position:absolute;top:3px;left:5px;font-family:var(--px);font-size:7px;color:var(--dim)}
+  .anarrow{align-self:center;color:var(--dim);font-size:16px;flex:0 0 auto}
+  .anempty{align-self:center;margin:auto;color:var(--dim);font-size:13px;text-align:center}
+  .anrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+  .anrow input[type=number]{width:64px}
+  /* fit narrow windows: side panels slim down, nothing gets pushed off-screen */
+  header{flex-wrap:wrap;row-gap:8px}
+  @media(max-width:1150px){main{grid-template-columns:230px minmax(0,1fr) 270px}main.noL{grid-template-columns:minmax(0,1fr) 270px}main.noR{grid-template-columns:230px minmax(0,1fr)}
+    #levels,#gameui,#animate{grid-template-columns:220px minmax(0,1fr) 260px}}
+  @media(max-width:860px){main{grid-template-columns:170px minmax(0,1fr) 230px}main.noL{grid-template-columns:minmax(0,1fr) 230px}main.noR{grid-template-columns:170px minmax(0,1fr)}
+    main>aside.left .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}}
+  .mtabs{display:none}
+  /* phone: art on top, one panel below, switched with the bar at the bottom */
+  @media(max-width:700px){
+    html,body{font-size:15px;overscroll-behavior:none}body{padding:0}
+    .case{height:100vh;height:100dvh;border:0;border-radius:0}
+    header{padding:8px 10px;gap:8px;flex-wrap:wrap}.logo{font-size:15px;letter-spacing:1px}.logo img{height:22px}header .tag,#status{display:none}
+    nav.tabs{order:9;flex:1 1 100%;margin:0}nav.tabs button{flex:1;padding:9px 2px;font-size:8px}nav.tabs button .n{display:none}
+    .hdrtools{gap:6px}.hdrtools label:has(#folderIn){display:none}.hdrtools .btn,.hdrtools button{padding:8px 10px;font-size:11px}
+    #tglR,#fsBtn,#tglL,.edge{display:none!important}
+    main,main.noL,main.noR{display:flex;flex-direction:column}
+    #levels,#gameui,#animate{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+    #center,#levels>section,#gameui>section,#animate>section{order:0;flex:0 0 44vh;flex-basis:44dvh;padding:10px!important;border-bottom:1px solid var(--line)}
+    main>aside,#levels>aside,#gameui>aside,#animate>aside{order:2;flex:1 1 0;border:0!important;padding:12px 12px 76px;-webkit-overflow-scrolling:touch}
+    body[data-mtab=r] aside.left,body[data-mtab=r] aside.ll,body[data-mtab=r] aside.gl,body[data-mtab=r] aside.al{display:none!important}
+    body:not([data-mtab=r]) aside.right,body:not([data-mtab=r]) aside.lr,body:not([data-mtab=r]) aside.gr,body:not([data-mtab=r]) aside.ar{display:none!important}
+    aside[hidden]{display:none!important}
+    html,body{overflow-x:hidden;max-width:100vw}.case,main{max-width:100vw;min-width:0}#center,#levels>section,#gameui>section,#animate>section,main>aside,#levels>aside,#gameui>aside,#animate>aside{min-width:0;width:100%;max-width:100vw;overflow-x:hidden}
+    .viewrow{flex-wrap:wrap}.viewrow .gmseg{max-width:100%!important;flex:1 1 100%!important;overflow-x:auto}#work .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#work .stage .box{min-width:0;overflow:hidden}
+    .mtabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid var(--line);background:#000;padding-bottom:env(safe-area-inset-bottom)}
+    .mtabs span{flex:1;text-align:center;padding:14px 6px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim)}
+    .mtabs span.on{color:#000;background:var(--accent)}
+    .stage{grid-template-columns:1fr 1fr;gap:8px}#work .stage canvas{height:auto!important;width:auto!important;max-width:100%;max-height:26vh}
+    .empty .big{font-size:26px}.empty img{max-height:60px}
+    button,.btn{padding:10px 13px}#toast{bottom:70px;max-width:92vw;white-space:normal;text-align:center;border-radius:14px}
+  }
+</style>
+</head>
+<body>
+<div class="case">
+  <header>
+    <div class="logo"><img src="models/brand/b17-skapa-tag.png" alt="SKAPA">PIXEL <span>LAB</span></div>
+    <div class="tag">SKAPA · pixel art studio</div>
+    <nav class="tabs" id="tabs"><button class="on" data-tab="characters"><span class="n">1</span>Characters</button><button data-tab="levels"><span class="n">2</span>Levels</button><button data-tab="gameui"><span class="n">3</span>Game UI</button><button data-tab="animate"><span class="n">4</span>Animate</button></nav>
+    <div class="spacer"></div>
+    <span class="status" id="status"></span>
+    <div class="hdrtools" id="hdrtools">
+    <label class="btn" title="Add a folder of sprite PNGs">+ Folder<input id="folderIn" type="file" webkitdirectory directory multiple hidden></label>
+    <label class="btn" title="Add sprite PNG files">+ Files<input id="filesIn" type="file" accept="image/png" multiple hidden></label>
+    <select id="expMode" style="width:auto;border-radius:999px"><option value="all">All outfits</option><option value="active">Current outfit</option></select>
+    <button class="primary" id="exportBtn" disabled>Export</button>
+    </div>
+      <button class="hbtn" id="tglR" title="Hide or show the right tools (press ] )"><span>Tools</span> ☰</button>
+    <button class="hbtn" id="fsBtn" title="Full screen: just the art (press F, Esc to leave)">⛶ <span>Full</span></button>
+  </header>
+  <main>
+    <button class="divbtn" id="tglL" title="Hide or show the left menu (press [ )">◂</button><button class="edge r" id="edgeR" hidden title="Show the tools">◂ TOOLS</button>
+    <aside class="left">
+      <select id="modelMenu" hidden><option value="">Loading models…</option></select>
+      <h3>Character</h3>
+      <div class="chips" id="charChips"></div>
+      <h3>Type</h3>
+      <div class="chips" id="typeChips"></div>
+      <div class="row" style="margin-top:4px"><input type="search" id="search" placeholder="search…"><span class="chip" id="favChip" title="Show favorites only">★</span></div>
+      <div id="sheetList"><div class="muted" style="margin-top:14px">Loading models…</div></div>
+    </aside>
+
+    <div id="levels" hidden>
+      <aside class="ll">
+        <h3>Level</h3><div id="lvList"></div>
+        <h3>Layers</h3><div id="lvLayers"></div>
+        <h3>Pieces <span class="muted" style="font-size:11px;text-transform:none;letter-spacing:0">· tap to add</span></h3><div class="pcs" id="lvPieces"></div>
+      </aside>
+      <section>
+        <div class="scene" id="sceneBox"><canvas id="sceneCv"></canvas></div>
+        <div class="lvctl">
+          <label><input type="checkbox" id="lvPlay" checked> Scroll</label>
+          <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
+          <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
+          <div style="flex:1"></div>
+          <button class="small" id="lvReset">Reset level</button>
+        </div>
+        <div class="row" style="margin-top:12px;flex-wrap:wrap">
+          <button class="primary" id="lvSaveScene">Save scene PNG</button>
+          <button id="lvSavePack">Save level pack (zip)</button>
+          <span class="muted" style="font-size:12px">The pack has every layer in the current look, your edited signs, and a layout file, ready for Unity.</span>
+        </div>
+      </section>
+      <aside class="lr">
+        <h3>Selected piece</h3>
+        <div id="lvSel"><div class="muted">Tap a piece in the scene (or add one from the left) to move it, size it or put art on it.</div></div>
+      </aside>
+    </div>
+<div id="gameui" hidden>
+<aside class="gl">
+      <div class="gmseg" id="gmMode"><span data-m="real" class="on">Real game menu</span><span data-m="new">Build new</span></div>
+      <div id="gmRealL">
+        <h3>Menu section</h3><div class="chips" id="gmGroups"></div>
+        <input type="search" id="gmSearch" placeholder="search…" style="margin-top:8px">
+        <div class="muted" style="margin-top:12px">These are the real pieces from the SKAPA Unity project: main menu, shop, in-game menu, buttons, tutorial. Tap one to recolor it and save it.</div>
+      </div>
+      <div id="gmNewL" hidden>
+      <h3>UI skin</h3>
+      <div class="kits" id="g_kits"></div>
+      <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="small" id="g_kitNew">+ New skin</button><button class="small" id="g_kitDup">Duplicate</button><button class="small" id="g_kitDel">Delete</button></div>
+      <h3>Skin name</h3><input type="text" id="g_kName">
+      <h3>Style</h3><div class="seg" id="g_kStyle"><span data-v="pixel">Pixel</span><span data-v="clean">Clean</span></div>
+      <h3>Colors</h3><div id="g_kColors"></div>
+      <h3>Fonts</h3>
+      <div class="crow">Display <select id="g_kDisp" style="width:150px"></select></div>
+      <div class="crow">Text <select id="g_kFont" style="width:150px"></select></div>
+      <label class="rng">Corners <input type="range" id="g_kRad" min="0" max="40"></label>
+      <label class="rng">Outline <input type="range" id="g_kOut" min="0" max="6"></label>
+      <label class="rng">Depth <input type="range" id="g_kDepth" min="0" max="10"></label>
+      <div class="row" style="margin-top:12px"><button class="small" id="g_kitExp">Save skin file</button><label class="btn small">Load skin<input type="file" id="g_kitImp" accept=".json" hidden></label></div>
+      </div>
+    </aside>
+    <section>
+      <div id="gmReal"><div class="muted">Loading the game menu…</div></div>
+      <div id="gmNew" hidden>
+      <div class="bgseg">Preview on <i data-bg="#16161a" style="background:#16161a"></i><i data-bg="#f2f2ee" style="background:#f2f2ee"></i><i data-bg="checker" style="background:repeating-conic-gradient(#555 0 25%,#333 0 50%) 0 0/12px 12px"></i><i data-bg="kit" style="background:linear-gradient(135deg,var(--accent),var(--accent2))" title="Kit background"></i></div>
+      <div class="board" id="g_board"></div>
+      </div>
+    </section>
+    <aside class="gr">
+      <div id="gmRealR">
+        <h3>Selected piece</h3>
+        <div class="gmprev" id="gmPrev"><span class="muted">Tap a piece</span></div>
+        <div id="gmName" style="margin:8px 0 2px;font-weight:600"></div><div class="muted" id="gmInfo"></div>
+        <h3>Changers</h3>
+        <div class="chips" id="gmFx"></div>
+        <label class="rng">Hue <input type="range" id="gmH" min="-180" max="180" value="0"></label>
+        <label class="rng">Color <input type="range" id="gmS" min="0" max="200" value="100"></label>
+        <label class="rng">Light <input type="range" id="gmB" min="-80" max="80" value="0"></label>
+        <label class="rng">Tint <input type="color" id="gmT" value="#2fd651" style="flex:0 0 34px"><input type="range" id="gmA" min="0" max="100" value="0"></label>
+        <h3>Save</h3>
+        <div class="row" style="flex-wrap:wrap"><button class="small primary" data-rx="1">PNG</button><button class="small" data-rx="2">PNG 2×</button><button class="small" id="gmZip">This section (zip)</button></div>
+        <div class="muted" style="margin-top:8px">Saved with a see-through background. Sizes are capped at 400 px here; the full-size originals are in your Skapa Lab ui folder.</div>
+      </div>
+      <div id="gmNewR" hidden>
+      <h3>Selected element</h3>
+      <div id="g_opts"></div>
+      <h3>Export</h3>
+      <div class="row" style="flex-wrap:wrap"><button class="small" data-x="1">PNG 1×</button><button class="small" data-x="2">PNG 2×</button><button class="small" data-x="4">PNG 4×</button></div>
+      <button class="primary" id="g_expAll" style="margin-top:10px;width:100%">Export all (zip)</button><div class="muted" style="margin-top:8px">Transparent PNGs, ready for Unity, the website or Canva. Pixel style keeps hard pixel edges at every size.</div>
+      </div>
+    </aside>
+  </div>
+    <div id="animate" hidden>
+      <aside class="al">
+        <h3>Add a clip</h3>
+        <div class="muted" style="margin-bottom:8px">Tap a sprite to add it to the end of the chain.</div>
+        <div class="chips" id="anChars"></div>
+        <input type="search" id="anSearch" placeholder="search sprites…" style="margin:8px 0">
+        <div class="grid" id="anPick"></div>
+      </aside>
+      <section>
+        <div class="viewrow" style="flex-wrap:wrap"><span class="tag">Animation</span><input type="text" id="anName" placeholder="name it, e.g. Push ollie land" style="max-width:240px"><button class="small" id="anSave">Save</button><select id="anSaved" style="width:auto;max-width:210px"></select><button class="small" id="anNew">New</button><button class="small" id="anDel">Delete</button></div>
+        <div class="box"><div class="lbl"><span>Preview</span><span id="anInfo"></span></div><div class="checker" id="anStage" style="min-height:300px"><canvas id="anCv"></canvas></div></div>
+        <div class="controls"><button class="small" id="anPlay">❚❚ Pause</button><label>FPS <input type="range" id="anFps" min="1" max="24" value="10"></label><span id="anFpsV">10</span><label>Frame <input type="range" id="anScrub" min="0" max="0" value="0" style="width:200px"></label><label>Zoom <input type="range" id="anZoom" min="1" max="10" value="5"></label></div>
+        <h3 style="margin-top:18px">Chain <span class="muted" style="text-transform:none;letter-spacing:0;font-size:11px">· clips play left to right · tap one to edit it</span></h3>
+        <div class="anline" id="anLine"></div>
+        <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="tag">Quick starts</span><span class="chips" id="anPresets" style="margin:0"></span></div>
+      </section>
+      <aside class="ar">
+        <h3>Selected clip</h3>
+        <div id="anClip"></div>
+        <h3>Save the animation</h3>
+        <div class="row" style="flex-wrap:wrap"><button class="small primary" id="anSheet">Sprite sheet PNG</button><button class="small" id="anGif">GIF</button><select id="anGifScale" style="width:auto" title="GIF size"><option value="2">GIF ×2</option><option value="4" selected>GIF ×4</option><option value="6">GIF ×6</option></select></div>
+        <div class="row" style="margin-top:8px"><button class="small" id="anToLab">＋ Add to Characters</button></div>
+        <div class="muted" style="margin-top:8px">The sheet is one row of equal frames with a see-through background, the same format the game uses. "Add to Characters" puts the new animation in the Characters tab so it can get outfits too. Clips use each sprite's current outfit.</div>
+      </aside>
+    </div>
+    <section id="soon" hidden style="grid-column:1/-1"></section>
+    <section id="center">
+      <div class="empty" id="empty">
+        <img src="models/brand/b17-skapa-tag.png" alt="SKAPA"><div class="big">PICK A <span>SPRITE</span></div>
+        <div class="muted">Pick a model from the menu on the left, or click <b>Link sprites folder</b><br>to add more SKAPA sprite PNGs. Nothing is changed in the originals.</div>
+      </div>
+      <div id="work" hidden>
+        <div class="viewrow"><span class="tag">Show</span><div class="gmseg" id="viewSeg" style="margin:0;flex:1;max-width:520px"><span data-v="all">Everything</span><span data-v="compare">Before / after</span><span data-v="outfit">Outfit only</span><span data-v="original">Original</span><span data-v="sheet">Full sheet</span></div></div>
+        <div id="famStrip" hidden></div>
+        <div class="stage">
+          <div class="box"><div class="lbl"><span>Original</span><span id="sheetName"></span></div><div class="checker"><canvas id="cvA"></canvas></div></div>
+          <div class="box"><div class="lbl"><span>Outfit</span><span id="outfitName"></span></div><div class="checker"><canvas id="cvB"></canvas></div></div>
+        </div>
+        <div class="controls">
+          <label>Frames <input type="number" id="frames" min="1" max="64"></label>
+          <label>FPS <input type="range" id="fps" min="1" max="24" value="8"></label>
+          <label>Zoom <input type="range" id="zoom" min="1" max="8" value="4"></label>
+          <label><input type="checkbox" id="play" checked> Play</label>
+          <span id="dims"></span>
+          <div style="flex:1"></div>
+          <button class="small" id="toChain" title="Add this sprite as a clip in the Animate tab">＋ Add to chain</button>
+          <button class="small" id="savePng">Save this sheet</button>
+          <button class="small" id="toGame" title="Save this character's outfit as game-size sheets, ready for the Send to Unity shortcut on your Desktop" style="border-color:var(--accent);color:var(--accent)">🎮 Send outfit to game</button>
+        </div>
+        <div class="box sheetview"><div class="lbl"><span>Full sheet · outfit applied</span></div><div class="checker"><canvas id="cvSheet"></canvas></div></div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <h3>Outfits</h3>
+      <div id="outfitList"></div>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="newOutfit" placeholder="new outfit name">
+        <button class="small" id="addOutfit">Save</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="small" id="exportJson">Backup outfits</button>
+        <label class="btn small" style="padding:4px 10px;font-size:11px">Load backup<input type="file" id="importJson" accept=".json" hidden></label>
+      </div>
+
+      <div id="boardBox" hidden>
+        <h3>SKAPA board</h3>
+        <div class="muted" style="margin-bottom:8px">This animation has a board. The bottom shows on flip tricks (heelflip, ollie, kick).</div>
+        <div class="chips" id="boardPresets"></div>
+        <div class="group"><div class="top"><span class="name">Board bottom</span><input type="color" id="bBottom"></div></div>
+        <div class="group"><div class="top"><span class="name">Deck / grip</span><input type="color" id="bDeck"></div></div>
+      </div>
+      <h3>Changers <span class="muted" style="text-transform:none;letter-spacing:0;font-size:11px">· whole sprite</span></h3>
+      <div class="chips" id="fxPresets"></div>
+      <label class="rng">Hue <input type="range" id="fxH" min="-180" max="180" value="0"><span id="fxHv">0°</span></label>
+      <label class="rng">Color <input type="range" id="fxS" min="0" max="200" value="100"><span id="fxSv">100%</span></label>
+      <label class="rng">Light <input type="range" id="fxB" min="-80" max="80" value="0"><span id="fxBv">0</span></label>
+      <label class="rng">Tint <input type="color" id="fxT" value="#ffc531" style="flex:0 0 34px"><input type="range" id="fxA" min="0" max="100" value="0"><span id="fxAv">0%</span></label>
+      <div class="row"><button class="small" id="fxReset">Reset changers</button></div>
+      <h3 id="partsH">Clothing parts</h3>
+      <div class="muted" style="margin-bottom:8px" id="partsNote">Pick a color for a part; every shade in it follows. Light/dark stays the same, so the pixel shading holds.</div>
+      <div id="groups"></div>
+
+      <details id="adv"><summary class="tag" style="cursor:pointer;margin:18px 0 8px">Advanced · all colors <span id="colorCount"></span></summary>
+      <div class="muted" style="margin-bottom:6px">Click a swatch to swap one color. Shift-click to select several, then make them a part.</div>
+      <div class="swatches" id="allColors"></div>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="groupName" placeholder="part name, e.g. Shoes"><button class="small" id="makeGroup" disabled>Make part</button>
+        <button class="small" id="resetOutfit">Reset colors</button>
+      </div>
+      </details>
+    </aside>
+  </main>
+</div>
+<div class="mtabs" id="mtabs"><span data-t="l" class="on">Menu</span><span data-t="r">Tools</span></div><div id="toast"></div><button id="fsExit" hidden>✕ Exit full screen <small>Esc</small></button>
+
+<script>
+/* ---------- state ---------- */
+const S = {
+  sheets: [],            // {id, path, folder, name, char, img, data(ImageData), w, h, frames, palette:Map}
+  cur: null,
+  char: 'All',
+  outfits: {},           // char -> [{name, swaps:{hex:hex}}]
+  active: {},            // char -> outfit index
+  groups: {},            // char -> [{name, colors:[hex], pick:hex}]
+  sel: new Set(),
+  frame: 0
+};
+const LS = 'skapaLab.v1';
+const DEFAULT_GROUPS = {
+  Zeke: [
+    {name:'Shirt',  colors:['#ef4650','#d02230','#f25b4f']},
+    {name:'Shorts', colors:['#294484','#215989']},
+    {name:'Flame hair', colors:['#dc4b19','#eb8928']},
+  ],
+  Zia: [
+    {name:'Shirt', colors:['#417b12','#549b1a','#4a8619','#4a8618','#468114','#2b5409','#4c8e17','#34670d','#3b7010']},
+    {name:'Pants', colors:['#22847d','#146a64','#075954','#0b4e49','#146a65','#075a53','#094541','#075855','#146a62','#187872']},
+    {name:'Bag', colors:['#822c4f','#e16898','#a43b65','#681537','#7a294a']},
+    {name:'Wings', colors:['#6a6763','#cdcbc3','#8e8b84','#aca9a1','#e7e5e2']},
+  ]
+};
+const DEFAULT_OUTFITS = {
+  Zeke: [
+    {name:'Original', swaps:{}},
+    {name:'Green Machine', swaps:{'#ef4650':'#3fbf5a','#d02230':'#24863a','#f25b4f':'#5fd474'}},
+    {name:'Blackout', swaps:{'#ef4650':'#3a3a40','#d02230':'#222226','#f25b4f':'#4a4a52','#294484':'#1b1b1f','#215989':'#26262b'}},
+    {name:'Purple Flame', swaps:{'#dc4b19':'#7a4cff','#eb8928':'#b89cff'}},
+  ],
+  Zia: [{name:'Original', swaps:{}}]
+};
+
+const BOARD_BASE={bottom:'#ef4650',deck:'#22262c'};
+const BOARD_PRESETS=[
+  {name:'SKAPA Red',bottom:'#ef4650',deck:'#22262c'},
+  {name:'Flame',bottom:'#f26a1b',deck:'#22262c'},
+  {name:'Ice',bottom:'#6fd3ff',deck:'#1d2a3a'},
+  {name:'Gold',bottom:'#f2c14e',deck:'#22262c'},
+  {name:'Zia Pink',bottom:'#e16898',deck:'#2a1d2a'},
+  {name:'Toxic',bottom:'#7cff4f',deck:'#1b1f1b'},
+  {name:'Blackout',bottom:'#3a3a40',deck:'#141416'},
+  {name:'Clean White',bottom:'#e8e8ec',deck:'#22262c'},
+];
+/* ---------- color utils ---------- */
+const hex = (r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+const rgb = h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+function toHsl([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+    h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,s,l]}
+function fromHsl([h,s,l]){if(!s){const v=Math.round(l*255);return[v,v,v]}
+  const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
+  return[f(h+1/3),f(h),f(h-1/3)].map(v=>Math.round(v*255))}
+const lum = h=>toHsl(rgb(h))[2];
+
+/* ---------- storage ---------- */
+function save(){try{localStorage.setItem(LS,JSON.stringify({outfits:S.outfits,active:S.active,groups:S.groups}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(S,{outfits:d.outfits||{},active:d.active||{},groups:d.groups||{}})}catch(e){}}
+function ensureChar(c){
+  if(!S.outfits[c]) S.outfits[c]=JSON.parse(JSON.stringify(DEFAULT_OUTFITS[c]||[{name:'Original',swaps:{}}]));
+  if(!S.groups[c]||(!S.groups[c].length&&DEFAULT_GROUPS[c])) S.groups[c]=JSON.parse(JSON.stringify(DEFAULT_GROUPS[c]||[]));
+  if(S.active[c]==null) S.active[c]=0;
+  const R=RIDERS[c];
+  if(R){ // a prop with a character riding in it: the rider gets real clothing parts and a few ready looks
+    if(!S.groups[c].some(g=>g.rider))S.groups[c]=[...JSON.parse(JSON.stringify(R.parts)),...S.groups[c].filter(g=>!g.auto)];
+    if(!S.outfits[c][0].seeded){S.outfits[c][0].seeded=true;
+      for(const L of R.looks){const sw={};for(const [part,col] of Object.entries(L.picks)){const g=S.groups[c].find(x=>x.name===part);if(g)Object.assign(sw,groupSwaps(g,col))}S.outfits[c].push({name:L.name,swaps:sw})}}}
+}
+const RIDERS={'Props · Golf cart with Zeke':{label:'Cart',parts:[
+    {name:'Zeke · Shirt',rider:true,colors:['#ea484d','#e9484d','#cb252c','#cb262c']},
+    {name:'Zeke · Shorts',rider:true,colors:['#3c4980','#24588d','#525893']},
+    {name:'Zeke · Flame hair',rider:true,colors:['#d74d00','#d84d00','#e78a00']}],
+  looks:[{name:'Zeke · Green Machine',picks:{'Zeke · Shirt':'#3fbf5a'}},{name:'Zeke · Blackout',picks:{'Zeke · Shirt':'#3a3a40','Zeke · Shorts':'#1f1f24'}},
+    {name:'Zeke · Purple Flame',picks:{'Zeke · Flame hair':'#8a5cff'}},{name:'Zeke · Gold shirt',picks:{'Zeke · Shirt':'#f2c20f'}},{name:'Zeke · Ice',picks:{'Zeke · Shirt':'#7fd4ff','Zeke · Flame hair':'#49b6ff'}}]}};
+const outfit = c=>S.outfits[c][S.active[c]];
+
+/* ---------- loading ---------- */
+function charOf(path){const p=path.toLowerCase();
+  if(p.includes('zia'))return'Zia'; if(p.includes('zeke'))return'Zeke'; if(p.includes('flame'))return'Flame';
+  if(p.includes('skapa'))return'Skapa'; return'Other'}
+function guessFrames(d){
+  const {width:w,height:h,data}=d,cols=[];
+  for(let x=0;x<w;x++){let on=0;for(let y=0;y<h;y++){if(data[(y*w+x)*4+3]){on=1;break}}cols.push(on)}
+  let runs=0,prev=0;for(const c of cols){if(c&&!prev)runs++;prev=c}
+  if(runs>1&&w%runs===0&&Math.abs(w/runs-h)<=h*.35)return runs;
+  let best=1,bd=1e9;for(let f=1;f<=64;f++){if(w%f)continue;const d=Math.abs(w/f-h);if(d<bd){bd=d;best=f}}
+  return best;
+}
+async function addFiles(fileList){
+  const files=[...fileList].filter(f=>/\.png$/i.test(f.name)&&!f.name.startsWith('._')&&!f.name.startsWith('_'));
+  if(!files.length){toast('No PNG sprites found there');return}
+  let n=0;
+  for(const f of files){ if(await addImage(f,f.webkitRelativePath||f.name)) n++; }
+  afterLoad(n);
+}
+async function addImage(f,path,opts={}){
+    if(S.sheets.some(s=>s.path===path))return false;
+    const img=await createImageBitmap(f);
+    const c=new OffscreenCanvas(img.width,img.height),x=c.getContext('2d');x.drawImage(img,0,0);
+    const data=x.getImageData(0,0,img.width,img.height);
+    const pal=new Map();
+    for(let i=0;i<data.data.length;i+=4){if(!data.data[i+3])continue;const k=hex(data.data[i],data.data[i+1],data.data[i+2]);pal.set(k,(pal.get(k)||0)+1)}
+    const parts=path.split('/');
+    const sh={id:S.sheets.length,path,name:opts.name||parts[parts.length-1].replace(/\.png$/i,''),folder:opts.folder||parts.slice(0,-1).slice(-2).join(' / ')||'(files)',
+      char:opts.char||charOf(path),data,w:img.width,h:img.height,frames:opts.frames||guessFrames(data),palette:pal,preloaded:!!opts.char,mask:opts.mask||null};
+    sh.scope=['Props','Effects'].includes(sh.char)?sh.char+' · '+famKey(sh):sh.char;
+    S.sheets.push(sh);ensureChar(sh.scope);return true;
+}
+function afterLoad(n){
+  CANON={};save();
+  status(`${S.sheets.length} sprites linked`);
+  toast(`Linked ${n} sprites`);
+  renderChips();renderList();
+  if(!S.cur&&S.sheets.length)select(S.sheets.find(s=>s.char==='Zeke')||S.sheets[0]);
+  document.getElementById('exportBtn').disabled=!S.sheets.length;
+  renderMenu();
+}
+function renderMenu(){
+  const by={};S.sheets.forEach(s=>{const k=s.preloaded?s.folder:s.char+' · Linked';(by[k]=by[k]||[]).push(s)});
+  $('modelMenu').innerHTML='<option value="">Pick a model…</option>'+Object.keys(by).sort().map(c=>
+    `<optgroup label="${c}">${by[c].map(s=>`<option value="${s.id}" ${S.cur===s?'selected':''}>${s.name.replace(/[<>&]/g,'')}${s.preloaded?'':' · linked'}</option>`).join('')}</optgroup>`).join('');
+}
+async function loadPreloaded(){
+  try{
+    const list=await (await fetch('models/models.json')).json();
+    let done=0;const tick=()=>{done++;if(done%10===0)$('modelMenu').innerHTML=`<option>Loading models… ${done}/${list.length}</option>`};
+    const getMask=async u=>{const mb=await createImageBitmap(await (await fetch(u)).blob());const c=new OffscreenCanvas(mb.width,mb.height),x=c.getContext('2d');x.drawImage(mb,0,0);
+      const md=x.getImageData(0,0,mb.width,mb.height).data,mask=new Uint8Array(md.length/4);for(let k=0;k<mask.length;k++)mask[k]=md[k*4]>127?1:0;return mask};
+    const got=await Promise.all(list.map(async m=>{try{
+      const [b,mask]=await Promise.all([fetch(m.file).then(r=>{if(!r.ok)throw 0;return r.blob()}),m.mask?getMask(m.mask).catch(()=>null):null]);
+      tick();return {m,b,mask}}catch(e){tick();return null}}));
+    let n=0;
+    for(const g of got){if(!g)continue;const m=g.m;
+      if(await addImage(g.b,'preloaded/'+m.file,{char:m.char,name:m.name,folder:m.char+' · '+(m.group||'Animations'),mask:g.mask,frames:m.frames}))n++}
+    afterLoad(n);toast(`${n} SKAPA models ready`);
+  }catch(e){$('modelMenu').innerHTML='<option value="">No preloaded models here: link a folder</option>'}
+}
+
+/* ---------- recolor ---------- */
+function boardColor(r,g,b,board,key){
+  const [h,s,l]=toHsl([r,g,b]),deg=h*360;
+  if(!key){if(s>0.35&&l>0.25&&l<0.82&&(deg<22||deg>330)) key='bottom';
+    else if(l>0.07&&l<0.26) key='deck';}
+  if(!key||!board[key]||board[key].toLowerCase()===BOARD_BASE[key])return null;
+  const [th,ts,tl]=toHsl(rgb(board[key])),bl=toHsl(rgb(BOARD_BASE[key]))[2];
+  return fromHsl([th,ts,Math.min(.97,Math.max(.03,tl+(l-bl)))]);
+}
+/* which pixels are the board's coloured edge/bottom: the hand mask plus any thin red outline hugging the dark deck
+   (catches the back edge and loose flying boards the mask missed, and ignores shirt the mask caught by mistake) */
+function boardBottom(sh){
+  const w=sh.w,h=sh.h,N=w*h,d=sh.data.data,mk=sh.mask,red=new Uint8Array(N),dark=new Uint8Array(N),out=new Uint8Array(N);
+  for(let j=0,i=0;j<N;j++,i+=4){if(!d[i+3])continue;const [hh,s,l]=toHsl([d[i],d[i+1],d[i+2]]),deg=hh*360;
+    if(s>.35&&l>.25&&l<.82&&(deg<=9||deg>=335))red[j]=1;else if(l<.26)dark[j]=1}
+  const nb=(a,j,f)=>{const x=j%w,y=(j-x)/w;for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=w||(!dx&&!dy))continue;if(f(yy*w+xx))return true}}return false};
+  const ero=new Uint8Array(N);for(let j=0;j<N;j++){if(!red[j])continue;const x=j%w,y=(j-x)/w;if(x<1||y<1||x>=w-1||y>=h-1)continue;let ok=1;for(let dy=-1;dy<=1&&ok;dy++)for(let dx=-1;dx<=1;dx++)if(!red[j+dy*w+dx]){ok=0;break}ero[j]=ok}
+  const thick=new Uint8Array(N);for(let j=0;j<N;j++)if(red[j]&&(ero[j]||nb(ero,j,k=>ero[k])))thick[j]=1;
+  let near=new Uint8Array(mk);for(let it=0;it<4;it++){const n2=new Uint8Array(near);for(let j=0;j<N;j++)if(!near[j]&&nb(near,j,k=>near[k]))n2[j]=1;near=n2}
+  const cols=new Uint8Array(w);for(let j=0;j<N;j++)if(mk[j])cols[j%w]=1;
+  const seen=new Uint8Array(N),bad=/fall/i.test(sh.name||'');
+  for(let j0=0;j0<N;j0++){if(!red[j0]||seen[j0])continue;const comp=[j0];seen[j0]=1;let t=0,th=0,nm=0,x0=w,x1=0;
+    for(let q=0;q<comp.length;q++){const j=comp[q],x=j%w,y=(j-x)/w;if(x<x0)x0=x;if(x>x1)x1=x;if(thick[j])th=1;if(near[j])nm=1;if(nb(dark,j,k=>dark[k]))t++;
+      for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=w)continue;const k=yy*w+xx;if(red[k]&&!seen[k]){seen[k]=1;comp.push(k)}}}}
+    if(th||comp.length<3||t/comp.length<.7)continue;
+    if(!nm){let any=0;for(let x=Math.max(0,x0-16);x<Math.min(w,x1+17);x++)if(cols[x]){any=1;break}if(any)continue}
+    for(const j of comp)out[j]=1}
+  for(let j=0;j<N;j++)if(mk[j]&&red[j]&&!(bad&&thick[j]))out[j]=1;
+  return out;
+}
+let CANON={};
+function canonical(c){
+  if(CANON[c])return CANON[c];
+  const list=S.sheets.filter(x=>x.scope===c),cnt=new Map();
+  list.forEach(x=>x.palette.forEach((_,k)=>cnt.set(k,(cnt.get(k)||0)+1)));
+  const set=new Set([...cnt].filter(([k,v])=>v>=Math.max(1,list.length*0.35)).map(([k])=>k));
+  (S.groups[c]||[]).forEach(g=>g.colors.forEach(k=>set.add(k)));
+  return CANON[c]=[...set].map(k=>[k,rgb(k)]);
+}
+function buildMap(sh,swaps){
+  // exact swaps, plus near-shades: map each other color to its closest main color and keep the small difference
+  const m=new Map(),sw=swaps||{},keys=Object.keys(sw);
+  if(!keys.length)return m;
+  const can=canonical(sh.scope);
+  for(const k of sh.palette.keys()){
+    if(sw[k]){m.set(k,rgb(sw[k]));continue}
+    const p=rgb(k);let best=null,bd=1e9;
+    for(const [ck,cr] of can){const d=Math.hypot(p[0]-cr[0],p[1]-cr[1],p[2]-cr[2]);if(d<bd){bd=d;best=[ck,cr]}}
+    if(best&&bd<=50&&sw[best[0]]){const t=rgb(sw[best[0]]);m.set(k,t.map((v,i)=>Math.max(0,Math.min(255,v+p[i]-best[1][i]))))}
+  }
+  return m;
+}
+/* Zeke without a hand mask (big ramp, crashes): find the board edge automatically so it follows the board colour, not the shirt */
+function ensureBoard(sh){if(sh.bmDone)return;sh.bmDone=1;
+  if(sh.mask){sh.bm=boardBottom(sh);return}
+  if(sh.char!=='Zeke'||!/Animations|Big ramp|Crash/i.test(sh.folder||''))return;
+  sh.mask=new Uint8Array(sh.w*sh.h);const b=boardBottom(sh);let any=0;for(let j=0;j<b.length;j++)if(b[j]){any=1;break}
+  if(any)sh.bm=b;else sh.mask=null}
+/* some Zeke sheets paint the shorts in the same blue-grey as his eye rings and teeth; pick out the shorts ones
+   (bigger blobs sitting next to shirt/shorts colours) so they follow the Shorts colour and the face is left alone */
+function shortsAlias(sh){
+  if(sh.char!=='Zeke')return null;
+  const w=sh.w,h=sh.h,N=w*h,d=sh.data.data,fam=new Uint8Array(N),col=new Uint8Array(N);let nf=0;
+  for(let j=0,i=0;j<N;j++,i+=4){if(!d[i+3])continue;
+    if(Math.abs(d[i]-0x3c)<=3&&Math.abs(d[i+1]-0x49)<=3&&Math.abs(d[i+2]-0x80)<=4){fam[j]=1;nf++;continue}
+    const [,sa,l]=toHsl([d[i],d[i+1],d[i+2]]);if(sa>.3&&l>.15&&l<.8)col[j]=1}
+  if(!nf)return null;
+  const out=new Uint8Array(N),seen=new Uint8Array(N),ring=new Int32Array(N).fill(-1);let any=0,id=0;
+  for(let j0=0;j0<N;j0++){if(!fam[j0]||seen[j0])continue;const comp=[j0];seen[j0]=1;let nn=0,cf=0;id++;
+    for(let q=0;q<comp.length;q++){const j=comp[q],x=j%w,y=(j-x)/w;
+      for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=h)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=w)continue;const k=yy*w+xx;
+        if(fam[k]){if(!seen[k]){seen[k]=1;comp.push(k)}}else if(d[k*4+3]&&ring[k]!==id){ring[k]=id;nn++;if(col[k])cf++}}}}
+    const f=cf/Math.max(1,nn);if((comp.length>=10&&f>=.25)||(comp.length>=2&&f>=.6)){for(const j of comp)out[j]=1;any=1}}
+  return any?out:null;
+}
+const FX0={h:0,s:100,b:0,tint:'#ffc531',ta:0};
+const fxOn=f=>f&&(f.h||f.s!==100||f.b||f.ta);
+function fxColor(r,g,b,f){let [h,sa,l]=toHsl([r,g,b]);h=(h+f.h/360+1)%1;sa=Math.max(0,Math.min(1,sa*f.s/100));l=Math.max(0,Math.min(1,l+f.b/200));
+  let c=fromHsl([h,sa,l]);if(f.ta){const [th,ts]=toHsl(rgb(f.tint)),t=fromHsl([th,ts,l]),a=f.ta/100;c=c.map((v,i)=>Math.round(v*(1-a)+t[i]*a))}return c}
+function recolor(sh,swaps,board,fx){
+  ensureBoard(sh);
+  const src=sh.data.data,out=new ImageData(new Uint8ClampedArray(src),sh.w,sh.h),d=out.data,mk=sh.mask,bm=sh.bm;
+  const m=buildMap(sh,swaps),F=fxOn(fx)?Object.assign({},FX0,fx):null,fc=new Map();
+  const useB=mk&&board&&(board.bottom||board.deck);
+  if(!m.size&&!useB&&!F)return out;
+  const st=m.get('#215989'),al=st?(sh.al===undefined?(sh.al=shortsAlias(sh)):sh.al):null;
+  for(let i=0,j=0;i<d.length;i+=4,j++){if(!d[i+3])continue;
+    if(mk){
+      if(bm&&bm[j]){ if(useB){const c=boardColor(d[i],d[i+1],d[i+2],board,'bottom');if(c){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}} continue; }
+      if(mk[j]){const L=(Math.max(d[i],d[i+1],d[i+2])+Math.min(d[i],d[i+1],d[i+2]))/510;if(L<.26){if(useB&&L>.07){const c=boardColor(d[i],d[i+1],d[i+2],board,'deck');if(c){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}}continue}} }
+    if(al&&al[j]){const dl=(Math.max(d[i],d[i+1],d[i+2])+Math.min(d[i],d[i+1],d[i+2]))/2-85;d[i]=st[0]+dl;d[i+1]=st[1]+dl;d[i+2]=st[2]+dl}
+    else{const c=m.get(hex(d[i],d[i+1],d[i+2]));if(c){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}}
+    if(F){const k=d[i]<<16|d[i+1]<<8|d[i+2];let t=fc.get(k);if(!t){t=fxColor(d[i],d[i+1],d[i+2],F);fc.set(k,t)}d[i]=t[0];d[i+1]=t[1];d[i+2]=t[2]}}
+  return out;
+}
+/* auto color parts: anything without hand-made parts (props, effects, druid, linked sprites) gets parts by color family */
+const HUES=[[15,'Red'],[45,'Orange'],[70,'Yellow'],[165,'Green'],[195,'Teal'],[255,'Blue'],[290,'Purple'],[345,'Pink'],[361,'Red']];
+const AUTOED=new Set();
+function autoParts(c){const R=RIDERS[c];if(AUTOED.has(c)||!S.groups[c]||(R?S.groups[c].some(g=>g.auto):S.groups[c].length))return;AUTOED.add(c);
+  const taken=new Set(S.groups[c].flatMap(g=>g.colors)),keep=S.groups[c];
+  const pal=charPalette(c),total=pal.reduce((a,p)=>a+p[1],0)||1,b={};
+  for(const [h,n] of pal){if(taken.has(h))continue;const [hu,sa,l]=toHsl(rgb(h));let name;
+    if(l<.1||l>.94)continue;if(sa<.2){if(l<.22)continue;name='Grey / metal'}else name=HUES.find(x=>hu*360<x[0])[1];
+    (b[name]=b[name]||{n:0,c:[]});b[name].n+=n;if(b[name].c.length<10)b[name].c.push(h)}
+  S.groups[c]=[...keep,...Object.entries(b).filter(([k,v])=>v.n/total>=.025).sort((x,y)=>y[1].n-x[1].n).slice(0,6).map(([k,v])=>({name:(R?R.label+' · ':'')+k+(k==='Grey / metal'||R?'':' parts'),colors:v.c,auto:true}))];
+  CANON={}}
+function groupSwaps(g,pick){
+  // keep each shade's lightness offset relative to the group's middle shade
+  const ls=g.colors.map(lum),base=ls.reduce((a,b)=>a+b,0)/ls.length,[h,s,l]=toHsl(rgb(pick)),res={};
+  g.colors.forEach((c,i)=>{const nl=Math.min(.97,Math.max(.03,l+(ls[i]-base)));res[c]=hex(...fromHsl([h,s,nl]))});
+  return res;
+}
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+let FAVS=new Set(),FAVONLY=false,TYPE='All';
+try{FAVS=new Set(JSON.parse(localStorage.getItem('skapaLab.favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('skapaLab.favs',JSON.stringify([...FAVS]))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const typeOf=s=>s.preloaded?(s.folder.split(' · ')[1]||'Other'):'Linked';
+const CHAR_ORDER=['Zeke','Zia','Druid','Brand','Props','Effects','Skapa','Flame','Other'];
+function thumb(sh){
+  if(sh.thumb)return sh.thumb;
+  const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f),c=document.createElement('canvas');
+  const sc=Math.min(1,120/Math.max(fw,sh.h));c.width=Math.max(1,Math.round(fw*sc));c.height=Math.max(1,Math.round(sh.h*sc));
+  const t=document.createElement('canvas');t.width=fw;t.height=sh.h;t.getContext('2d').putImageData(sh.data,0,0,0,0,fw,sh.h);
+  const x=c.getContext('2d');x.imageSmoothingEnabled=sc<1;x.drawImage(t,0,0,c.width,c.height);
+  return sh.thumb=c.toDataURL();
+}
+function renderChips(){
+  const chars=['All',...[...new Set(S.sheets.map(s=>s.char))].sort((a,b)=>(CHAR_ORDER.indexOf(a)+99)%99-(CHAR_ORDER.indexOf(b)+99)%99)];
+  $('charChips').innerHTML=chars.map(c=>`<span class="chip ${c===S.char?'on':''}" data-c="${esc(c)}">${esc(c)} <small style="opacity:.5">${c==='All'?S.sheets.length:S.sheets.filter(s=>s.char===c).length}</small></span>`).join('');
+  const types=['All',...new Set(S.sheets.filter(s=>S.char==='All'||s.char===S.char).map(typeOf))];
+  if(!types.includes(TYPE))TYPE='All';
+  $('typeChips').innerHTML=types.map(t=>`<span class="chip ${t===TYPE?'on':''}" data-t="${esc(t)}">${esc(t)}</span>`).join('');
+  $('favChip').classList.toggle('on',FAVONLY);
+}
+/* families: "Skate 01 … Skate 08", "HeelFlip (shadow) / no shadow" and so on are versions of one sprite, so they share one stack */
+const OPENF=new Set();let FAMS=[];
+const bare=s=>{const n=s.name.replace(new RegExp('^'+s.char+' (?=\\S)','i'),'');return n.charAt(0).toUpperCase()+n.slice(1)};
+const famKey=s=>{const n=bare(s).replace(/ \(shadow\)| no shadow/gi,'');let p=n;for(;;){const q=p.replace(/\s*\([^)]*\)\s*$/,'').replace(/[\s\-·]*\(?[ХхXx]?\d+\)?[\s\-]*$/,'');if(q===p)break;p=q}
+  p=p.trim();return(!p||/^[\d\s]*$/.test(p))?n:p};
+const famLabel=(s,k)=>{let n=bare(s);if(n.toLowerCase().startsWith(k.toLowerCase()))n=n.slice(k.length);n=n.replace(/^[\s·\-]+/,'').trim();return n||'main'};
+const nat=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true});
+const famOf=sh=>{const k=famKey(sh);return{k,m:S.sheets.filter(s=>s.folder===sh.folder&&famKey(s)===k).sort(nat)}};
+const short=n=>n.replace(/^(360|NFT|Spray NFT|Big ramp|Crash) · /,"");
+const tileHtml=(s,label)=>`<div class="tile ${S.cur===s?'on':''}" data-id="${s.id}" title="${esc(s.name)} · ${s.frames} frames"><span class="star ${FAVS.has(s.path)?'on':''}" data-fav="${s.id}">${FAVS.has(s.path)?'★':'☆'}</span><div class="th"><img src="${thumb(s)}" alt=""></div><div class="nm">${esc(label)}</div><div class="fr">${s.frames}f</div></div>`;
+function renderList(){
+  const q=$('search').value.toLowerCase();
+  const list=S.sheets.filter(s=>(S.char==='All'||s.char===S.char)&&(TYPE==='All'||typeOf(s)===TYPE)&&(!FAVONLY||FAVS.has(s.path))&&(s.name+' '+s.folder).toLowerCase().includes(q));
+  if(!list.length){$('sheetList').innerHTML=`<div class="muted" style="margin-top:14px">${FAVONLY?'No favorites yet. Tap ☆ on a tile to add one.':'Nothing matches.'}</div>`;return}
+  const flat=!!q||FAVONLY;FAMS=[];
+  const groups={};list.forEach(s=>(groups[s.folder]=groups[s.folder]||[]).push(s));
+  $('sheetList').innerHTML=Object.entries(groups).map(([g,arr])=>{
+    let body;
+    if(flat)body=arr.map(s=>tileHtml(s,short(s.name))).join('');
+    else{const fams=new Map();arr.forEach(s=>{const k=famKey(s);if(!fams.has(k))fams.set(k,[]);fams.get(k).push(s)});
+      body=[...fams].map(([k,m])=>{if(m.length<2)return tileHtml(m[0],short(m[0].name));m.sort(nat);
+        const id=g+'|'+k,open=OPENF.has(id),has=m.includes(S.cur),fi=FAMS.push({id,m})-1,face=has?S.cur:m[0];
+        return `<div class="tile stack ${open?'open':''} ${has?'on':''}" data-fam="${fi}" title="${esc(k)} · ${m.length} versions"><span class="cnt">×${m.length}</span><div class="th"><img src="${thumb(face)}" alt=""></div><div class="nm">${esc(short(k))}</div><div class="fr">${open?'▾ close':'▸ open'}</div></div>`+
+          (open?`<div class="fam"><div class="famh"><span>${esc(short(k))} · ${m.length} versions</span><b data-fam="${fi}">close ✕</b></div><div class="grid">${m.map(s=>tileHtml(s,famLabel(s,k))).join('')}</div></div>`:'')}).join('')}
+    return `<div class="gh"><span>${esc(g)}</span><span>${arr.length}</span></div><div class="grid">${body}</div>`}).join('');
+}
+function renderFamStrip(sh){const {k,m}=famOf(sh),el=$('famStrip');el.hidden=m.length<2;
+  el.innerHTML=m.length<2?'':`<span class="tag" style="color:var(--accent2)">${esc(short(k))} · ${m.length} versions</span>`+m.map(s=>`<span class="chip ${s===sh?'on':''}" data-id="${s.id}" title="${esc(s.name)}">${esc(famLabel(s,k))}</span>`).join('')}
+function select(sh){
+  S.cur=sh;if($('modelMenu').value!=String(sh.id))$('modelMenu').value=String(sh.id);S.sel.clear();S.frame=0;
+  $('empty').hidden=true;$('work').hidden=false;
+  $('sheetName').textContent=sh.name;$('frames').value=sh.frames;
+  $('dims').textContent=`${sh.w}×${sh.h}px · ${sh.palette.size} colors · ${sh.char}`;
+  renderList();renderFamStrip(sh);
+  renderRight();draw();
+}
+function charPalette(c){
+  const pal=new Map();
+  for(const s of S.sheets) if(s.scope===c) for(const [k,v] of s.palette) pal.set(k,(pal.get(k)||0)+v);
+  return [...pal.entries()].sort((a,b)=>b[1]-a[1]);
+}
+function renderRight(){
+  const sh=S.cur;if(!sh)return;const c=sh.scope;autoParts(c);const o=outfit(c);
+  $('outfitName').textContent=o.name;
+  $('outfitList').innerHTML=S.outfits[c].map((x,i)=>{
+    const dots=[...Object.values(x.swaps).slice(0,5),...(x.board?[x.board.bottom]:[])].map(v=>`<i style="background:${v}"></i>`).join('');
+    return `<div class="outfit ${i===S.active[c]?'on':''}" data-i="${i}"><span class="n">${x.name}</span><span class="dots">${dots}</span>
+      ${i?`<button class="small" data-del="${i}">×</button>`:''}</div>`}).join('');
+  $('groups').innerHTML=S.groups[c].length?S.groups[c].map((g,gi)=>{
+    const cur=o.swaps[g.colors[0]]||g.colors[0];
+    return `<div class="group"><div class="top"><span class="name">${g.name}</span>
+      <input type="color" data-g="${gi}" value="${g.pick&&o.swaps[g.colors[0]]?g.pick:cur}">
+      <button class="small" data-greset="${gi}">reset</button><button class="small" data-gdel="${gi}">×</button></div>
+      <div class="swatches">${g.colors.map(h=>sw(h,o)).join('')}</div></div>`}).join('')
+    :`<div class="muted">No parts set up for ${c} yet. Select swatches below and make a part (e.g. Shirt).</div>`;
+  const f=Object.assign({},FX0,o.fx||{});$('fxH').value=f.h;$('fxS').value=f.s;$('fxB').value=f.b;$('fxA').value=f.ta;$('fxT').value=f.tint;
+  $('fxHv').textContent=f.h+'°';$('fxSv').textContent=f.s+'%';$('fxBv').textContent=f.b;$('fxAv').textContent=f.ta+'%';
+  $('fxPresets').innerHTML=FXP.map((p,i)=>`<span class="chip ${['h','s','b','ta'].every(k=>(p[k]??FX0[k])===f[k])&&(!p.ta||p.tint===f.tint)?'on':''}" data-fx="${i}">${p.name}</span>`).join('');
+  const isChar=['Zeke','Zia'].includes(c);$('partsH').textContent=isChar?'Clothing parts':RIDERS[c]?'Zeke & cart parts':'Color parts';
+  $('partsNote').textContent=RIDERS[c]?'Zeke has his own shirt, shorts and flame hair here. The cart parts below change the cart without touching him.':isChar?'Pick a color for a part; every shade in it follows. Light/dark stays the same, so the pixel shading holds.':'Found automatically from this sprite\'s colors. Pick a new color for a part; its shading stays.';
+  ensureBoard(sh);const hasBoard=!!sh.mask;
+  $('boardBox').hidden=!hasBoard;
+  if(hasBoard){const b=Object.assign({},BOARD_BASE,o.board||{});$('bBottom').value=b.bottom;$('bDeck').value=b.deck;
+    $('boardPresets').innerHTML=BOARD_PRESETS.map((p,i)=>`<span class="chip ${b.bottom===p.bottom&&b.deck===p.deck?'on':''}" data-bp="${i}"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${p.bottom};margin-right:5px;vertical-align:-1px"></i>${p.name}</span>`).join('')}
+  const pal=charPalette(c);
+  $('colorCount').textContent=`· ${pal.length}`;
+  $('allColors').innerHTML=pal.map(([h])=>sw(h,o,true)).join('');
+  $('makeGroup').disabled=S.sel.size<1;
+}
+function sw(h,o,pick){
+  const n=o.swaps[h];
+  return `<div class="sw ${S.sel.has(h)?'sel':''}" style="background:${h}" title="${h}${n?' → '+n:''}" data-h="${h}">
+    ${n?`<div class="new" style="background:${n}"></div>`:''}${pick?`<input type="color" value="${n||h}" data-one="${h}">`:''}</div>`;
+}
+let cacheKey='',cacheImg=null;
+function recolored(){
+  const sh=S.cur,o=outfit(sh.scope),key=sh.id+JSON.stringify(o.swaps)+JSON.stringify(o.board||{})+JSON.stringify(o.fx||{});
+  if(key!==cacheKey){cacheKey=key;cacheImg=recolor(sh,o.swaps,o.board,o.fx)}
+  return cacheImg;
+}
+function draw(){
+  const sh=S.cur;if(!sh)return;
+  const z=+$('zoom').value,f=Math.max(1,+$('frames').value||1),fw=Math.floor(sh.w/f),fi=S.frame%f;
+  const rc=recolored();
+  for(const [id,img] of [['cvA',sh.data],['cvB',rc]]){
+    const cv=$(id);cv.width=fw;cv.height=sh.h;cv.style.width=fw*z+'px';cv.style.height=sh.h*z+'px';
+    const t=new OffscreenCanvas(sh.w,sh.h);t.getContext('2d').putImageData(img,0,0);
+    cv.getContext('2d').drawImage(t,fi*fw,0,fw,sh.h,0,0,fw,sh.h);
+  }
+  const cs=$('cvSheet');cs.width=sh.w;cs.height=sh.h;cs.style.width=sh.w*Math.max(1,z-2)+'px';cs.style.height=sh.h*Math.max(1,z-2)+'px';
+  cs.getContext('2d').putImageData(rc,0,0);
+}
+let last=0;function loop(t){
+  if($('play').checked&&S.cur&&t-last>1000/+$('fps').value){last=t;S.frame++;draw()}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- export ---------- */
+const safe=s=>s.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');
+function sheetBlob(sh,swaps,board,fx){return new Promise(r=>{const c=document.createElement('canvas');c.width=sh.w;c.height=sh.h;
+  c.getContext('2d').putImageData(recolor(sh,swaps,board,fx),0,0);c.toBlob(r,'image/png')})}
+let DL;const dlReady=(async()=>{try{DL=window.claude?.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
+async function download(blob,name){
+  if(DL){try{await DL.save({filename:name,data:blob});toast('Saved '+name)}catch(e){toast(e?.code==='declined'?'Save cancelled':'Could not save: '+(e?.message||e?.code||'error'))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function exportAll(){
+  if(!window.JSZip){toast('Zip helper not loaded (offline?) — use "Save this sheet"');return}
+  const chars=[...new Set(S.sheets.filter(s=>S.char==='All'||s.char===S.char).map(s=>s.scope))];
+  const pick=$('expMode').value;
+  const zip=new JSZip();let count=0;
+  status('exporting…');
+  for(const c of chars){
+    const outs=pick==='active'?[outfit(c)]:S.outfits[c];
+    for(const o of outs){
+      for(const sh of S.sheets.filter(s=>s.scope===c)){
+        const b=await sheetBlob(sh,o.swaps,o.board,o.fx);
+        const sub=sh.path.split('/').slice(1,-1).join('/');
+        zip.file(`${safe(c)}/${safe(o.name)}/${sub?sub+'/':''}${sh.name}_${safe(o.name)}.png`,b);count++;
+      }
+    }
+  }
+  zip.file('outfits.json',JSON.stringify(Object.fromEntries(chars.map(c=>[c,S.outfits[c]])),null,2));
+  const blob=await zip.generateAsync({type:'blob'});
+  const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  download(blob,`SKAPA-Lab-export-${stamp}.zip`);
+  status(`${S.sheets.length} sprites linked`);toast(`Exported ${count} sprite sheets`);
+}
+
+/* ---------- events ---------- */
+$('folderIn').onchange=e=>addFiles(e.target.files);
+$('filesIn').onchange=e=>addFiles(e.target.files);
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+$('search').oninput=renderList;
+$('modelMenu').onchange=e=>{if(e.target.value!=='')select(S.sheets[+e.target.value])};
+$('typeChips').onclick=e=>{const t=e.target.closest('[data-t]');if(!t)return;TYPE=t.dataset.t;renderChips();renderList()};
+$('favChip').onclick=()=>{FAVONLY=!FAVONLY;renderChips();renderList()};
+$('charChips').onclick=e=>{const el=e.target.closest('[data-c]');if(!el)return;const c=el.dataset.c;S.char=c;TYPE='All';renderChips();renderList();
+  if(c!=='All'&&S.cur?.char!==c){const s=S.sheets.find(x=>x.char===c);if(s)select(s)}};
+$('sheetList').onclick=e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){const sh=S.sheets[+f.dataset.fav];FAVS.has(sh.path)?FAVS.delete(sh.path):FAVS.add(sh.path);saveFavs();f.classList.toggle('on',FAVS.has(sh.path));f.textContent=FAVS.has(sh.path)?'★':'☆';if(FAVONLY)renderList();return}
+  const st=e.target.closest('[data-fam]');
+  if(st){const F=FAMS[+st.dataset.fam];if(!F)return;if(OPENF.has(F.id))OPENF.delete(F.id);else{OPENF.add(F.id);if(!F.m.includes(S.cur)){select(F.m[0]);return}}renderList();return}
+  const el=e.target.closest('.tile');if(el)select(S.sheets[+el.dataset.id])};
+$('famStrip').onclick=e=>{const c=e.target.closest('[data-id]');if(c)select(S.sheets[+c.dataset.id])};
+const SOON={levels:['LEVELS','Pick a level (Las Vegas, School, Krasnodar, Big Ramp) and swap art on billboards, walls and props, with day / night / neon versions.']};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const ch=t==='characters',lv=t==='levels';
+  $('center').hidden=!ch;document.querySelector('aside.left').hidden=!ch;document.querySelector('aside.right').hidden=!ch;
+  $('levels').hidden=!lv;$('gameui').hidden=t!=='gameui';$('animate').hidden=t!=='animate';if(t==='animate')Anim.open();else if(window.Anim)Anim.close();$('soon').hidden=true;$('hdrtools').style.visibility=ch?'':'hidden';
+  if(lv)Levels.open();else Levels.close();if(t==='gameui'){GameUI.open();GameMenu.open()}};
+$('zoom').oninput=()=>draw();
+$('frames').oninput=()=>{S.cur.frames=Math.max(1,+$('frames').value||1);delete S.cur.thumb;draw();const t=document.querySelector(`#sheetList .tile[data-id="${S.cur.id}"]`);if(t){t.querySelector('img').src=thumb(S.cur);t.querySelector('.fr').textContent=S.cur.frames+'f'}};
+$('outfitList').onclick=e=>{
+  const c=S.cur.scope;
+  if(e.target.dataset.del){const x=S.outfits[c].splice(+e.target.dataset.del,1)[0];S.active[c]=0;save();renderRight();draw();toast(`Deleted "${x.name}"`);return}
+  const el=e.target.closest('.outfit');if(el){S.active[c]=+el.dataset.i;save();renderRight();draw()}
+};
+$('addOutfit').onclick=()=>{const c=S.cur?.scope;if(!c)return;const n=$('newOutfit').value.trim()||`Outfit ${S.outfits[c].length}`;
+  S.outfits[c].push({name:n,swaps:{...outfit(c).swaps},board:outfit(c).board?{...outfit(c).board}:undefined,fx:outfit(c).fx?{...outfit(c).fx}:undefined});S.active[c]=S.outfits[c].length-1;$('newOutfit').value='';save();renderRight();draw();
+  toast(`Saved "${n}" — keep tweaking, changes save to it`)};
+$('resetOutfit').onclick=()=>{const o=outfit(S.cur.scope);if(S.active[S.cur.scope]===0){toast('Original stays original');return}o.swaps={};delete o.board;delete o.fx;save();renderRight();draw()};
+function editable(){const c=S.cur.scope;if(S.active[c]===0){
+  S.outfits[c].push({name:`New outfit ${S.outfits[c].length}`,swaps:{}});S.active[c]=S.outfits[c].length-1;toast('Started a new outfit (Original is kept as-is)')}
+  return outfit(c)}
+document.querySelector('aside.right').addEventListener('input',e=>{
+  const t=e.target;if(t.type!=='color')return;const c=S.cur.scope;
+  if(t.dataset.g!=null){const g=S.groups[c][+t.dataset.g],o=editable();g.pick=t.value;Object.assign(o.swaps,groupSwaps(g,t.value))}
+  else if(t.dataset.one){const o=editable();o.swaps[t.dataset.one]=t.value}
+  save();draw();clearTimeout(window._rr);window._rr=setTimeout(renderRight,250);
+});
+document.querySelector('aside.right').addEventListener('click',e=>{
+  const t=e.target,c=S.cur?.scope;if(!c)return;
+  if(t.dataset.greset!=null){const g=S.groups[c][+t.dataset.greset],o=outfit(c);g.colors.forEach(h=>delete o.swaps[h]);delete g.pick;save();renderRight();draw()}
+  if(t.dataset.gdel!=null){S.groups[c].splice(+t.dataset.gdel,1);save();renderRight()}
+  const swEl=t.closest('#allColors .sw');
+  if(swEl&&e.shiftKey){e.preventDefault();const h=swEl.dataset.h;S.sel.has(h)?S.sel.delete(h):S.sel.add(h);renderRight()}
+});
+$('allColors').addEventListener('click',e=>{if(e.shiftKey)e.preventDefault()},true);
+$('boardPresets').onclick=e=>{const el=e.target.closest('[data-bp]');if(!el)return;const p=BOARD_PRESETS[+el.dataset.bp],o=editable();
+  o.board={bottom:p.bottom,deck:p.deck};save();renderRight();draw()};
+['bBottom','bDeck'].forEach(id=>$(id).addEventListener('input',e=>{e.stopPropagation();const o=editable();o.board=Object.assign({},BOARD_BASE,o.board||{});
+  o.board[id==='bBottom'?'bottom':'deck']=e.target.value;save();draw();clearTimeout(window._rb);window._rb=setTimeout(renderRight,250)}));
+$('makeGroup').onclick=()=>{const n=$('groupName').value.trim()||`Part ${S.groups[S.cur.scope].length+1}`;$('groupName').value='';
+  S.groups[S.cur.scope].push({name:n,colors:[...S.sel]});CANON={};S.sel.clear();save();renderRight()};
+$('savePng').onclick=async()=>{const sh=S.cur,o=outfit(sh.scope);download(await sheetBlob(sh,o.swaps,o.board,o.fx),`${sh.name}_${safe(o.name)}.png`)};
+/* ---------- send to game: sheets at the Unity project's exact file names and sizes ---------- */
+const GAMEMAP={"models/zia/46-360.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Zia_360.png",384,80]],"models/zia/55-wings.png":[["Assets/Sprite/Zia/Zia Fly 8bit/wings.png",66,33]],"models/zia/44-angel-flying-08.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_08.png",960,80]],"models/zia/37-angel-flying-01.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_01.png",960,80]],"models/zia/38-angel-flying-02.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_02.png",960,80]],"models/zia/39-angel-flying-03.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_03.png",960,80]],"models/zia/43-angel-flying-07.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_07.png",960,80]],"models/zia/42-angel-flying-06.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_06.png",960,80]],"models/zia/40-angel-flying-04.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_04.png",960,80]],"models/zia/41-angel-flying-05.png":[["Assets/Sprite/Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_05.png",960,80]],"models/zeke/r06-big-ramp-benihana.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_Benihana BIG.png",10656,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_Behihana.png",810,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_Benihana BIG.png",10656,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_Behihana.png",810,90]],"models/zeke/r01-big-ramp-idleposition.png":[["Assets/Sprite/New trick BIG/2-Zeke(BIGRAMP)_IdlePosition(Between_tricks) BIG.png",3552,1184],["Assets/Sprite/New Trics/2-Zeke(BIGRAMP)_IdlePosition(Between_tricks).png",270,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/2-Zeke(BIGRAMP)_IdlePosition(Between_tricks) BIG.png",3552,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/2-Zeke(BIGRAMP)_IdlePosition(Between_tricks).png",270,90]],"models/zeke/r08-big-ramp-end.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_End BIG.png",2368,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_End.png",180,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_End BIG.png",2368,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_End.png",180,90]],"models/zeke/r09-big-ramp-hello.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_Hello BIG.png",4736,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_Hello.png",360,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_Hello BIG.png",4736,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_Hello.png",360,90]],"models/zeke/r00-big-ramp-ollie.png":[["Assets/Sprite/New trick BIG/1_Zeke(BIGRAMP)_Ollie BIG.png",5920,1184],["Assets/Sprite/New Trics/1_Zeke(BIGRAMP)_Ollie.png",450,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/1_Zeke(BIGRAMP)_Ollie BIG.png",5920,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/1_Zeke(BIGRAMP)_Ollie.png",450,90]],"models/zeke/r13-big-ramp-ollieflip.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_OllieFlip BIG.png",5920,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_OllieFlip.png",450,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_OllieFlip BIG.png",5920,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_OllieFlip.png",450,90]],"models/zeke/r02-big-ramp-landing.png":[["Assets/Sprite/New trick BIG/3-Zeke(BIGRAMP)_Landing BIG.png",4736,1184],["Assets/Sprite/New Trics/3-Zeke(BIGRAMP)_Landing.png",360,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/3-Zeke(BIGRAMP)_Landing BIG.png",4736,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/3-Zeke(BIGRAMP)_Landing.png",360,90]],"models/zeke/r03-big-ramp-360.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_360 BIG.png",10656,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_360.png",810,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_360 BIG.png",10656,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_360.png",810,90]],"models/zeke/r10-big-ramp-impossible.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_Impossible BIG.png",9472,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_Impossible.png",720,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_Impossible BIG.png",9472,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_Impossible.png",720,90]],"models/zeke/r12-big-ramp-nollieflip.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_NollieFlip BIG.png",9472,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_NollieFlip.png",720,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_NollieFlip BIG.png",9472,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_NollieFlip.png",720,90]],"models/zeke/r05-big-ramp-backflip.png":[["Assets/Sprite/New trick BIG/Zeke(BIGRAMP)_BackFlip BIG.png",10656,1184],["Assets/Sprite/New Trics/Zeke(BIGRAMP)_BackFlip.png",810,90],["Assets/Sprite/BigRampLvl 1/Big tric for ramp/Zeke(BIGRAMP)_BackFlip BIG.png",10656,1184],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_BackFlip.png",810,90]],"models/zeke/r14-big-ramp-start.png":[["Assets/Sprite/New Trics/Zeke(BIGRAMP)_Start.png",1350,90],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_Start.png",1350,90]],"models/zeke/r04-big-ramp-360christ.png":[["Assets/Sprite/New Trics/Zeke(BIGRAMP)_360Christ.png",1170,90],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_360Christ.png",1170,90]],"models/zeke/r07-big-ramp-christ.png":[["Assets/Sprite/New Trics/Zeke(BIGRAMP)_Christ.png",1170,90],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_Christ.png",1170,90]],"models/zeke/r11-big-ramp-method.png":[["Assets/Sprite/New Trics/Zeke(BIGRAMP)_Method.png",900,90],["Assets/Sprite/BigRampLvl 1/BIG Ramp Tricks/Zeke(BIGRAMP)_Method.png",900,90]],"models/zeke/r15-crash-skate-rotation-fail.png":[["Assets/Sprite/BigRampLvl 1/AnimFalse/DHF_SkateRotation_Fail.png",1710,90]],"models/zeke/r18-crash-fail.png":[["Assets/Sprite/BigRampLvl 1/AnimFalse/DHF_Zeke_Fail Bigger.png",4168,2084],["Assets/Sprite/BigRampLvl 1/AnimFalse/DHF_Zeke_Fail.png",180,90]],"models/zeke/r16-crash-crash-on-ramp.png":[["Assets/Sprite/BigRampLvl 1/AnimFalse/DHF_Zeke_CrashOnRamp.png",1440,90]],"models/zeke/r17-crash-crash-over-ramp.png":[["Assets/Sprite/BigRampLvl 1/AnimFalse/DHF_Zeke_CrashOverRamp.png",1260,90]],"models/zeke/34-walk-01-1.png":[["Assets/Sprite/8 Bit Ready/zeke_walk_01bigger.png",9472,1184]],"models/zeke/73-skate-6.png":[["Assets/Sprite/8 Bit Ready/Zeke_skate_6 Turn BiG.png",5052,1184]],"models/zeke/09-skate-2.png":[["Assets/Sprite/8 Bit Ready/Zeke_skate_2.png",384,74]],"models/zeke/25-skate-slide.png":[["Assets/Sprite/8 Bit Ready/Zeke_skate_slide 1080.png",6480,1080]],"models/zeke/66-skate-fall-no-shadow.png":[["Assets/Sprite/8 Bit Ready/Zeke_skate_Fall (2) (2).png",11840,1184]],"models/zeke/62-heelflip-no-shadow.png":[["Assets/Sprite/8 Bit Ready/Zeke_HeelFlip.png",16576,1184]],"models/zeke/24-skate-kick.png":[["Assets/Sprite/8 Bit Ready/Zeke_skate_kick 1080.png",6480,1080]],"models/zeke/15-skate-8.png":[["Assets/Sprite/8 Bit Ready/Zeke_skate_6 Turn DOWN BiG.png",6144,1184]],"models/zeke/63-ollie-no-shadow.png":[["Assets/Sprite/8 Bit Ready/Zeke_Ollie.png",16576,1184]]};
+const gameKey=sh=>sh.path.replace(/^preloaded\//,'');
+const gameSheets=c=>S.sheets.filter(s=>s.scope===c&&GAMEMAP[gameKey(s)]);
+$('toGame').onclick=async()=>{
+  const cur=S.cur;if(!cur)return;const c=cur.scope,o=outfit(c),list=gameSheets(c);
+  if(!list.length){toast('Nothing from "'+c+'" is linked to the game yet');return}
+  if(!window.JSZip){toast('Zip helper not loaded (offline?)');return}
+  const btn=$('toGame'),old=btn.textContent;btn.disabled=true;
+  try{
+    const zip=new JSZip(),man={character:c,outfit:o.name,made:new Date().toISOString(),files:[]};
+    const total=list.reduce((n,sh)=>n+GAMEMAP[gameKey(sh)].length,0);let n=0;
+    for(const sh of list){
+      const src=document.createElement('canvas');src.width=sh.w;src.height=sh.h;src.getContext('2d').putImageData(recolor(sh,o.swaps,o.board,o.fx),0,0);
+      for(const [path,W,H] of GAMEMAP[gameKey(sh)]){
+        btn.textContent=`Building ${++n}/${total}…`;
+        const k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(src,0,0,W,H);
+        zip.file(path,await new Promise(r=>k.toBlob(r,'image/png')));man.files.push({path,w:W,h:H,from:sh.name});
+        await new Promise(r=>setTimeout(r,0));
+      }
+    }
+    zip.file('skapa-to-game.json',JSON.stringify(man,null,1));
+    const blob=await zip.generateAsync({type:'blob',compression:'STORE'});
+    const d=new Date(),p2=v=>String(v).padStart(2,'0'),stamp=`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}`;
+    await download(blob,`SKAPA-to-game-${safe(c)}-${safe(o.name)}-${stamp}.zip`);
+    toast(`${n} game sheets ready · now open "Send to Unity" on your Desktop`);
+  }catch(e){toast('Could not build game sheets: '+(e&&e.message||e))}
+  btn.disabled=false;btn.textContent=old;
+};
+const FXP=[{name:'Original'},{name:'Gold',tint:'#ffc531',ta:80},{name:'Neon',s:180,b:10},{name:'Night',tint:'#2a3a9c',ta:45,b:-28},{name:'Ice',tint:'#7fd4ff',ta:70,b:10},{name:'Toxic',tint:'#6dff3a',ta:70},{name:'Pink',tint:'#ff5fb0',ta:70},{name:'B&W',s:0},{name:'Ghost',s:30,b:45},{name:'Hue +120',h:120},{name:'Hue −120',h:-120}];
+function setFx(patch,replace){if(!S.cur)return;const o=editable();o.fx=Object.assign({},FX0,replace?{}:o.fx||{},patch);if(!fxOn(o.fx))delete o.fx;save();draw();clearTimeout(window._rf);window._rf=setTimeout(renderRight,replace?0:300)}
+[['fxH','h'],['fxS','s'],['fxB','b'],['fxA','ta']].forEach(([id,k])=>$(id).addEventListener('input',e=>{e.stopPropagation();setFx({[k]:+e.target.value});$(id+'v').textContent=e.target.value+(k==='h'?'°':k==='b'?'':'%')}));
+$('fxT').addEventListener('input',e=>{e.stopPropagation();const o=S.cur&&outfit(S.cur.scope);setFx({tint:e.target.value,ta:(o&&o.fx&&o.fx.ta)||60})});
+$('fxPresets').onclick=e=>{const c=e.target.closest('[data-fx]');if(!c)return;const p={...FXP[+c.dataset.fx]};delete p.name;if(!Object.keys(p).length&&S.active[S.cur.scope]===0)return;setFx(p,true)};
+$('fxReset').onclick=()=>{if(S.cur&&outfit(S.cur.scope).fx)setFx({},true)};
+$('exportBtn').onclick=exportAll;
+$('exportJson').onclick=()=>download(new Blob([JSON.stringify({outfits:S.outfits,groups:S.groups},null,2)],{type:'application/json'}),'skapa-lab-outfits.json');
+$('importJson').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());Object.assign(S.outfits,d.outfits||{});Object.assign(S.groups,d.groups||{});
+  save();renderRight();draw();toast('Outfits loaded')}catch(err){toast('That file is not a Skapa Lab backup')}};
+
+
+
+/* ================= LEVELS ================= */
+const Levels=(()=>{
+  const GRADES={Day:{f:'none'},Sunset:{f:'sepia(.25) saturate(1.35)',o:'rgba(255,110,50,.16)',m:'soft-light'},Night:{f:'brightness(.5) contrast(1.1) saturate(.85)',o:'rgba(25,40,130,.42)',m:'multiply',lit:true},Neon:{f:'saturate(1.9) contrast(1.15) brightness(.9)',o:'rgba(255,0,170,.14)',m:'screen',lit:true}};
+  const L={list:[],cur:null,imgs:{},cam:0,open:false,sel:-1,grade:'Day',t0:0,state:{}};
+  let raf=0,lastT=0;
+  try{L.state=JSON.parse(localStorage.getItem('skapaLab.levels')||'{}')}catch(e){}
+  const save=()=>{try{const out={};for(const[k,v] of Object.entries(L.state))out[k]={...v,placed:v.placed.map(p=>({...p,art:p.art&&p.art.kind!=='upload'?p.art:null}))};localStorage.setItem('skapaLab.levels',JSON.stringify(out))}catch(e){}};
+  const img=src=>L.imgs[src]||(L.imgs[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}));
+  async function init(){
+    if(L.list.length)return;
+    try{L.list=await (await fetch('levels/levels.json')).json()}catch(e){$('lvList').innerHTML='<div class="muted">Level files did not load.</div>';return}
+    $('lvGrade').innerHTML=Object.keys(GRADES).map(g=>`<span class="chip" data-g="${g}">${g}</span>`).join('');
+    renderList();await pick(L.list[0].id);
+  }
+  function st(){const id=L.cur.id;if(!L.state[id])L.state[id]={placed:JSON.parse(JSON.stringify(L.cur.placed||[])),hidden:[],grade:'Day'};return L.state[id]}
+  function renderList(){$('lvList').innerHTML=L.list.map(l=>`<button class="lvbtn ${L.cur&&L.cur.id===l.id?'on':''}" data-l="${l.id}">${esc(l.name)}</button>`).join('')}
+  async function pick(id){
+    L.cur=L.list.find(l=>l.id===id);L.sel=-1;L.cam=0;
+    const cv=$('sceneCv');cv.width=L.cur.w;cv.height=L.cur.h;
+    await Promise.all([...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)].map(s=>img(s).catch(()=>null)));
+    for(const p of st().placed)if(p.art)await bakeArt(p);
+    L.grade=st().grade||'Day';renderList();renderLayers();renderPieces();renderSel();markGrade();draw();
+  }
+  function markGrade(){document.querySelectorAll('#lvGrade .chip').forEach(c=>c.classList.toggle('on',c.dataset.g===L.grade))}
+  function renderLayers(){const h=st().hidden;
+    $('lvLayers').innerHTML=L.cur.layers.map((x,i)=>`<label class="lyr"><input type="checkbox" data-ly="${i}" ${h.includes(i)?'':'checked'}>${esc(x.name)}<small>${x.src.length>1?(x.fps?x.src.length+' frames':x.src.length+' parts'):''}</small></label>`).join('')}
+  function renderPieces(){$('lvPieces').innerHTML=L.cur.pieces.map((p,i)=>`<div class="pc" data-p="${i}" title="${esc(p.name)}"><img src="${p.src}" alt="">${p.kind==='sign'?'<span class="k">SIGN</span>':''}</div>`).join('')}
+  const piece=pl=>L.cur.pieces.find(x=>x.name===pl.p);
+  const street=()=>L.cur.layers.find(x=>x.speed===1)||L.cur.layers[L.cur.layers.length-1];
+  async function stripW(x){let w=0;for(const s of x.fps?[x.src[0]]:x.src){const i=await L.imgs[s];w+=i?i.width:0}return w||L.cur.w}
+  let worldW=0;
+  function draw(t=0){
+    if(!L.cur)return;const cv=$('sceneCv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,g=GRADES[L.grade],hid=st().hidden;
+    c.save();c.imageSmoothingEnabled=false;c.fillStyle=L.cur.bg;c.fillRect(0,0,W,H);c.filter=g.f||'none';
+    L.cur.layers.forEach((x,li)=>{if(hid.includes(li))return;
+      const frames=x.fps?[x.src[Math.floor(t/1000*x.fps)%x.src.length]]:x.src,ims=frames.map(s=>L.imgs[s]&&L.imgs[s].__i).filter(Boolean);if(!ims.length)return;
+      const sw=ims.reduce((a,i)=>a+i.width,0),off=((L.cam*x.speed)%sw+sw)%sw;let px=-off;
+      while(px<W){for(const i of ims){const y=x.anchor==='top'?x.y:x.y-i.height;if(px+i.width>0&&px<W)c.drawImage(i,Math.round(px),y);px+=i.width}}});
+    if(g.o){c.filter='none';c.globalCompositeOperation=g.m;c.fillStyle=g.o;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
+    c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none');
+    const sp=street().speed;worldW=worldW||W;
+    st().placed.forEach((pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i);if(!im)return;
+      const sc=pl.s||1,w=im.width*sc,h=im.height*sc,ww=Math.max(worldW,W+w);let x=((pl.x-L.cam*sp)%ww+ww)%ww;if(x>W)x-=ww;
+      c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,0,0,w,h)}else c.drawImage(im,x,pl.y,w,h);c.restore();
+      pl._sx=x;pl._w=w;pl._h=h;
+      if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}});
+    c.restore();
+  }
+  function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
+    if($('lvPlay').checked&&!drag)L.cam+=dt/16*(+$('lvSpeed').value)*0.6;draw(t)}
+  // image cache helper: resolve promise values to .__i for sync draw
+  const _img=img;
+  async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
+  // patch pick to fill __i
+  const _pick=pick;
+  pick=async id=>{L.cur=L.list.find(l=>l.id===id);for(const s of [...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)])await ensure(s).catch(()=>{});worldW=await stripW(street());return _pick(id)};
+  // ---- sign art
+  function faceMask(pc,im){ // pixels on the board face: colors close to the board's main color, inside the face box
+    const [fx,fy,fw,fh]=pc.face,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
+    const d=x.getImageData(0,0,im.width,im.height).data,cnt=new Map();
+    for(let y=fy;y<fy+fh;y++)for(let xx=fx;xx<fx+fw;xx++){const j=(y*im.width+xx)*4;if(d[j+3]<200)continue;const k=(d[j]>>4)+','+(d[j+1]>>4)+','+(d[j+2]>>4);cnt.set(k,(cnt.get(k)||0)+1)}
+    const [top,n]=[...cnt].sort((a,b)=>b[1]-a[1])[0]||['0,0,0',0],blank=n>fw*fh*0.45,[r,g,b]=top.split(',').map(v=>v*16+8);
+    const m=new Uint8Array(im.width*im.height);let x0=1e9,y0=1e9,x1=0,y1=0;
+    for(let y=0;y<im.height;y++)for(let xx=0;xx<im.width;xx++){const j=(y*im.width+xx)*4,inBox=xx>=fx-4&&xx<fx+fw+4&&y>=fy-4&&y<fy+fh+4;
+      const ok=d[j+3]>200&&(blank?(Math.abs(d[j]-r)+Math.abs(d[j+1]-g)+Math.abs(d[j+2]-b)<60&&y<im.height*0.6):(xx>=fx&&xx<fx+fw&&y>=fy&&y<fy+fh));
+      if(ok&&(blank||inBox)){m[y*im.width+xx]=1;x0=Math.min(x0,xx);y0=Math.min(y0,y);x1=Math.max(x1,xx);y1=Math.max(y1,y)}}
+    return{m,box:[x0,y0,x1-x0+1,y1-y0+1]};
+  }
+  async function bakeArt(pl){
+    const pc=piece(pl),base=await ensure(pc.src);if(!pl.art||!pc.face){pl.baked=null;return}
+    const c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(base,0,0);
+    const {m,box:[bx,by,bw,bh]}=faceMask(pc,base),art=document.createElement('canvas');art.width=base.width;art.height=base.height;const a=art.getContext('2d');a.imageSmoothingEnabled=false;
+    a.fillStyle=pl.art.bg||'#111';a.fillRect(bx,by,bw,bh);
+    if(pl.art.kind==='text'){const fs=Math.floor(bh*0.6);a.font=`900 ${fs}px Doto, 'JetBrains Mono', monospace`;a.fillStyle=pl.art.color||'#ff4d3d';a.textAlign='center';a.textBaseline='middle';
+      let size=fs;while(a.measureText(pl.art.text).width>bw*0.92&&size>6){size--;a.font=`900 ${size}px Doto, 'JetBrains Mono', monospace`}a.fillText(pl.art.text,bx+bw/2,by+bh/2+1)}
+    else{let src;if(pl.art.kind==='sprite'){const sh=S.sheets.find(s=>s.path===pl.art.path);if(sh){const t=document.createElement('canvas'),fw=Math.floor(sh.w/(sh.frames||1));t.width=fw;t.height=sh.h;t.getContext('2d').putImageData(sh.data,0,0,0,0,fw,sh.h);src=t}}
+      else src=pl.art.canvas;
+      if(src){const k=Math.min(bw/src.width,bh/src.height)*(pl.art.kind==='sprite'?0.9:1),w=src.width*k,h=src.height*k;a.imageSmoothingEnabled=pl.art.kind!=='sprite';a.drawImage(src,bx+(bw-w)/2,by+(bh-h)/2,w,h)}}
+    const ad=a.getImageData(0,0,base.width,base.height),bd=x.getImageData(0,0,base.width,base.height);
+    for(let i=0;i<m.length;i++)if(m[i]){const j=i*4;bd.data[j]=ad.data[j];bd.data[j+1]=ad.data[j+1];bd.data[j+2]=ad.data[j+2]}
+    x.putImageData(bd,0,0);pl.baked=c;
+  }
+  function renderSel(){
+    const pl=st().placed[L.sel];if(!pl){$('lvSel').innerHTML='<div class="muted">Tap a piece in the scene (or add one from the left) to move it, size it or put art on it.</div>';return}
+    const pc=piece(pl),sign=!!pc.face;
+    $('lvSel').innerHTML=`<div class="box" style="margin-bottom:10px;text-align:center"><img src="${pc.src}" style="max-height:90px;image-rendering:pixelated"><div class="muted">${esc(pc.name)}</div></div>
+      <label class="rng" style="display:flex;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim)">Size <input type="range" id="plS" min="30" max="250" value="${Math.round((pl.s||1)*100)}" style="flex:1"></label>
+      <div class="row" style="flex-wrap:wrap;margin-top:6px"><button class="small" id="plFlip">Flip</button><button class="small" id="plFront">To front</button><button class="small" id="plBack">To back</button><button class="small" id="plDel">Remove</button></div>
+      ${sign?`<h3>Art on this sign</h3>
+      <div class="row"><input type="text" id="sgText" placeholder="text, e.g. SKAPA" value="${esc(pl.art&&pl.art.kind==='text'?pl.art.text:'')}"><input type="color" id="sgColor" value="${pl.art&&pl.art.color||'#ff4d3d'}"><input type="color" id="sgBg" value="${pl.art&&pl.art.bg||'#111111'}"></div>
+      <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="small" id="sgTextGo">Put text</button><label class="btn small" style="padding:4px 10px;font-size:11px">Upload art<input type="file" id="sgUp" accept="image/*" hidden></label><button class="small" id="sgClear">Original sign</button><button class="small" id="sgSave">Save sign PNG</button></div>
+      <div class="muted" style="margin-top:8px;font-size:12px">Or tap a character to put on the board:</div>
+      <div class="sprpick" id="sgSpr">${S.sheets.filter(x=>['Zeke','Zia','Druid'].includes(x.char)&&/360|NFT/.test(x.folder)).slice(0,40).map(x=>`<div data-sp="${esc(x.path)}" title="${esc(x.name)}"><img src="${thumb(x)}"></div>`).join('')}</div>`:''}`;
+  }
+  async function setArt(art){const pl=st().placed[L.sel];pl.art=art;await bakeArt(pl);save();draw()}
+  // ---- events
+  $('lvList').onclick=e=>{const b=e.target.closest('[data-l]');if(b)pick(b.dataset.l)};
+  $('lvLayers').onchange=e=>{const i=+e.target.dataset.ly,h=st().hidden;e.target.checked?h.splice(h.indexOf(i),1):h.push(i);save();draw()};
+  $('lvPieces').onclick=e=>{const el=e.target.closest('[data-p]');if(!el)return;const pc=L.cur.pieces[+el.dataset.p];
+    const sp=street().speed,x=(L.cam*sp+L.cur.w/2-pc.w/2),y=Math.max(0,L.cur.h*0.78-pc.h);st().placed.push({p:pc.name,x,y,s:1});L.sel=st().placed.length-1;save();renderSel();draw()};
+  $('lvGrade').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;L.grade=st().grade=c.dataset.g;markGrade();save();draw()};
+  $('lvReset').onclick=()=>{delete L.state[L.cur.id];save();pick(L.cur.id)};
+  let drag=null;const cv=$('sceneCv');
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
+    L.sel=hit;renderSel();if(hit>=0){drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}draw()};
+  cv.onpointermove=e=>{const[x,y]=pt(e);if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
+    const p=st().placed[drag.i];p.x+=(x-drag.dx)-p._sx;p.y=Math.round(y-drag.dy);drag.moved=true;draw()};
+  cv.onpointerup=()=>{if(drag&&drag.moved)save();drag=null};
+  $('lvSel').addEventListener('input',e=>{const pl=st().placed[L.sel];if(!pl)return;if(e.target.id==='plS'){pl.s=+e.target.value/100;save();draw()}});
+  $('lvSel').addEventListener('click',async e=>{const pl=st().placed[L.sel];if(!pl)return;const id=e.target.id,arr=st().placed;
+    if(id==='plFlip'){pl.flip=!pl.flip}
+    else if(id==='plDel'){arr.splice(L.sel,1);L.sel=-1;renderSel()}
+    else if(id==='plFront'){arr.push(arr.splice(L.sel,1)[0]);L.sel=arr.length-1}
+    else if(id==='plBack'){arr.unshift(arr.splice(L.sel,1)[0]);L.sel=0}
+    else if(id==='sgTextGo'){const t=$('sgText').value.trim();if(!t){toast('Type some text first');return}await setArt({kind:'text',text:t,color:$('sgColor').value,bg:$('sgBg').value})}
+    else if(id==='sgClear'){pl.art=null;pl.baked=null}
+    else if(id==='sgSave'){const pc=piece(pl),c=pl.baked||(await ensure(pc.src));const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);k.toBlob(b=>download(b,`${L.cur.id}-${pc.name.replace(/\s+/g,'-')}.png`),'image/png');return}
+    else{const sp=e.target.closest('[data-sp]');if(sp){await setArt({kind:'sprite',path:sp.dataset.sp,bg:$('sgBg').value});return}else return}
+    save();draw()});
+  $('lvSel').addEventListener('change',async e=>{if(e.target.id!=='sgUp')return;const f=e.target.files[0];if(!f)return;
+    const i=new Image();i.onload=async()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);await setArt({kind:'upload',canvas:c,bg:$('sgBg').value})};i.src=URL.createObjectURL(f)});
+  function graded(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d'),g=GRADES[L.grade];x.filter=g.f||'none';x.drawImage(im,0,0);
+    if(g.o){x.filter='none';x.globalCompositeOperation='source-atop';x.fillStyle=g.o;x.fillRect(0,0,c.width,c.height)}return c}
+  $('lvSaveScene').onclick=()=>$('sceneCv').toBlob(b=>download(b,`${L.cur.id}-${L.grade.toLowerCase()}-scene.png`),'image/png');
+  $('lvSavePack').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (offline?)');return}
+    const z=new JSZip(),root=`${L.cur.id}-${L.grade.toLowerCase()}/`,blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+    for(const x of L.cur.layers)for(const s of x.src){const im=await ensure(s);z.file(root+'layers/'+s.split('/').pop(),await blob(graded(im)))}
+    for(const pl of st().placed){const pc=piece(pl);if(!pc)continue;const im=pl.baked||(await ensure(pc.src));z.file(root+'pieces/'+(pl.art?'edited-':'')+pc.src.split('/').pop(),await blob(graded(im)))}
+    z.file(root+'layout.json',JSON.stringify({level:L.cur.name,look:L.grade,size:[L.cur.w,L.cur.h],layers:L.cur.layers.map(x=>({name:x.name,files:x.src.map(s=>s.split('/').pop()),y:x.y,anchor:x.anchor,parallax:x.speed})),pieces:st().placed.map(p=>({piece:p.p,x:Math.round(p.x),y:p.y,scale:p.s||1,flip:!!p.flip,art:p.art?p.art.kind:null}))},null,2));
+    download(await z.generateAsync({type:'blob'}),`${L.cur.id}-${L.grade.toLowerCase()}-level-pack.zip`)};
+  return{open(){L.open=true;init();cancelAnimationFrame(raf);lastT=0;raf=requestAnimationFrame(loop)},close(){L.open=false}};
+})();
+
+/* ---------- misc ---------- */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)}
+function status(m){$('status').textContent=m}
+load();
+loadPreloaded();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)}
+let DL=null;(async()=>{try{DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
+async function download(blob,name){
+  if(DL){try{await DL.save({filename:name,data:blob});toast('Saved '+name)}catch(e){toast(e&&e.code==='declined'?'Save cancelled':'Could not save')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+const FONTS=['Silkscreen','Press Start 2P','Doto','Inter Tight','JetBrains Mono','Anton','Bebas Neue'];
+const COLORS=[['primary','Main'],['accent','Accent'],['surface','Panel'],['dark','Dark'],['text','Text on panel'],['outline','Outline'],['bg','Background']];
+const DEFAULT_KITS=[
+  {id:'skapa',name:'SKAPA',style:'pixel',disp:'Press Start 2P',font:'Silkscreen',rad:6,out:3,depth:5,
+   c:{primary:'#ef4650',accent:'#ffb02e',surface:'#262633',dark:'#14141c',text:'#ffffff',outline:'#0b0b10',bg:'#3b2b5a'}},
+  {id:'skapa-neon',name:'SKAPA · Vegas neon',style:'pixel',disp:'Press Start 2P',font:'Silkscreen',rad:2,out:3,depth:4,
+   c:{primary:'#ff3fb4',accent:'#2ef2ff',surface:'#1a1030',dark:'#0b0716',text:'#ffffff',outline:'#05030a',bg:'#251046'}},
+  {id:'skapa-school',name:'SKAPA · School',style:'pixel',disp:'Press Start 2P',font:'Silkscreen',rad:0,out:3,depth:5,
+   c:{primary:'#3d8bff',accent:'#ffd23f',surface:'#f3efe2',dark:'#2b2b2b',text:'#1b1b1b',outline:'#141414',bg:'#9fd4ff'}}];
+const ELEMENTS=[
+  {id:'button',name:'Button',w:240,h:64,o:{label:'PLAY',variant:'Primary',state:'Normal'}},
+  {id:'icon',name:'Icon button',w:64,h:64,o:{glyph:'+',variant:'Primary'}},
+  {id:'badge',name:'Badge',w:130,h:40,o:{label:'NEW'}},
+  {id:'progress',name:'Progress bar',w:280,h:40,o:{value:65,label:'yes'}},
+  {id:'coins',name:'Coin counter',w:190,h:56,o:{value:'12,500',letter:'S'}},
+  {id:'burst',name:'Pop-up burst',w:260,h:170,o:{label:'DOPE!'}},
+  {id:'toast',name:'Notification',w:320,h:72,o:{label:'Daily reward ready',sub:'+500 coins'}},
+  {id:'panel',name:'Dialog panel',w:320,h:230,o:{title:'SHOP',body:'New tees just dropped. Grab one before they sell out.',label:'BUY'}}];
+const U={kits:[],k:0,sel:'button',bg:'#16161a',opts:{}};
+try{const s=JSON.parse(localStorage.getItem('skapaLab.gameui')||'null');if(s){U.kits=s.kits;U.k=s.k||0;U.opts=s.opts||{};U.bg=s.bg||U.bg}}catch(e){}
+if(!U.kits||!U.kits.length)U.kits=JSON.parse(JSON.stringify(DEFAULT_KITS));
+const save=()=>{try{localStorage.setItem('skapaLab.gameui',JSON.stringify({kits:U.kits,k:U.k,opts:U.opts,bg:U.bg}))}catch(e){}};
+const kit=()=>U.kits[U.k];
+const opt=id=>Object.assign({},ELEMENTS.find(e=>e.id===id).o,(U.opts[kit().id]||{})[id]||{});
+
+/* ---------- color helpers ---------- */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const[r,g,b]=rgb(h);return(r*.299+g*.587+b*.114)/255};
+const shade=(h,f)=>'#'+rgb(h).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)))).map(v=>v.toString(16).padStart(2,'0')).join('');
+const on=h=>lum(h)>.6?'#111111':'#ffffff';
+
+/* ---------- drawing ---------- */
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,h/2,w/2));c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function fitText(c,txt,font,weight,maxW,size,style=''){let s=size;do{c.font=`${style} ${weight} ${s}px "${font}"`;s--}while(c.measureText(txt).width>maxW&&s>5);return s+1}
+function outlinedText(c,txt,x,y,fill,stroke,lw){if(lw>0){c.lineJoin='round';c.strokeStyle=stroke;c.lineWidth=lw;c.strokeText(txt,x,y)}c.fillStyle=fill;c.fillText(txt,x,y)}
+const R={
+  button(c,K,o,W,H,u){const v=o.variant,pressed=o.state==='Pressed',off=o.state==='Disabled',d=Math.round(K.depth*u),ol=Math.round(K.out*u),r=K.rad*u;
+    const base=v==='Primary'?K.c.primary:v==='Secondary'?K.c.surface:'transparent',fg=v==='Primary'?on(K.c.primary):v==='Secondary'?K.c.text:K.c.primary;
+    const dy=pressed?d:0,h=H-d-ol*2,x=ol,y=ol+dy,w=W-ol*2;
+    if(d&&!pressed&&v!=='Ghost'){rr(c,x,ol+d,w,h,r);c.fillStyle=shade(v==='Primary'?K.c.primary:K.c.surface,-.45);c.fill()}
+    rr(c,x,y,w,h,r);if(v!=='Ghost'){c.fillStyle=base;c.fill()}
+    if(ol){c.lineWidth=ol;c.strokeStyle=v==='Ghost'?K.c.primary:K.c.outline;c.stroke()}
+    if(v!=='Ghost'&&K.style==='pixel'){c.fillStyle='#ffffff40';c.fillRect(x+Math.max(r*.6,2*u),y+2*u,w-Math.max(r*1.2,4*u),Math.max(1,2*u))}
+    c.textAlign='center';c.textBaseline='middle';fitText(c,o.label,K.disp,700,w*.8,h*.42);
+    outlinedText(c,o.label,W/2,y+h/2+(K.style==='pixel'?1*u:0),fg,K.c.outline,K.style==='pixel'&&v==='Primary'?2*u:0);
+    if(off){c.globalCompositeOperation='source-atop';c.fillStyle='#80808099';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}},
+  icon(c,K,o,W,H,u){const d=Math.round(K.depth*u*.6),ol=Math.round(K.out*u),s=W-ol*2,col=o.variant==='Primary'?K.c.primary:K.c.accent;
+    if(d){c.beginPath();c.arc(W/2,(H-d)/2+d,s/2-d/2,0,7);c.fillStyle=shade(col,-.45);c.fill()}
+    c.beginPath();c.arc(W/2,(H-d)/2,s/2-d/2,0,7);c.fillStyle=col;c.fill();if(ol){c.lineWidth=ol;c.strokeStyle=K.c.outline;c.stroke()}
+    c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(H*.48)}px "${K.disp}"`;c.fillStyle=on(col);c.fillText(o.glyph,W/2,(H-d)/2+1*u)},
+  badge(c,K,o,W,H,u){const ol=Math.round(K.out*u);rr(c,ol,ol,W-ol*2,H-ol*2,Math.min(K.rad*u,H/2));c.fillStyle=K.c.accent;c.fill();if(ol){c.lineWidth=ol;c.strokeStyle=K.c.outline;c.stroke()}
+    c.textAlign='center';c.textBaseline='middle';fitText(c,o.label,K.disp,700,W*.75,H*.45);c.fillStyle=on(K.c.accent);c.fillText(o.label,W/2,H/2+1*u)},
+  progress(c,K,o,W,H,u){const ol=Math.round(K.out*u),r=Math.min(K.rad*u,H/2);rr(c,ol,ol,W-ol*2,H-ol*2,r);c.fillStyle=K.c.dark;c.fill();
+    const fw=(W-ol*4)*Math.max(0,Math.min(100,+o.value))/100;if(fw>2){c.save();rr(c,ol*2,ol*2,fw,H-ol*4,Math.max(0,r-ol));c.clip();
+      const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,K.c.primary);g.addColorStop(1,K.c.accent);c.fillStyle=g;c.fillRect(0,0,W,H);
+      if(K.style==='pixel'){c.fillStyle='#ffffff38';c.fillRect(ol*2,ol*2,fw,Math.max(1,(H-ol*4)*.3))}c.restore()}
+    if(ol){rr(c,ol,ol,W-ol*2,H-ol*2,r);c.lineWidth=ol;c.strokeStyle=K.c.outline;c.stroke()}
+    if(o.label==='yes'){c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(H*.42)}px "${K.font}"`;outlinedText(c,Math.round(o.value)+'%',W/2,H/2+1*u,'#fff','#000',K.style==='pixel'?2*u:0)}},
+  coins(c,K,o,W,H,u){const ol=Math.round(K.out*u);rr(c,H*.35,ol+H*.1,W-H*.35-ol,H*.8-ol*2,Math.min(K.rad*u,H));c.fillStyle=K.c.dark;c.fill();if(ol){c.lineWidth=ol;c.strokeStyle=K.c.outline;c.stroke()}
+    const cr=H/2-ol;c.beginPath();c.arc(cr+ol,H/2,cr,0,7);c.fillStyle='#f6c431';c.fill();c.lineWidth=Math.max(1,ol);c.strokeStyle=shade('#f6c431',-.55);c.stroke();
+    c.beginPath();c.arc(cr+ol,H/2,cr*.72,0,7);c.strokeStyle=shade('#f6c431',-.25);c.lineWidth=Math.max(1,2*u);c.stroke();
+    c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(cr)}px "${K.disp}"`;c.fillStyle=shade('#f6c431',-.6);c.fillText(o.letter,cr+ol,H/2+1*u);
+    c.textAlign='left';fitText(c,o.value,K.font,700,W-H*1.3,H*.42);c.fillStyle='#fff';c.fillText(o.value,H*1.15,H/2+1*u)},
+  burst(c,K,o,W,H,u){const cx=W/2,cy=H/2,n=16,ol=Math.max(2*u,Math.round(K.out*u*1.4));c.beginPath();
+    for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,j=i%2?.62:1,jit=i%2?0:((i*37)%11)/40;const rx=(W/2-ol)*(j-jit*.3),ry=(H/2-ol)*(j-jit*.3);c.lineTo(cx+Math.cos(a)*rx,cy+Math.sin(a)*ry)}
+    c.closePath();c.fillStyle='#ffffff';c.fill();c.lineWidth=ol;c.strokeStyle=K.c.outline;c.lineJoin='miter';c.stroke();
+    c.textAlign='center';c.textBaseline='middle';const s=fitText(c,o.label,K.disp,800,W*.62,H*.34,'italic');
+    c.save();c.translate(cx,cy);c.rotate(-.08);outlinedText(c,o.label,0,1*u,K.c.dark,K.c.accent,0);c.restore()},
+  toast(c,K,o,W,H,u){const ol=Math.round(K.out*u),d=Math.round(K.depth*u*.5);rr(c,ol,ol+d,W-ol*2,H-ol*2-d,Math.min(K.rad*u,H/2));c.fillStyle=shade(K.c.surface,-.35);c.fill();
+    rr(c,ol,ol,W-ol*2,H-ol*2-d,Math.min(K.rad*u,H/2));c.fillStyle=K.c.surface;c.fill();if(ol){c.lineWidth=ol;c.strokeStyle=K.c.outline;c.stroke()}
+    const r=(H-d)*.2;c.beginPath();c.arc(H*.45,(H-d)/2,r,0,7);c.fillStyle=K.c.accent;c.fill();
+    c.textAlign='left';c.textBaseline='alphabetic';fitText(c,o.label,K.font,700,W-H*1.1,(H-d)*.26);c.fillStyle=K.c.text;c.fillText(o.label,H*.85,(H-d)*.46);
+    fitText(c,o.sub,K.font,400,W-H*1.1,(H-d)*.22);c.fillStyle=shade(K.c.text,lum(K.c.text)>.5?-.35:.35);c.fillText(o.sub,H*.85,(H-d)*.76)},
+  panel(c,K,o,W,H,u){const ol=Math.round(K.out*u),d=Math.round(K.depth*u),r=K.rad*u*.6;
+    if(d){rr(c,ol,ol+d,W-ol*2,H-ol*2-d,r);c.fillStyle=shade(K.c.surface,-.5);c.fill()}
+    rr(c,ol,ol,W-ol*2,H-ol*2-d,r);c.fillStyle=K.c.surface;c.fill();if(ol){c.lineWidth=ol;c.strokeStyle=K.c.outline;c.stroke()}
+    const th=H*.2;c.save();rr(c,ol,ol,W-ol*2,H-ol*2-d,r);c.clip();c.fillStyle=K.c.primary;c.fillRect(0,0,W,th);c.restore();
+    c.textAlign='center';c.textBaseline='middle';fitText(c,o.title,K.disp,700,W*.8,th*.5);c.fillStyle=on(K.c.primary);c.fillText(o.title,W/2,th/2+ol/2+1*u);
+    c.textAlign='left';c.textBaseline='top';const fs=Math.round(H*.068);c.font=`400 ${fs}px "${K.font}"`;c.fillStyle=K.c.text;
+    const words=o.body.split(' ');let line='',y=th+H*.07;const mw=W-W*.16;
+    for(const wd of words){const t=line?line+' '+wd:wd;if(c.measureText(t).width>mw){c.fillText(line,W*.08,y);y+=fs*1.35;line=wd}else line=t}if(line)c.fillText(line,W*.08,y);
+    const bw=W*.5,bh=H*.22;c.save();c.translate((W-bw)/2,H-d-ol-bh-H*.07);R.button(c,K,{label:o.label,variant:'Primary',state:'Normal'},bw,bh,u*.8);c.restore()}
+};
+function render(id,scale=1,target){
+  const E=ELEMENTS.find(e=>e.id===id),K=kit(),o=opt(id),pix=K.style==='pixel',P=pix?3:1;
+  const W=E.w*scale,H=E.h*scale,lw=Math.round(W/P),lh=Math.round(H/P);
+  const lo=document.createElement('canvas');lo.width=lw;lo.height=lh;const c=lo.getContext('2d');c.imageSmoothingEnabled=!pix;
+  R[id](c,K,o,lw,lh,scale/P);
+  if(pix){ // hard pixels: snap alpha, then scale up nearest
+    const d=c.getImageData(0,0,lw,lh);for(let i=3;i<d.data.length;i+=4)d.data[i]=d.data[i]>110?255:0;c.putImageData(d,0,0)}
+  const out=target||document.createElement('canvas');out.width=W;out.height=H;const x=out.getContext('2d');x.imageSmoothingEnabled=!pix;x.clearRect(0,0,W,H);x.drawImage(lo,0,0,W,H);return out;
+}
+/* ---------- UI ---------- */
+function renderKits(){
+  $('g_kits').innerHTML=U.kits.map((k,i)=>`<div class="kit ${i===U.k?'on':''}" data-k="${i}"><b>${esc(k.name)}</b><span class="sw">${['primary','accent','surface','dark'].map(n=>`<i style="background:${k.c[n]}"></i>`).join('')}</span></div>`).join('');
+  const K=kit();$('g_kName').value=K.name;
+  document.querySelectorAll('#g_kStyle span').forEach(s=>s.classList.toggle('on',s.dataset.v===K.style));
+  $('g_kColors').innerHTML=COLORS.map(([k,n])=>`<div class="crow">${n}<input type="color" data-c="${k}" value="${K.c[k]}"></div>`).join('');
+  ['g_kDisp','g_kFont'].forEach(id=>$(id).innerHTML=FONTS.map(f=>`<option ${f===(id==='g_kDisp'?K.disp:K.font)?'selected':''}>${f}</option>`).join(''));
+  $('g_kRad').value=K.rad;$('g_kOut').value=K.out;$('g_kDepth').value=K.depth;
+}
+function stageBg(){return U.bg==='kit'?kit().c.bg:U.bg==='checker'?'repeating-conic-gradient(#555 0 25%,#333 0 50%) 0 0/14px 14px':U.bg}
+function renderBoard(){
+  $('g_board').innerHTML=ELEMENTS.map(e=>`<div class="el ${U.sel===e.id?'on':''}" data-e="${e.id}"><div class="stage" style="background:${stageBg()}"><canvas id="cv-${e.id}"></canvas></div><div class="nm"><span>${e.name}</span><span>${e.w}×${e.h}</span></div></div>`).join('');
+  ELEMENTS.forEach(e=>{const cv=$('cv-'+e.id);render(e.id,2,cv);cv.style.width=e.w+'px'});
+}
+function setOpt(id,k,v){const kid=kit().id;U.opts[kid]=U.opts[kid]||{};U.opts[kid][id]=Object.assign({},U.opts[kid][id]||{},{[k]:v});save();redrawOne(id)}
+function redrawOne(id){const cv=$('cv-'+id);if(cv){render(id,2,cv);cv.style.width=ELEMENTS.find(e=>e.id===id).w+'px'}}
+function renderOpts(){
+  const E=ELEMENTS.find(e=>e.id===U.sel),o=opt(U.sel);let h=`<div class="muted" style="margin-bottom:8px">${E.name} · ${esc(kit().name)}</div>`;
+  for(const[k,v] of Object.entries(o)){
+    if(k==='variant')h+=`<div class="crow">Variant <select data-o="${k}" style="width:150px">${(U.sel==='icon'?['Primary','Accent']:['Primary','Secondary','Ghost']).map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></div>`;
+    else if(k==='state')h+=`<div class="crow">State <select data-o="${k}" style="width:150px">${['Normal','Pressed','Disabled'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></div>`;
+    else if(k==='value'&&U.sel==='progress')h+=`<label class="rng">Value <input type="range" data-o="value" min="0" max="100" value="${v}"></label>`;
+    else if(k==='label'&&U.sel==='progress')h+=`<div class="crow">Show % <select data-o="label" style="width:150px">${['yes','no'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></div>`;
+    else if(k==='glyph')h+=`<div class="crow">Symbol <select data-o="glyph" style="width:150px">${['+','×','✓','▶','★','?','!','≡'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></div>`;
+    else h+=`<div style="margin:6px 0"><div class="muted">${k==='label'?'Text':k[0].toUpperCase()+k.slice(1)}</div><input type="text" data-o="${k}" value="${esc(v)}"></div>`;
+  }
+  $('g_opts').innerHTML=h;
+}
+function all(){renderKits();renderBoard();renderOpts();}
+/* ---------- events ---------- */
+$('g_kits').onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;U.k=+k.dataset.k;save();all()};
+$('g_kName').oninput=e=>{kit().name=e.target.value;save();renderKits();renderOpts()};
+$('g_kStyle').onclick=e=>{const s=e.target.closest('[data-v]');if(!s)return;kit().style=s.dataset.v;save();all()};
+$('g_kColors').oninput=e=>{const k=e.target.dataset.c;if(!k)return;kit().c[k]=e.target.value;save();renderBoard();
+  document.querySelectorAll('#g_kits .kit.on .sw i').forEach((i,n)=>i.style.background=kit().c[['primary','accent','surface','dark'][n]])};
+$('g_kDisp').onchange=e=>{kit().disp=e.target.value;save();fontsThen(renderBoard)};$('g_kFont').onchange=e=>{kit().font=e.target.value;save();fontsThen(renderBoard)};
+[['g_kRad','rad'],['g_kOut','out'],['g_kDepth','depth']].forEach(([id,k])=>$(id).oninput=e=>{kit()[k]=+e.target.value;save();renderBoard()});
+$('g_kitNew').onclick=()=>{const n=JSON.parse(JSON.stringify(DEFAULT_KITS[0]));n.id='k'+Date.now();n.name='New skin';U.kits.push(n);U.k=U.kits.length-1;save();all()};
+$('g_kitDup').onclick=()=>{const n=JSON.parse(JSON.stringify(kit()));n.id='k'+Date.now();n.name+=' copy';U.kits.push(n);U.k=U.kits.length-1;save();all()};
+$('g_kitDel').onclick=()=>{if(U.kits.length<2){toast('Keep at least one kit');return}const n=kit().name;U.kits.splice(U.k,1);U.k=0;save();all();toast(`Deleted "${n}"`)};
+$('g_kitExp').onclick=()=>download(new Blob([JSON.stringify(kit(),null,2)],{type:'application/json'}),kit().name.replace(/\W+/g,'-')+'-game-ui-skin.json');
+$('g_kitImp').onchange=async e=>{try{const k=JSON.parse(await e.target.files[0].text());if(!k.c)throw 0;k.id='k'+Date.now();U.kits.push(k);U.k=U.kits.length-1;save();fontsThen(all);toast('Skin loaded')}catch(err){toast('That file is not a UI skin')}};
+$('g_board').onclick=e=>{const el=e.target.closest('[data-e]');if(!el)return;U.sel=el.dataset.e;document.querySelectorAll('#gameui .el').forEach(x=>x.classList.toggle('on',x===el));renderOpts()};
+$('g_opts').addEventListener('input',e=>{const k=e.target.dataset.o;if(k)setOpt(U.sel,k,e.target.type==='range'?+e.target.value:e.target.value)});
+document.querySelector('#gameui .bgseg').onclick=e=>{const i=e.target.closest('[data-bg]');if(!i)return;U.bg=i.dataset.bg;save();renderBoard()};
+const fname=id=>`${kit().name.replace(/\W+/g,'-')}-${id}`;
+document.querySelector('#gameui aside.gr').addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;render(U.sel,+x).toBlob(b=>download(b,`${fname(U.sel)}@${x}x.png`),'image/png')});
+$('g_expAll').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (offline?)');return}const z=new JSZip(),blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+  for(const e of ELEMENTS)for(const s of [1,2,4])z.file(`${s}x/${fname(e.id)}@${s}x.png`,await blob(render(e.id,s)));
+  z.file('kit.json',JSON.stringify(kit(),null,2));download(await z.generateAsync({type:'blob'}),kit().name.replace(/\W+/g,'-')+'-game-ui.zip')};
+function fontsThen(fn){const K=kit();Promise.all([K.disp,K.font].flatMap(f=>[document.fonts.load(`700 20px "${f}"`),document.fonts.load(`400 20px "${f}"`),document.fonts.load(`italic 800 20px "${f}"`)])).catch(()=>{}).finally(fn)}
+let started=false;window.GameUI={open(){if(!started){started=true;all();fontsThen(all)}else renderBoard()}};
+}
+</script>
+<script>
+/* ================= Game UI · real menu pieces from the Unity project (packed into atlases) ================= */
+{
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RU=[['кнопки разделов в shop','shop section buttons'],['Из выделенного','selection'],['Монета','coin '],['Монетf','coin '],['Красн','red'],['Крас','red'],['ЗТ','green'],['КТ','dark'],['KT','dark'],['рекорды','records'],['карта','card'],['Х','x']];
+const nice=n=>{RU.forEach(([a,b])=>n=n.split(a).join(b));return n.replace(/\s+/g,' ').trim()};
+const G={items:[],atlas:{},group:'Main menu',sel:null,fx:{h:0,s:100,b:0,tint:'#2fd651',ta:0},ready:false};
+const FXP=[{name:'Original'},{name:'SKAPA green',tint:'#2fd651',ta:75},{name:'Gold',tint:'#ffc531',ta:80},{name:'Red',tint:'#ef4650',ta:75},{name:'Neon',s:180,b:10},{name:'Night',tint:'#2a3a9c',ta:45,b:-28},{name:'Ice',tint:'#7fd4ff',ta:70,b:10},{name:'B&W',s:0}];
+const img=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+function piece(it,scale=1,fx){const c=document.createElement('canvas');c.width=it.w*scale;c.height=it.h*scale;const x=c.getContext('2d');x.imageSmoothingEnabled=scale===1;x.imageSmoothingQuality='high';
+  x.drawImage(G.atlas[it.a],it.x,it.y,it.w,it.h,0,0,c.width,c.height);
+  if(fx&&typeof fxOn==='function'&&fxOn(fx)){const id=x.getImageData(0,0,c.width,c.height),d=id.data,m=new Map();
+    for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const k=d[i]<<16|d[i+1]<<8|d[i+2];let t=m.get(k);if(!t){t=fxColor(d[i],d[i+1],d[i+2],fx);m.set(k,t)}d[i]=t[0];d[i+1]=t[1];d[i+2]=t[2]}x.putImageData(id,0,0)}
+  return c}
+function renderGroups(){const gs=[...new Set(G.items.map(i=>i.group))];$('gmGroups').innerHTML=['All',...gs].map(g=>`<span class="chip ${g===G.group?'on':''}" data-g="${esc(g)}">${esc(g)} <small style="opacity:.5">${g==='All'?G.items.length:G.items.filter(i=>i.group===g).length}</small></span>`).join('')}
+function renderGrid(){const q=$('gmSearch').value.toLowerCase(),list=G.items.filter(i=>(G.group==='All'||i.group===G.group)&&(i.nm+' '+i.group).toLowerCase().includes(q)),by={};
+  list.forEach(i=>(by[i.group]=by[i.group]||[]).push(i));
+  $('gmReal').innerHTML=Object.entries(by).map(([g,arr])=>`<div class="gh"><span>${esc(g)}</span><span>${arr.length}</span></div><div class="gmgrid">${arr.map(i=>`<div class="gmt ${G.sel===i?'on':''}" data-i="${i.id}" title="${esc(i.nm)}"><div class="th"><canvas data-c="${i.id}"></canvas></div><div class="nm">${esc(i.nm)}</div></div>`).join('')}</div>`).join('')||'<div class="muted">Nothing matches.</div>';
+  $('gmReal').querySelectorAll('canvas[data-c]').forEach(cv=>{const it=G.items[+cv.dataset.c],sc=Math.min(1,150/Math.max(it.w,it.h));cv.width=Math.max(1,Math.round(it.w*sc));cv.height=Math.max(1,Math.round(it.h*sc));
+    const x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(G.atlas[it.a],it.x,it.y,it.w,it.h,0,0,cv.width,cv.height)})}
+function renderSel(){const it=G.sel,f=G.fx;$('gmH').value=f.h;$('gmS').value=f.s;$('gmB').value=f.b;$('gmA').value=f.ta;$('gmT').value=f.tint;
+  $('gmFx').innerHTML=FXP.map((p,i)=>`<span class="chip" data-fx="${i}">${p.name}</span>`).join('');
+  if(!it)return;$('gmPrev').innerHTML='';$('gmPrev').appendChild(piece(it,1,f));$('gmName').textContent=it.nm;$('gmInfo').textContent=`${it.group} · ${it.w}×${it.h}px`}
+async function open(){if(G.ready)return;G.ready=true;
+  try{const list=await (await fetch('ui/ui.json')).json();list.forEach((i,k)=>{i.id=k;i.nm=nice(i.name)});G.items=list;
+    await Promise.all([...new Set(list.map(i=>i.a))].map(async a=>{G.atlas[a]=await img(a)}));
+    renderGroups();renderGrid();G.sel=list.find(i=>i.group==='Main menu'&&/start/i.test(i.name))||list[0];renderGrid();renderSel()}
+  catch(e){G.ready=false;$('gmReal').innerHTML='<div class="muted">The game menu pieces did not load.</div>'}}
+$('gmGroups').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;G.group=c.dataset.g;renderGroups();renderGrid()};
+$('gmSearch').oninput=renderGrid;
+$('gmReal').onclick=e=>{const t=e.target.closest('[data-i]');if(!t)return;G.sel=G.items[+t.dataset.i];document.querySelectorAll('.gmt').forEach(x=>x.classList.toggle('on',x===t));renderSel()};
+[['gmH','h'],['gmS','s'],['gmB','b'],['gmA','ta']].forEach(([id,k])=>$(id).oninput=e=>{G.fx[k]=+e.target.value;renderSel()});
+$('gmT').oninput=e=>{G.fx.tint=e.target.value;if(!G.fx.ta)G.fx.ta=60;renderSel()};
+$('gmFx').onclick=e=>{const c=e.target.closest('[data-fx]');if(!c)return;const p={...FXP[+c.dataset.fx]};delete p.name;G.fx=Object.assign({h:0,s:100,b:0,tint:G.fx.tint,ta:0},p);renderSel()};
+const safeN=n=>n.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'piece';
+$('gmRealR').addEventListener('click',e=>{const x=e.target.dataset.rx;if(!x||!G.sel)return;piece(G.sel,+x,G.fx).toBlob(b=>download(b,`skapa-ui-${safeN(G.sel.nm)}${x==='1'?'':'@2x'}.png`),'image/png')});
+$('gmZip').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded');return}const z=new JSZip(),list=G.items.filter(i=>G.group==='All'||i.group===G.group),used={};
+  for(const it of list){let n=safeN(it.nm);used[n]=(used[n]||0)+1;if(used[n]>1)n+='-'+used[n];z.file(`${safeN(it.group)}/${n}.png`,await new Promise(r=>piece(it,1,G.fx).toBlob(r,'image/png')))}
+  download(await z.generateAsync({type:'blob'}),`skapa-ui-${safeN(G.group)}.zip`)};
+$('gmMode').onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;const real=m.dataset.m==='real';document.querySelectorAll('#gmMode span').forEach(x=>x.classList.toggle('on',x===m));
+  ['L','','R'].forEach(k=>{$('gmReal'+k).hidden=!real;$('gmNew'+k).hidden=real});if(!real&&window.GameUI)GameUI.open()};
+window.GameMenu={open};
+}
+</script>
+<script>
+/* ================= layout: collapsible panels, view modes, full screen ================= */
+{
+const $=id=>document.getElementById(id),main=document.querySelector('main'),LS='skapaLab.layout';
+let L={noL:false,noR:false,view:'all'};try{Object.assign(L,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+let fs=false,before=null;
+const store=()=>{try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){}};
+function apply(){const nl=fs||L.noL,nr=fs||L.noR;main.classList.toggle('noL',nl);main.classList.toggle('noR',nr);
+  $('tglR').classList.toggle('off',L.noR);$('edgeR').hidden=!L.noR||fs;$('tglL').textContent=L.noL?'▸':'◂';$('tglL').hidden=fs;place();
+  $('work').dataset.view=L.view;document.querySelectorAll('#viewSeg span').forEach(x=>x.classList.toggle('on',x.dataset.v===L.view));
+  document.body.classList.toggle('fs',fs);$('fsExit').hidden=!fs;window.dispatchEvent(new Event('resize'))}
+const tgl=k=>{L[k]=!L[k];store();apply()};
+function place(){const a=[...document.querySelectorAll('main>aside.left,#levels>aside.ll,#gameui>aside.gl,#animate>aside.al')].find(x=>x.offsetWidth>0);$('tglL').style.left=(a?a.offsetWidth-38:0)+'px';$('tglL').classList.toggle('shut',!a)}
+window.addEventListener('resize',place);document.getElementById('tabs').addEventListener('click',()=>setTimeout(place,0));
+$('tglL').onclick=()=>tgl('noL');$('tglR').onclick=$('edgeR').onclick=()=>tgl('noR');
+$('viewSeg').onclick=e=>{const v=e.target.closest('[data-v]');if(!v)return;L.view=v.dataset.v;store();apply()};
+function setFs(on){if(on===fs)return;fs=on;
+  if(on){before=null;if(L.view==='all'){before='all';L.view='outfit'}try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+  else{if(before&&L.view==='outfit')L.view=before;before=null;try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
+  apply()}
+$('fsBtn').onclick=()=>setFs(true);$('fsExit').onclick=()=>setFs(false);
+let hadFs=false;document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)hadFs=true;else if(hadFs){hadFs=false;setFs(false)}});
+document.addEventListener('keydown',e=>{const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&!['range','checkbox','color'].includes(a.type);
+  if(e.key==='Escape'&&fs){setFs(false);return}if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='[')tgl('noL');else if(e.key===']')tgl('noR');else if(e.key.toLowerCase()==='f')setFs(!fs)});
+apply();
+}
+</script>
+<script>
+/* ================= Animate: chain clips from any sprites into one new animation ================= */
+window.Anim=(()=>{
+  const $=id=>document.getElementById(id),LS='skapaLab.anims';
+  const A={clips:[],sel:-1,frame:0,playing:true,char:'Zeke',open:false,frames:[],W:1,H:1,saved:[],last:0};
+  try{A.saved=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}
+  const store=()=>{try{localStorage.setItem(LS,JSON.stringify(A.saved))}catch(e){}};
+  const sheetOf=c=>S.sheets.find(s=>s.path===c.path);
+  const srcCache=new Map();
+  function srcOf(sh){const o=outfit(sh.scope),key=sh.path+'|'+JSON.stringify(o.swaps)+JSON.stringify(o.board||{})+JSON.stringify(o.fx||{});
+    let c=srcCache.get(sh.path);if(c&&c._k===key)return c;c=document.createElement('canvas');c.width=sh.w;c.height=sh.h;c.getContext('2d').putImageData(recolor(sh,o.swaps,o.board,o.fx),0,0);c._k=key;srcCache.set(sh.path,c);return c}
+  const newClip=sh=>({path:sh.path,from:1,to:Math.max(1,sh.frames||1),rep:1,hold:1,rev:false,mir:false,pp:false,dx:0,dy:0});
+  function flatten(){const out=[];let W=1,H=1;
+    A.clips.forEach((c,ci)=>{const sh=sheetOf(c);if(!sh)return;const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f),src=srcOf(sh);
+      const a=Math.min(f,Math.max(1,c.from)),b=Math.min(f,Math.max(a,c.to));let seq=[];for(let i=a-1;i<b;i++)seq.push(i);
+      if(c.rev)seq.reverse();if(c.pp&&seq.length>2)seq=seq.concat(seq.slice(1,-1).reverse());
+      for(let r=0;r<Math.max(1,c.rep);r++)for(const fr of seq)for(let h=0;h<Math.max(1,c.hold);h++)out.push({ci,src,sx:fr*fw,fw,fh:sh.h,mir:c.mir,dx:c.dx||0,dy:c.dy||0});
+      W=Math.max(W,fw);H=Math.max(H,sh.h)});
+    A.frames=out;A.W=W;A.H=H;$('anScrub').max=Math.max(0,out.length-1);if(A.frame>=out.length)A.frame=0;
+    $('anInfo').textContent=out.length?`${out.length} frames · ${W}×${H}px · ${(out.length/+$('anFps').value).toFixed(1)}s`:''}
+  function drawFrame(x,F,ox){const px=ox+Math.round((A.W-F.fw)/2)+F.dx,py=A.H-F.fh+F.dy; // every clip stands on the same ground line, centred
+    if(F.mir){x.save();x.translate(px+F.fw,py);x.scale(-1,1);x.drawImage(F.src,F.sx,0,F.fw,F.fh,0,0,F.fw,F.fh);x.restore()}else x.drawImage(F.src,F.sx,0,F.fw,F.fh,px,py,F.fw,F.fh)}
+  function paint(){const cv=$('anCv'),z=+$('anZoom').value;if(!A.frames.length){cv.width=cv.height=1;cv.style.width=cv.style.height='1px';return}
+    if(cv.width!==A.W||cv.height!==A.H){cv.width=A.W;cv.height=A.H}cv.style.width=A.W*z+'px';cv.style.height=A.H*z+'px';cv.style.maxWidth='100%';
+    const x=cv.getContext('2d');x.clearRect(0,0,A.W,A.H);const F=A.frames[A.frame];if(!F)return;drawFrame(x,F,0);$('anScrub').value=A.frame;
+    document.querySelectorAll('#anLine .clip').forEach(e=>e.classList.toggle('live',+e.dataset.i===F.ci))}
+  function loop(t){if(!A.open)return;requestAnimationFrame(loop);if(A.playing&&A.frames.length&&t-A.last>1000/+$('anFps').value){A.last=t;A.frame=(A.frame+1)%A.frames.length;paint()}}
+  const firstThumb=(sh,c)=>{const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f),k=document.createElement('canvas');k.width=fw;k.height=sh.h;const x=k.getContext('2d');
+    if(c.mir){x.translate(fw,0);x.scale(-1,1)}x.drawImage(srcOf(sh),(Math.min(f,c.rev?c.to:c.from)-1)*fw,0,fw,sh.h,0,0,fw,sh.h);return k.toDataURL()};
+  function renderLine(){$('anLine').innerHTML=A.clips.length?A.clips.map((c,i)=>{const sh=sheetOf(c);if(!sh)return`<div class="clip" data-i="${i}"><div class="th">?</div><div class="nm">missing sprite</div></div>`;
+      const tags=[c.rep>1?'×'+c.rep:'',c.rev?'rev':'',c.mir?'flip':'',c.pp?'↔':'',c.hold>1?'slow':''].filter(Boolean).join(' ');
+      return (i?'<span class="anarrow">▸</span>':'')+`<div class="clip ${i===A.sel?'on':''}" data-i="${i}" title="${esc(sh.name)}"><span class="no">${i+1}</span><div class="th"><img src="${firstThumb(sh,c)}" alt=""></div><div class="nm">${esc(short(sh.name))}</div><div class="fr">f${c.from}–${Math.min(c.to,sh.frames)} ${tags}</div></div>`}).join('')
+      :'<div class="anempty">Nothing in the chain yet.<br>Tap a sprite on the left, or try a quick start below.</div>'}
+  function renderClip(){const c=A.clips[A.sel],sh=c&&sheetOf(c);if(!c||!sh){$('anClip').innerHTML='<div class="muted">Add a clip from the left, then tap it in the chain to trim it, repeat it, flip it or slow it down.</div>';return}
+    const f=Math.max(1,sh.frames||1);
+    $('anClip').innerHTML=`<div style="font-weight:600;margin-bottom:2px">${A.sel+1}. ${esc(sh.name)}</div><div class="muted">${f} frames in this sprite</div>
+      <div class="anrow">First frame <input type="number" data-k="from" min="1" max="${f}" value="${c.from}"></div>
+      <div class="anrow">Last frame <input type="number" data-k="to" min="1" max="${f}" value="${Math.min(c.to,f)}"></div>
+      <div class="anrow">Repeat <input type="number" data-k="rep" min="1" max="20" value="${c.rep}"></div>
+      <div class="anrow">Slow down ×<input type="number" data-k="hold" min="1" max="8" value="${c.hold}"></div>
+      <div class="anrow">Nudge left / right <input type="number" data-k="dx" min="-200" max="200" value="${c.dx||0}"></div>
+      <div class="anrow">Nudge up / down <input type="number" data-k="dy" min="-200" max="200" value="${c.dy||0}"></div>
+      <div class="row" style="flex-wrap:wrap;margin:8px 0;font-size:13px;gap:12px"><label><input type="checkbox" data-b="mir" ${c.mir?'checked':''}> Flip (face the other way)</label><label><input type="checkbox" data-b="rev" ${c.rev?'checked':''}> Play backwards</label><label><input type="checkbox" data-b="pp" ${c.pp?'checked':''}> Forward then back</label></div>
+      <div class="row" style="flex-wrap:wrap"><button class="small" data-act="left">◂ Earlier</button><button class="small" data-act="right">Later ▸</button><button class="small" data-act="dup">Duplicate</button><button class="small" data-act="del">Remove</button></div>`}
+  function refresh(){flatten();renderLine();renderClip();paint();renderSaved()}
+  function renderSaved(){$('anSaved').innerHTML='<option value="">Saved animations…</option>'+A.saved.map((a,i)=>`<option value="${i}">${esc(a.name)} (${a.clips.length})</option>`).join('')}
+  function renderPick(){const chars=[...new Set(S.sheets.map(s=>s.char))];if(!chars.includes(A.char))A.char=chars[0]||'';
+    $('anChars').innerHTML=chars.map(c=>`<span class="chip ${c===A.char?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('');
+    const q=$('anSearch').value.toLowerCase(),list=S.sheets.filter(s=>s.char===A.char&&(s.name+' '+s.folder).toLowerCase().includes(q)).slice(0,240);
+    $('anPick').innerHTML=list.map(s=>`<div class="tile" data-p="${s.id}" title="${esc(s.name)} · ${s.frames} frames"><div class="th"><img src="${thumb(s)}" alt="" loading="lazy"></div><div class="nm">${esc(short(s.name))}</div><div class="fr">${s.frames}f</div></div>`).join('')||'<div class="muted">Nothing matches.</div>'}
+  const PRE=[['Push → Ollie → Skate',[/^Skate Push no shadow$/,/^Ollie no shadow$/,/^Skating no shadow$/]],['Skate → HeelFlip → Skate',[/^Skating no shadow$/,/^HeelFlip no shadow$/,/^Skating no shadow$/]],['Push → Ollie → Fall',[/^Skate Push no shadow$/,/^Ollie no shadow$/,/^Skate Fall no shadow$/]]];
+  function renderPresets(){$('anPresets').innerHTML=PRE.map(([n,ps],i)=>ps.every(r=>S.sheets.some(s=>r.test(s.name)))?`<span class="chip" data-pre="${i}">${n}</span>`:'').join('')||'<span class="muted">(load the Zeke sprites to get quick starts)</span>'}
+  function add(sh){A.clips.push(newClip(sh));A.sel=A.clips.length-1;refresh()}
+  /* ---- export ---- */
+  function sheetCanvas(){const n=A.frames.length,cols=Math.max(1,Math.min(n,Math.floor(16000/A.W))),rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=cols*A.W;c.height=rows*A.H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+    A.frames.forEach((F,i)=>{x.save();x.beginPath();x.rect((i%cols)*A.W,Math.floor(i/cols)*A.H,A.W,A.H);x.clip();x.translate(0,Math.floor(i/cols)*A.H);drawFrame(x,F,(i%cols)*A.W);x.restore()});return{c,cols,rows}}
+  const fname=()=>($('anName').value.trim()||'skapa-animation').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');
+  function gif(scale){const w=A.W*scale,h=A.H*scale,k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;
+    const raws=A.frames.map(F=>{x.clearRect(0,0,w,h);x.save();x.scale(scale,scale);drawFrame(x,F,0);x.restore();return x.getImageData(0,0,w,h).data});
+    // palette: exact colors when they fit, otherwise fewer bits per channel
+    let mask=0xFFFFFF,map;for(const m of [0xFFFFFF,0xF8F8F8,0xF0F0F0,0xE0E0C0]){mask=m;map=new Map();let ok=true;
+      for(const d of raws){for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const key=(d[i]<<16|d[i+1]<<8|d[i+2])&m;if(!map.has(key)){if(map.size>=255){ok=false;break}map.set(key,map.size+1)}}if(!ok)break}if(ok)break}
+    const pal=new Uint8Array(768);map.forEach((ix,key)=>{pal[ix*3]=key>>16&255;pal[ix*3+1]=key>>8&255;pal[ix*3+2]=key&255});
+    const out=[],u16=v=>out.push(v&255,v>>8&255),str=t=>{for(const ch of t)out.push(ch.charCodeAt(0))};
+    str('GIF89a');u16(w);u16(h);out.push(0xF7,0,0);for(const v of pal)out.push(v);out.push(0x21,0xFF,0x0B);str('NETSCAPE2.0');out.push(3,1,0,0,0);
+    const delay=Math.max(2,Math.round(100/+$('anFps').value));
+    for(const d of raws){const idx=new Uint8Array(w*h);for(let i=0,p=0;i<d.length;i+=4,p++)idx[p]=d[i+3]<128?0:(map.get((d[i]<<16|d[i+1]<<8|d[i+2])&mask)||1);
+      out.push(0x21,0xF9,4,0x09);u16(delay);out.push(0,0,0x2C);u16(0);u16(0);u16(w);u16(h);out.push(0,8);
+      // LZW
+      const bytes=[];let cur=0,bits=0,size=9,next=258,tab=new Map();const emit=c=>{cur|=c<<bits;bits+=size;while(bits>=8){bytes.push(cur&255);cur>>>=8;bits-=8}};
+      emit(256);let ib=idx[0];for(let i=1;i<idx.length;i++){const kk=idx[i],key=ib<<8|kk,v=tab.get(key);if(v!==undefined)ib=v;else{emit(ib);if(next===4096){emit(256);next=258;size=9;tab=new Map()}else{if(next>=(1<<size))size++;tab.set(key,next++)}ib=kk}}
+      emit(ib);emit(257);if(bits>0)bytes.push(cur&255);
+      for(let i=0;i<bytes.length;i+=255){const n=Math.min(255,bytes.length-i);out.push(n);for(let j=0;j<n;j++)out.push(bytes[i+j])}out.push(0)}
+    out.push(0x3B);return new Blob([new Uint8Array(out)],{type:'image/gif'})}
+  /* ---- events ---- */
+  $('anChars').onclick=e=>{const c=e.target.closest('[data-c]');if(c){A.char=c.dataset.c;renderPick()}};
+  $('anSearch').oninput=renderPick;
+  $('anPick').onclick=e=>{const t=e.target.closest('[data-p]');if(t)add(S.sheets[+t.dataset.p])};
+  $('anLine').onclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;A.sel=+c.dataset.i;const at=A.frames.findIndex(F=>F.ci===A.sel);if(at>=0)A.frame=at;renderLine();renderClip();paint()};
+  $('anClip').addEventListener('input',e=>{const c=A.clips[A.sel];if(!c)return;const t=e.target;if(t.dataset.k){const v=parseInt(t.value,10);if(isNaN(v))return;c[t.dataset.k]=v;if(t.dataset.k==='from'&&c.to<c.from)c.to=c.from}else if(t.dataset.b)c[t.dataset.b]=t.checked;else return;flatten();renderLine();paint()});
+  $('anClip').addEventListener('click',e=>{const a=e.target.dataset.act,i=A.sel;if(!a||i<0)return;
+    if(a==='del'){A.clips.splice(i,1);A.sel=Math.min(i,A.clips.length-1)}else if(a==='dup'){A.clips.splice(i+1,0,{...A.clips[i]});A.sel=i+1}
+    else if(a==='left'&&i>0){[A.clips[i-1],A.clips[i]]=[A.clips[i],A.clips[i-1]];A.sel=i-1}else if(a==='right'&&i<A.clips.length-1){[A.clips[i+1],A.clips[i]]=[A.clips[i],A.clips[i+1]];A.sel=i+1}refresh()});
+  $('anPresets').onclick=e=>{const p=e.target.closest('[data-pre]');if(!p)return;const [n,ps]=PRE[+p.dataset.pre];A.clips=ps.map(r=>newClip(S.sheets.find(s=>r.test(s.name))));A.sel=0;A.frame=0;$('anName').value=n.replace(/ → /g,' ');refresh()};
+  $('anPlay').onclick=()=>{A.playing=!A.playing;$('anPlay').textContent=A.playing?'❚❚ Pause':'▶ Play'};
+  $('anFps').oninput=e=>{$('anFpsV').textContent=e.target.value;flatten()};
+  $('anScrub').oninput=e=>{A.frame=+e.target.value;A.playing=false;$('anPlay').textContent='▶ Play';paint()};
+  $('anZoom').oninput=paint;
+  $('anSave').onclick=()=>{if(!A.clips.length){toast('Add a clip first');return}const name=$('anName').value.trim()||'Animation '+(A.saved.length+1);$('anName').value=name;const rec={name,fps:+$('anFps').value,clips:A.clips.map(c=>({...c}))},i=A.saved.findIndex(a=>a.name===name);
+    if(i>=0)A.saved[i]=rec;else A.saved.push(rec);store();renderSaved();toast(`Saved "${name}"`)};
+  $('anSaved').onchange=e=>{const a=A.saved[+e.target.value];if(e.target.value===''||!a)return;A.clips=a.clips.map(c=>({...c}));A.sel=A.clips.length?0:-1;A.frame=0;$('anName').value=a.name;if(a.fps){$('anFps').value=a.fps;$('anFpsV').textContent=a.fps}
+    const miss=A.clips.filter(c=>!sheetOf(c)).length;refresh();if(miss)toast(`${miss} clip(s) use a sprite that is not loaded right now`)};
+  $('anNew').onclick=()=>{A.clips=[];A.sel=-1;A.frame=0;$('anName').value='';refresh()};
+  $('anDel').onclick=()=>{const name=$('anName').value.trim(),i=A.saved.findIndex(a=>a.name===name);if(i<0){toast('That name is not a saved animation');return}A.saved.splice(i,1);store();renderSaved();toast(`Deleted "${name}"`)};
+  $('anSheet').onclick=()=>{if(!A.frames.length){toast('Add a clip first');return}const {c,cols,rows}=sheetCanvas();c.toBlob(b=>download(b,`${fname()}_${A.frames.length}f_${A.W}x${A.H}${rows>1?`_${cols}cols`:''}.png`),'image/png')};
+  $('anGif').onclick=()=>{if(!A.frames.length){toast('Add a clip first');return}download(gif(+$('anGifScale').value),fname()+'.gif')};
+  $('anToLab').onclick=async()=>{if(!A.frames.length){toast('Add a clip first');return}const {c,rows}=sheetCanvas();if(rows>1){toast('Too long for one row: shorten it or save the sheet PNG');return}
+    const first=sheetOf(A.clips[0]),name=$('anName').value.trim()||'New animation',ch=first?first.char:'Zeke';
+    c.toBlob(async b=>{const ok=await addImage(b,`made/${name}-${Date.now()}.png`,{char:ch,name,folder:ch+' · My animations',frames:A.frames.length});if(ok){CANON={};renderChips();renderList();renderPick();toast(`"${name}" is in Characters under ${ch} · My animations`)}},'image/png')};
+  $('toChain').onclick=()=>{if(!S.cur)return;add(S.cur);toast(`Added "${S.cur.name}" to the chain (Animate tab)`)};
+  return{add,open(){A.open=true;srcCache.clear();renderPick();renderPresets();refresh();requestAnimationFrame(loop)},close(){A.open=false}};
+})();
+
+;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t))}})();
+</script>
+</body>
+</html>

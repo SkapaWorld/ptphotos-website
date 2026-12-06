@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SKAPA Merch Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0d; --case:#161618; --panel:#1d1d20; --line:#2c2c31; --text:#ececec; --dim:#8b8b93;
+    --accent:#ff4d3d; --accent2:#ffb02e; --ok:#46d37a;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter Tight',system-ui,sans-serif; --dot:'Doto',var(--mono);
+  }
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px}
+  body{padding:18px}
+  .case{height:calc(100vh - 36px);background:var(--case);border:1px solid var(--line);border-radius:28px;
+        box-shadow:inset 0 1px 0 #ffffff10,0 30px 80px #000a;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--dot);font-weight:900;font-size:30px;letter-spacing:2px;line-height:1;white-space:nowrap}
+  .status{white-space:nowrap}
+  @media(max-width:1500px){header .tag,#status{display:none}}
+  .hdrtools{display:flex;gap:10px;align-items:center}
+  .logo span{color:var(--accent)}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px}
+  header .spacer{flex:1}
+  button,.btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;background:var(--panel);
+    color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  button:hover,.btn:hover{border-color:#55555c}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.small{padding:4px 10px;font-size:11px}
+  button:disabled{opacity:.4;cursor:default}
+  main{display:grid;grid-template-columns:300px 1fr 330px;min-height:0}
+  nav.tabs{display:flex;gap:4px;margin-left:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  nav.tabs button{border:0;background:none;padding:6px 13px;color:var(--dim)}
+  nav.tabs button.on{background:var(--accent);color:#fff}
+  nav.tabs button .n{opacity:.6;margin-right:5px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 5px;cursor:pointer;min-width:0}
+  .tile:hover{border-color:#55555c}
+  .tile.on{border-color:var(--accent);background:#2fd6511c}
+  .tile .th{height:62px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#2a2a2f}
+  .tile img{max-width:100%;max-height:60px;image-rendering:pixelated}
+  .tile .nm{font-size:10.5px;line-height:1.2;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .fr{font-family:var(--mono);font-size:9px;color:var(--dim)}
+  .tile .star{position:absolute;top:3px;right:5px;font-size:13px;color:#ffffff40;line-height:1}
+  .tile .star.on{color:var(--accent2)}
+  .tile:hover .star{color:#ffffffaa}.tile:hover .star.on{color:var(--accent2)}
+  .gh{font-family:var(--mono);font-size:10px;color:var(--accent2);margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px;display:flex;justify-content:space-between}
+  .soon{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:14px;padding:40px}
+  .soon .big{font-family:var(--dot);font-size:46px;font-weight:900;letter-spacing:3px}
+  .soon ul{text-align:left;color:var(--dim);line-height:1.8;font-size:14px}
+  aside,section{min-height:0;overflow:auto;padding:16px}
+  aside.left{border-right:1px solid var(--line)}
+  aside.right{border-left:1px solid var(--line)}
+  h3{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin:18px 0 8px}
+  h3:first-child{margin-top:0}
+  input[type=text],input[type=search],input[type=number],select{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    border-radius:10px;padding:7px 10px;font-family:var(--mono);font-size:12px;width:100%}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--dim)}
+  .chip.on{color:var(--text);border-color:var(--accent);background:#2fd6511c}
+  .sheet{padding:7px 9px;border-radius:10px;cursor:pointer;font-size:12px;display:flex;justify-content:space-between;gap:6px}
+  .sheet:hover{background:var(--panel)}
+  .sheet.on{background:#2fd65122;outline:1px solid #2fd65166}
+  .sheet small{color:var(--dim);font-family:var(--mono);font-size:10px}
+  .folder{font-family:var(--mono);font-size:10px;color:var(--accent2);margin:12px 0 4px;text-transform:uppercase;letter-spacing:1px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .box .lbl{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+  .checker{background-color:#3a3a40;background-image:linear-gradient(45deg,#44444a 25%,transparent 25%),linear-gradient(-45deg,#44444a 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#44444a 75%),linear-gradient(-45deg,transparent 75%,#44444a 75%);
+    background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:240px;overflow:hidden}
+  canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+  .stage canvas{max-width:100%;height:auto!important;object-fit:contain}
+  .stage .box{min-width:0}
+  #boardBox h3{margin-top:18px}
+  .sheetview{margin-top:14px}
+  .sheetview .checker{min-height:auto;padding:10px;overflow-x:auto;justify-content:flex-start}
+  .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .controls label{display:flex;gap:6px;align-items:center}
+  .controls input[type=number]{width:64px}
+  .group{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;background:var(--panel)}
+  .group .top{display:flex;align-items:center;gap:8px}
+  .group .name{flex:1;font-weight:600}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sw{position:relative;width:34px;height:34px;border-radius:9px;border:1px solid #0006;cursor:pointer;overflow:hidden}
+  .sw .new{position:absolute;right:0;bottom:0;width:50%;height:50%;border-top-left-radius:6px;border:1px solid #0008}
+  .sw.sel{outline:2px solid var(--accent2);outline-offset:1px}
+  .sw input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  input[type=color]{width:38px;height:30px;border:none;background:none;padding:0;cursor:pointer}
+  .outfit{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;font-size:13px}
+  .outfit:hover{background:var(--panel)}
+  .outfit.on{background:#2fd65122}
+  .outfit .n{flex:1;cursor:pointer}
+  .dots{display:flex;gap:3px}
+  .dots i{width:10px;height:10px;border-radius:3px;display:block}
+  .row{display:flex;gap:8px;align-items:center}
+  .muted{color:var(--dim);font-size:12px;line-height:1.5}
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:14px}
+  .empty .big{font-family:var(--dot);font-size:44px;font-weight:900;letter-spacing:3px}
+  .status{font-family:var(--mono);font-size:11px;color:var(--ok)}
+  #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line);border-radius:999px;
+    padding:10px 18px;font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none}
+  #toast.show{opacity:1}
+
+
+  /* ---- merch ---- */
+  #merch{grid-column:1/-1;display:grid;grid-template-columns:280px 1fr 320px;min-height:0}
+  #merch>aside,#merch>section{min-height:0;overflow:auto;padding:16px}
+  #merch>aside.ml{border-right:1px solid var(--line)}#merch>aside.mr{border-left:1px solid var(--line)}
+  .artgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .art{background:#2a2a2f;border:1px solid var(--line);border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+  .art img{max-width:90%;max-height:62px}.art.on{border-color:var(--accent);background:#2fd6511c}
+  .mock{position:relative;background:radial-gradient(circle at 50% 40%,#3a3a40,#202024 70%);border-radius:18px;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:calc(100vh - 260px);margin:0 auto;touch-action:none}
+  .mock canvas{width:100%;height:100%;cursor:grab}.mock canvas:active{cursor:grabbing}
+  .viewbar{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+  .viewbar .seg{display:inline-flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .viewbar .seg span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--dim)}
+  .viewbar .seg span.on{background:var(--accent);color:#fff}
+  .ctl3d{display:flex;gap:12px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;flex-wrap:wrap}
+  .ctl3d label{display:flex;gap:5px;align-items:center;cursor:pointer}.ctl3d input[type=color]{width:26px;height:22px;border:0;background:none;padding:0}
+  #glCv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}#glCv:active{cursor:grabbing}
+  .hint3d{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:10px;color:#ffffff70;letter-spacing:1px;text-transform:uppercase;pointer-events:none}
+  .sideseg{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:10px}
+  .sideseg span{flex:1;text-align:center;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:5px 8px;border-radius:999px;cursor:pointer;color:var(--dim)}.sideseg span.on{background:var(--accent);color:#fff}
+  .basegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+  .basegrid .b{background:#2a2a2f;border:1px solid var(--line);border-radius:10px;cursor:pointer;text-align:center;padding:4px 2px;font-size:10px;color:var(--dim);font-family:var(--mono);line-height:1.2}
+  .basegrid .b.on{border-color:var(--accent);background:#2fd6511c;color:var(--text)}.basegrid canvas,.basegrid .sw0{width:52px;height:52px;display:block;margin:0 auto 2px}
+  .basegrid .sw0{border-radius:50%;margin-top:0;transform:scale(.7)}
+  .gal .g canvas{cursor:pointer}
+  .rmart{position:absolute;top:12px;right:12px;z-index:3;background:#000000b0;border-color:#ffffff30;backdrop-filter:blur(6px)}
+  .rmart:hover{background:var(--accent);border-color:var(--accent)}
+  button:disabled{opacity:.35;cursor:default}
+  .mrow{display:flex;gap:14px;margin-top:12px;align-items:stretch}
+  .spinbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .swatchrow{display:flex;flex-wrap:wrap;gap:7px}
+  .shirtsw{width:30px;height:30px;border-radius:50%;border:2px solid #0006;cursor:pointer;box-shadow:inset 0 -3px 6px #0004}
+  .shirtsw.on{outline:2px solid var(--accent);outline-offset:2px}
+  .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .slot{background:var(--panel);border:1px dashed #44444a;border-radius:12px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px;text-align:center;font-size:11px;color:var(--dim);position:relative;min-width:0}
+  .slot.full{border-style:solid;color:var(--text)}.slot img{width:100%;border-radius:8px}
+  .slot .x{position:absolute;top:3px;right:6px;color:var(--dim)}
+  .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+  .gal .g{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:11px;color:var(--dim);min-width:0}
+  .gal canvas,.gal img{width:100%;border-radius:8px;display:block;margin-bottom:5px}
+  label.rng{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim);margin:6px 0}
+  label.rng input{flex:1}
+
+  #merch{min-height:0;height:100%}
+  .case{grid-template-rows:auto 1fr}
+  .road{display:flex;gap:6px;margin-left:10px}
+  .road span{font-family:var(--mono);font-size:10px;color:var(--dim);border:1px dashed #3a3a40;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .road span.on{color:#fff;border:1px solid var(--accent);background:#2fd65122}
+  @media(max-width:1300px){.road{display:none}}
+
+  /* ---- SKAPA brand skin (same as Pixel Lab): night black, chalk-white outlines, LED green, coin gold ---- */
+  :root{--bg:#030304;--case:#0b0b0e;--panel:#141419;--line:#27272f;--text:#f1f1ea;--dim:#8f8f9b;--accent:#2fd651;--accent2:#ffc531;--chalk:#f4f4ec;--ok:#2fd651;
+    --px:'Press Start 2P',var(--mono);--silk:'Silkscreen',var(--mono)}
+  body{background:radial-gradient(1100px 560px at 78% -12%,#231245 0,transparent 62%),radial-gradient(900px 520px at -5% 112%,#0c2a15 0,transparent 60%),var(--bg)}
+  .case{border:2px solid #2d2d38;box-shadow:0 0 0 1px #000,0 30px 90px #000d}
+  header{background:linear-gradient(#121218,#0b0b0e)}
+  .logo{display:flex;align-items:center;gap:14px;font-family:var(--px);font-size:13px;font-weight:400;letter-spacing:1px}
+  .logo img{height:40px;filter:drop-shadow(0 0 10px #2fd65155)}
+  h3,.tag,.gh{font-family:var(--silk)}h3{font-size:11.5px;letter-spacing:1px;color:#a9a9b6}
+  .gh{color:var(--accent2)}
+  button,.btn{font-family:var(--silk);border-radius:10px;background:#000;border:1.5px solid #3b3b47;letter-spacing:.5px}
+  button:hover,.btn:hover{border-color:var(--chalk)}
+  button.primary{background:#000;color:var(--accent);border:2px solid var(--chalk);font-family:var(--px);font-size:10px;box-shadow:0 0 16px #2fd65130;padding:9px 14px}
+  button.primary:hover:not(:disabled){background:var(--accent);color:#000}
+  .viewbar .seg,.sideseg{background:#000;border-radius:10px}
+  .viewbar .seg span,.sideseg span{font-family:var(--silk);border-radius:7px}
+  .viewbar .seg span.on,.sideseg span.on{background:#000;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--chalk)}
+  .mock{background:radial-gradient(circle at 50% 38%,#2c2c36,#101014 72%);border:1px solid var(--line)}
+  .rmart{color:var(--text)}.rmart:hover{color:#000}
+  .divbtn:hover,.rmart:hover{background:var(--accent)}
+  .optrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px;padding:8px 12px;background:#000;border:1px solid var(--line);border-radius:10px;font-family:var(--silk);font-size:11px;color:var(--dim)}
+  .optrow label{display:flex;gap:5px;align-items:center;cursor:pointer}.optrow input[type=color]{width:26px;height:22px;border:0;background:none;padding:0}
+  input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a2a34;border-radius:8px;border:2px solid var(--case)}
+  .itemseg{display:flex;gap:3px;background:#000;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
+  .itemseg span{flex:1;text-align:center;font-family:var(--silk);font-size:11px;padding:8px 4px;border-radius:7px;cursor:pointer;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  .itemseg span.on{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--chalk)}
+</style>
+</head>
+<body>
+<div class="case">
+  <header>
+    <div class="logo"><img src="brand/b17-skapa-tag.png" alt="SKAPA">MERCH <span>LAB</span> · CLASSIC</div>
+    <div class="tag">SKAPA · DHF Customs</div>
+    
+    <div class="spacer"></div>
+    <a class="btn" href="index.html" style="text-decoration:none;background:#2fd651;color:#04140a;border-color:#2fd651;font-weight:700" title="Back to the new 3D Merch Lab">← Back to new lab</a>
+  </header>
+    <div id="merch">
+      <aside class="ml">
+        <h3>Art</h3>
+        <div class="muted" style="margin-bottom:8px">Tap art to put it on the shirt. Drag it on the shirt to move it.</div>
+        <label class="btn" style="display:block;text-align:center;margin-bottom:10px">+ Upload your art (PNG)<input id="artUp" type="file" accept="image/*" multiple hidden></label>
+        <div id="artLib"></div>
+      </aside>
+      <section>
+        <div class="viewbar"><span class="seg" id="viewSeg"><span data-v="front" class="on">Front</span><span data-v="3d">3D</span></span><span id="ctl3d" class="ctl3d" hidden><button class="small" id="faceFront">Front</button><button class="small" id="faceBack">Back</button><button class="small" id="gustBtn" title="Blow a puff of wind at the shirt">Gust</button><button class="small" id="optBtn" title="Auto turn, cloth physics, fabric weight, grab, pants">3D options ▾</button></span><span style="flex:1"></span><button class="small" id="undoBtn" title="Undo (⌘Z)" disabled>↶ Undo</button><button class="small" id="redoBtn" title="Redo (⇧⌘Z)" disabled>↷ Redo</button></div>
+        <div class="optrow" id="optRow" hidden><label><input type="checkbox" id="autoSpin" checked> auto turn</label><label><input type="checkbox" id="motion" checked> cloth physics</label><label>fabric <select id="fabW" style="width:auto;padding:3px 6px;font-size:11px"><option value="light">Light</option><option value="medium" selected>Medium</option><option value="heavy">Heavy</option></select></label><label title="Drag the fabric itself instead of turning the shirt"><input type="checkbox" id="grab"> grab fabric</label><label><input type="checkbox" id="showPants"> pants</label><input type="color" id="pantsCol" value="#1f1f24" title="Pants color"></div>
+        <div class="mock" id="mockBox"><canvas id="mockCv" width="1000" height="1000"></canvas><canvas id="glCv" hidden></canvas><div class="hint3d" id="hint3d" hidden>drag to turn · scroll to zoom</div><button class="rmart" id="rmArt" hidden title="Take the art off this side (Delete key)">✕ Remove art</button></div>
+        <div class="mrow">
+          <div class="spinbox"><canvas id="spinCv" width="250" height="250" style="width:150px;height:150px;image-rendering:auto"></canvas><span class="tag">Game shop spin</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div class="row"><input type="text" id="itemName" placeholder="name this item, e.g. Flame Zeke tee"></div>
+            <div class="row" style="flex-wrap:wrap">
+              <button class="primary" id="addDrop">Add to drop</button>
+              <button id="saveMock">Save mockup PNG</button>
+              <button id="saveSpin">Save shop spin sheet</button>
+              <label class="tag" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mockBg"> background</label>
+            </div>
+            <div class="muted" style="font-size:12px">The small spin is the game-shop version (front print). Use the 3D view to turn the real tee model all the way around and check the back print.</div>
+          </div>
+        </div>
+        <h3 style="margin-top:22px">Original shop tees &amp; 3D Zeke</h3>
+        <div class="gal" id="gal"></div>
+      </section>
+      <aside class="mr">
+        <h3>Item</h3>
+        <div class="itemseg" id="itemSeg"><span data-it="tee" class="on">Tee</span><span data-it="long">Long sleeve</span><span data-it="hoodie">Hoodie</span></div>
+        <div class="muted" id="itemNote" style="margin:-4px 0 6px" hidden>Shown in 3D. Use Front to place the art on the chest, then flip back to 3D.</div>
+        <h3>Shirt</h3>
+        <div class="basegrid" id="baseGrid"><div class="muted">Loading…</div></div>
+        <h3>Shirt color</h3>
+        <div class="swatchrow" id="shirtSw"></div>
+        <div class="row" style="margin-top:8px"><input type="color" id="shirtPick" value="#ffffff"><span class="muted" id="shirtHex">#FFFFFF</span></div>
+        <h3>Print</h3>
+        <div class="sideseg" id="sideSeg"><span data-s="front" class="on">Front print</span><span data-s="back">Back print</span></div>
+        <label class="rng">Size <input type="range" id="artSize" min="8" max="70" value="34"></label>
+        <label class="rng">Turn <input type="range" id="artRot" min="-30" max="30" value="0"></label>
+        <label class="rng">Ink <input type="range" id="artInk" min="40" max="100" value="100"></label>
+        <label class="tag" style="display:flex;gap:6px;align-items:center;margin:6px 0"><input type="checkbox" id="bgOn"> remove background</label>
+        <label class="rng">Cut <input type="range" id="bgTol" min="8" max="140" value="45"></label>
+        <div class="row" style="flex-wrap:wrap"><button class="small" id="artCenter">Center chest</button><button class="small" id="artPocket">Left chest</button><button class="small" id="artBack">Big front</button><button class="small" id="artClear">Remove art</button></div>
+        <h3>First drop · 3 items</h3>
+        <div class="muted" style="margin-bottom:8px">Save looks into the 3 slots to compare them. Tap a slot to load it back.</div>
+        <div class="slots" id="slots"></div>
+      </aside>
+    </div>
+</div>
+<div id="toast"></div>
+<script>
+/* ================= 3D VIEWER (raw WebGL, no libraries): real tee + pants models from Zeke's Maya files ================= */
+const Viewer3D=(()=>{
+  const V={gl:null,cv:null,prog:null,meshes:{},item:'tee',yaw:0,pyaw:0,om:0,pom:0,yawT:null,grab:false,grabbed:null,weight:'medium',gust:0,lastT:0,pitch:.08,vyaw:0,dist:1,auto:true,motion:true,pants:false,color:[1,1,1],pantsColor:[.12,.12,.14],
+    prints:{front:null,back:null},tex:{},running:false,t0:performance.now(),drag:null,lastInput:0,ready:false};
+  const VS=`#version 300 es
+  in vec3 aP;in vec3 aN;in vec3 aR;in vec3 aRN;uniform mat4 uMVP,uM;out vec3 vObj,vN,vW,vON;
+  void main(){vObj=aR;vON=aRN;vN=mat3(uM)*aN;vec4 wp=uM*vec4(aP,1.);vW=wp.xyz;gl_Position=uMVP*vec4(aP,1.);}`;
+  const FS=`#version 300 es
+  precision highp float;in vec3 vObj,vN,vW,vON;uniform vec3 uCol,uCam;uniform sampler2D uFront,uBack;uniform vec4 uFR,uBR;uniform vec2 uFRot,uBRot;uniform float uFOn,uBOn,uFInk,uBInk,uPrint,uPatOn,uPatAll;uniform sampler2D uPat;uniform vec3 uPatAvg;uniform vec4 uMap;out vec4 o;
+  vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+  float h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+  vec4 decal(sampler2D t,vec4 R,vec2 rot,vec2 xy){vec2 q=xy-R.xy;q=vec2(q.x*rot.x+q.y*rot.y,-q.x*rot.y+q.y*rot.x);vec2 uv=q/R.zw+.5;
+    if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)return vec4(0);return texture(t,vec2(uv.x,1.-uv.y));}
+  void main(){vec3 N=normalize(vN);bool inside=!gl_FrontFacing;if(inside)N=-N;
+    vec3 base=lin(uCol);
+    if(uPrint>.5&&uPatOn>.5){if(vON.z<0.&&uPatAll<.5)base=lin(uPatAvg);else{vec2 m=vec2(95.+(vObj.x-uMap.x)/uMap.z,63.+(uMap.y-vObj.y)/uMap.w)/1000.;base=lin(texture(uPat,m).rgb);}}
+    if(uPrint>.5&&!inside){vec3 on=normalize(vON);
+      if(uFOn>.5){vec4 d=decal(uFront,uFR,uFRot,vObj.xy);base=mix(base,lin(d.rgb),d.a*uFInk*smoothstep(-.15,.35,on.z));}
+      if(uBOn>.5){vec4 d=decal(uBack,uBR,uBRot,vec2(-vObj.x,vObj.y));base=mix(base,lin(d.rgb),d.a*uBInk*smoothstep(-.15,.35,-on.z));}}
+    vec3 V=normalize(uCam-vW),L=normalize(vec3(.45,.75,.9)),L2=normalize(vec3(-.8,.3,-.4)),H=normalize(L+V);
+    float dif=max(dot(N,L),0.),fill=max(dot(N,L2),0.),hemi=.5+.5*N.y,rim=pow(1.-max(dot(N,V),0.),3.);
+    float grain=(h(floor(vObj*900.))-.5)*.05;
+    vec3 c=base*(.20+.20*hemi+.85*dif+.25*fill)+vec3(.06)*rim+vec3(.035)*pow(max(dot(N,H),0.),16.);
+    c*=1.+grain;if(inside)c*=.42;
+    o=vec4(pow(c,vec3(1./2.2)),1.);}`;
+  function sh(gl,t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
+  const b64=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+  function build(gl,d,dyn){const P=d.p instanceof Float32Array?d.p:b64(d.p,Float32Array),I=d.i instanceof Uint16Array?d.i:b64(d.i,Uint16Array),n=P.length/3,N=new Float32Array(P.length);
+    for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;
+      const ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const k of [a,b,c]){N[k]+=nx;N[k+1]+=ny;N[k+2]+=nz}}
+    let cx=0,cy=0,cz=0;for(let i=0;i<n;i++){cx+=P[i*3];cy+=P[i*3+1];cz+=P[i*3+2]}cx/=n;cy/=n;cz/=n;let s=0;
+    for(let i=0;i<n;i++){const l=Math.hypot(N[i*3],N[i*3+1],N[i*3+2])||1;N[i*3]/=l;N[i*3+1]/=l;N[i*3+2]/=l;s+=N[i*3]*(P[i*3]-cx)+N[i*3+2]*(P[i*3+2]-cz)}
+    if(s<0){for(let i=0;i<N.length;i++)N[i]=-N[i];for(let t=0;t<I.length;t+=3){const x=I[t+1];I[t+1]=I[t+2];I[t+2]=x}} // make normals point outward
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    const buf=(data,loc,usage)=>{const bb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bb);gl.bufferData(gl.ARRAY_BUFFER,data,usage);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);return bb};
+    const pb=buf(P,0,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW),nb=buf(N,1,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);buf(d.rp||P,2,gl.STATIC_DRAW);buf(N,3,gl.STATIC_DRAW); // 2,3 = rest pose: prints stay glued to the fabric
+    const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);gl.bindVertexArray(null);
+    return{vao,count:I.length,min:d.min,max:d.max,P,N,I,pb,nb,pinFrom:d.pinFrom}}
+  /* ---------- more garments, grown from the real tee: long sleeves are the sleeve openings extended down the arm; the hoodie adds a hood resting behind the neck ---------- */
+  function edgeLoops(I){const dir=new Set();for(let t=0;t<I.length;t+=3)for(let k=0;k<3;k++)dir.add(I[t+k]*65536+I[t+(k+1)%3]);
+    const next=new Map();dir.forEach(key=>{const a=Math.floor(key/65536),b=key%65536;if(!dir.has(b*65536+a))next.set(a,b)});
+    const out=[],seen=new Set();for(const st of next.keys()){if(seen.has(st))continue;const L=[];let v=st;while(!seen.has(v)&&next.has(v)){seen.add(v);L.push(v);v=next.get(v)}out.push(L)}return out}
+  function extrude(P,I,loop,R,pos){let prev=loop.slice();for(let k=1;k<=R;k++){const cur=[];for(let i=0;i<loop.length;i++){const p=pos(k,i);cur.push(P.length/3);P.push(p[0],p[1],p[2])}
+      for(let i=0;i<loop.length;i++){const j=(i+1)%loop.length;I.push(prev[j],prev[i],cur[i],prev[j],cur[i],cur[j])}prev=cur}}
+  const centre=(P,L)=>{const c=[0,0,0];for(const v of L){c[0]+=P[v*3];c[1]+=P[v*3+1];c[2]+=P[v*3+2]}return c.map(x=>x/L.length)};
+  function garment(tee,kind){const P0=tee.p instanceof Float32Array?tee.p:b64(tee.p,Float32Array),I0=tee.i instanceof Uint16Array?tee.i:b64(tee.i,Uint16Array),P=Array.from(P0),I=Array.from(I0),n0=P0.length/3;
+    const loops=edgeLoops(I0).map(L=>({L,c:centre(P0,L)}));
+    for(const {L,c} of loops.filter(l=>Math.abs(l.c[0])>.15)){const sg=Math.sign(c[0]),off=L.map(v=>[P0[v*3]-c[0],P0[v*3+1]-c[1],P0[v*3+2]-c[2]]),R=16,len=.31,cs=[c.slice()],th=[0];
+      for(let k=1;k<=R;k++){const t=k/R,a=.62*Math.min(1,t/.35)*Math.min(1,t/.35)*(3-2*Math.min(1,t/.35));th.push(a);const p=cs[k-1];cs.push([p[0]+sg*Math.cos(a)*len/R,p[1]-Math.sin(a)*len/R,p[2]])}
+      extrude(P,I,L,R,(k,i)=>{const t=k/R,sc=(1-.42*t)*(k===R?.9:1),f=-th[k]*sg,o=off[i],x=o[0]*sc,y=o[1]*sc;return[cs[k][0]+x*Math.cos(f)-y*Math.sin(f),cs[k][1]+x*Math.sin(f)+y*Math.cos(f),cs[k][2]+o[2]*sc]})}
+    let pinFrom=P.length/3,rp=null;
+    if(kind==='hoodie'){const nk=loops.filter(l=>Math.abs(l.c[0])<.05).sort((a,b)=>b.c[1]-a.c[1])[0],{L,c}=nk,off=L.map(v=>[P0[v*3]-c[0],P0[v*3+1]-c[1],P0[v*3+2]-c[2]]),rz=Math.max(...off.map(o=>Math.abs(o[2])));
+      const S=[[1.2,.012,0,0],[1.5,.022,-.012,-.03],[1.62,.006,-.05,-.065],[1.42,-.012,-.115,-.075],[1.15,-.03,-.15,-.06]];
+      extrude(P,I,L,S.length,(k,i)=>{const [sc,y,yb,zb]=S[k-1],o=off[i],bk=Math.max(0,Math.min(1,-o[2]/rz));return[c[0]+o[0]*sc,c[1]+o[1]+y+yb*bk,c[2]+o[2]*sc+zb*bk]});
+      rp=new Float32Array(P);for(let i=pinFrom;i<P.length/3;i++)rp[i*3+1]+=10} // keep prints off the hood
+    return{p:new Float32Array(P),i:new Uint16Array(I),min:tee.min,max:tee.max,pinFrom,rp,base:n0}}
+  /* ---------- cloth physics: every vertex is a particle; fabric threads = distance constraints; an invisible body inside pushes the shirt out ---------- */
+  const FABRIC={light:{g:5,keep:.10,kb:.03,wind:1.1,hem:2},medium:{g:6.5,keep:.22,kb:.14,wind:.6,hem:3},heavy:{g:8.5,keep:.38,kb:.45,wind:.25,hem:4.2}};
+  function mkCloth(m){
+    const R=m.P,RN=m.N,I=m.I,n=R.length/3,P=new Float32Array(R),Q=new Float32Array(R),N=new Float32Array(RN);
+    const top=m.max[1],bot=m.min[1],span=top-bot,H=1/480,pinFrom=m.pinFrom??1e9;
+    // threads (mesh edges) and bend links (across each pair of neighbouring triangles)
+    const em=new Map(),E=[],B=[];
+    for(let t=0;t<I.length;t+=3)for(let k=0;k<3;k++){const a=I[t+k],b=I[t+(k+1)%3],c=I[t+(k+2)%3],key=a<b?a*65536+b:b*65536+a,o=em.get(key);
+      if(o===undefined){em.set(key,c);E.push(a,b)}else if(o>=0){B.push(o,c);em.set(key,-1)}}
+    const len=(a,b)=>Math.hypot(R[a*3]-R[b*3],R[a*3+1]-R[b*3+1],R[a*3+2]-R[b*3+2]);
+    const EI=new Uint16Array(E),EL=new Float32Array(E.length/2),BI=new Uint16Array(B),BL=new Float32Array(B.length/2);
+    for(let e=0;e<EL.length;e++)EL[e]=len(EI[e*2],EI[e*2+1]);for(let e=0;e<BL.length;e++)BL[e]=len(BI[e*2],BI[e*2+1]);
+    // where the shirt rests on the body: collar + tops of shoulders and sleeves are held, the rest hangs
+    let half=0;for(let i=0;i<n;i++)if((top-R[i*3+1])/span>.6&&Math.abs(R[i*3])<.16)half=Math.max(half,Math.abs(R[i*3]));
+    const PIN=new Uint8Array(n),W=new Float32Array(n),HG=new Float32Array(n),K0=new Float32Array(n),SL=new Uint8Array(n);
+    for(let i=0;i<n;i++){const y=R[i*3+1],ny=RN[i*3+1],hg=Math.min(1,Math.max(0,(top-y)/span));HG[i]=hg;
+      PIN[i]=(ny>.75||y>top-.05*span||i>=pinFrom)?1:0;W[i]=PIN[i]?0:1;SL[i]=Math.abs(R[i*3])>half*1.1?1:0;
+      K0[i]=ny>.3?60*60:Math.max(35*35*Math.pow(1-hg,3),SL[i]?25*25:0)}
+    // the body: one ellipse per height band, a bit smaller than the shirt (slimmer toward the hips)
+    const NB=24,BX=new Float32Array(NB),BZ=new Float32Array(NB),BC=new Float32Array(NB),cnt=new Uint16Array(NB),z0=new Float32Array(NB).fill(1e9),z1=new Float32Array(NB).fill(-1e9);
+    for(let i=0;i<Math.min(n,pinFrom);i++){const x=Math.abs(R[i*3]);if(x>half*1.12)continue;const b=Math.min(NB-1,Math.round((R[i*3+1]-bot)/span*(NB-1)));cnt[b]++;BX[b]=Math.max(BX[b],x);z0[b]=Math.min(z0[b],R[i*3+2]);z1[b]=Math.max(z1[b],R[i*3+2])}
+    for(let b=0;b<NB;b++){if(!cnt[b]){const o=b?b-1:b+1;BX[b]=BX[o];z0[b]=z0[o];z1[b]=z1[o]}const hg=1-b/(NB-1),sc=.9-.3*hg*hg;BC[b]=(z0[b]+z1[b])/2;BZ[b]=Math.max(.01,(z1[b]-z0[b])/2*sc);BX[b]=Math.max(.01,BX[b]*sc)}
+    const C={P,N,R,n,W,PIN,H,grab:-1,gt:[0,0,0],
+      reset(){P.set(R);Q.set(R);N.set(RN)},
+      step(dt,env){const F=FABRIC[env.weight]||FABRIC.medium,sub=Math.max(3,Math.min(16,Math.round(dt/H))),h2=H*H,damp=Math.pow(F.keep,H);
+        const om=env.om,om2=om*om,al=env.al,cor=2*om*H,kb=F.kb,hem2=F.hem*F.hem,g=F.g,wind=F.wind,gi=C.grab;
+        for(let s=0;s<sub;s++){const t=env.t+s*H,gs=env.gust;
+          for(let i=0,j=0;i<n;i++,j+=3){
+            if(PIN[i]){P[j]=Q[j]=R[j];P[j+1]=Q[j+1]=R[j+1];P[j+2]=Q[j+2]=R[j+2];continue}
+            if(i===gi){P[j]=Q[j]=C.gt[0];P[j+1]=Q[j+1]=C.gt[1];P[j+2]=Q[j+2]=C.gt[2];continue}
+            const x=P[j],y=P[j+1],z=P[j+2],vx=(x-Q[j])*damp,vy=(y-Q[j+1])*damp,vz=(z-Q[j+2])*damp,hg=HG[i];
+            // spinning the shirt: fabric flies outward, lags behind the turn, and curls (centrifugal, Euler, Coriolis)
+            let ax=om2*x-al*z+wind*hg*Math.sin(t*.8+y*37+z*20),az=om2*z+al*x+wind*hg*Math.cos(t*1.1+x*31+y*17);
+            if(gs>0){const f=gs*hg*(.6+.4*Math.sin(x*25+t*9));ax+=env.gx*f;az+=env.gz*f}
+            Q[j]=x;Q[j+1]=y;Q[j+2]=z;P[j]=x+vx+ax*h2-cor*vz;P[j+1]=y+vy-g*h2;P[j+2]=z+vz+az*h2+cor*vx}
+          for(let e=0,q=0;e<EL.length;e++,q+=2){const a=EI[q],b=EI[q+1],wa=W[a],wb=W[b],ws=wa+wb;if(!ws)continue;const ja=a*3,jb=b*3,dx=P[jb]-P[ja],dy=P[jb+1]-P[ja+1],dz=P[jb+2]-P[ja+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<1e-9)continue;
+            const c=(d-EL[e])/d/ws,ca=c*wa,cb=c*wb;P[ja]+=dx*ca;P[ja+1]+=dy*ca;P[ja+2]+=dz*ca;P[jb]-=dx*cb;P[jb+1]-=dy*cb;P[jb+2]-=dz*cb}
+          for(let e=0,q=0;e<BL.length;e++,q+=2){const a=BI[q],b=BI[q+1],wa=W[a],wb=W[b],ws=wa+wb;if(!ws)continue;const ja=a*3,jb=b*3,dx=P[jb]-P[ja],dy=P[jb+1]-P[ja+1],dz=P[jb+2]-P[ja+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<1e-9)continue;
+            const c=(d-BL[e])/d/ws*kb,ca=c*wa,cb=c*wb;P[ja]+=dx*ca;P[ja+1]+=dy*ca;P[ja+2]+=dz*ca;P[jb]-=dx*cb;P[jb+1]-=dy*cb;P[jb+2]-=dz*cb}
+          for(let i=0,j=0;i<n;i++,j+=3){if(!W[i]||i===gi)continue;
+            const k=Math.min(.5,(K0[i]+hem2)*h2);P[j]+=(R[j]-P[j])*k;P[j+1]+=(R[j+1]-P[j+1])*k;P[j+2]+=(R[j+2]-P[j+2])*k; // memory of the worn shape
+            if(SL[i])continue;const f=Math.min(NB-1,Math.max(0,(P[j+1]-bot)/span*(NB-1))),b0=f|0,b1=Math.min(NB-1,b0+1),fr=f-b0;
+            const rx=BX[b0]+(BX[b1]-BX[b0])*fr,rz=BZ[b0]+(BZ[b1]-BZ[b0])*fr,cz=BC[b0]+(BC[b1]-BC[b0])*fr,ex=P[j]/rx,ez=(P[j+2]-cz)/rz,d2=ex*ex+ez*ez;
+            if(d2<1){const kk=1/Math.sqrt(d2||1e-6);P[j]*=kk;P[j+2]=cz+(P[j+2]-cz)*kk;Q[j]+=(P[j]-Q[j])*.4;Q[j+1]+=(P[j+1]-Q[j+1])*.2;Q[j+2]+=(P[j+2]-Q[j+2])*.4}}}
+        for(let j=0;j<P.length;j+=97)if(!(Math.abs(P[j]-R[j])<.6)){C.reset();break} // safety net
+        C.normals()},
+      normals(){N.fill(0);for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],
+          nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;N[a]+=nx;N[a+1]+=ny;N[a+2]+=nz;N[b]+=nx;N[b+1]+=ny;N[b+2]+=nz;N[c]+=nx;N[c+1]+=ny;N[c+2]+=nz}
+        for(let j=0;j<N.length;j+=3){const l=Math.hypot(N[j],N[j+1],N[j+2])||1;N[j]/=l;N[j+1]/=l;N[j+2]/=l}}};
+    return C}
+  function inv4(m){const o=new Float32Array(16),a00=m[0],a01=m[1],a02=m[2],a03=m[3],a10=m[4],a11=m[5],a12=m[6],a13=m[7],a20=m[8],a21=m[9],a22=m[10],a23=m[11],a30=m[12],a31=m[13],a32=m[14],a33=m[15],
+    b00=a00*a11-a01*a10,b01=a00*a12-a02*a10,b02=a00*a13-a03*a10,b03=a01*a12-a02*a11,b04=a01*a13-a03*a11,b05=a02*a13-a03*a12,b06=a20*a31-a21*a30,b07=a20*a32-a22*a30,b08=a20*a33-a23*a30,b09=a21*a32-a22*a31,b10=a21*a33-a23*a31,b11=a22*a33-a23*a32;
+    let d=b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;if(!d)return null;d=1/d;
+    o[0]=(a11*b11-a12*b10+a13*b09)*d;o[1]=(a02*b10-a01*b11-a03*b09)*d;o[2]=(a31*b05-a32*b04+a33*b03)*d;o[3]=(a22*b04-a21*b05-a23*b03)*d;
+    o[4]=(a12*b08-a10*b11-a13*b07)*d;o[5]=(a00*b11-a02*b08+a03*b07)*d;o[6]=(a32*b02-a30*b05-a33*b01)*d;o[7]=(a20*b05-a22*b02+a23*b01)*d;
+    o[8]=(a10*b10-a11*b08+a13*b06)*d;o[9]=(a01*b08-a00*b10-a03*b06)*d;o[10]=(a30*b04-a31*b02+a33*b00)*d;o[11]=(a21*b02-a20*b04-a23*b00)*d;
+    o[12]=(a11*b07-a10*b09-a12*b06)*d;o[13]=(a00*b09-a01*b07+a02*b06)*d;o[14]=(a31*b01-a30*b03-a32*b00)*d;o[15]=(a20*b03-a21*b01+a22*b00)*d;return o}
+  // grabbing: find the fabric point under the finger, then drag it around in the screen plane
+  function pick(e){const c=V.cloth,m=V.mvp;if(!c||!m)return false;const r=V.cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=-1,bw=1e9,bz=0;
+    for(let i=0,j=0;i<c.n;i++,j+=3){if(c.PIN[i])continue;const x=c.P[j],y=c.P[j+1],z=c.P[j+2],w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=0)continue;
+      const sx=((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*r.width,sy=(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*r.height,dd=(sx-mx)*(sx-mx)+(sy-my)*(sy-my);
+      if(dd<900&&w<bw){bw=w;best=i;bz=(m[2]*x+m[6]*y+m[10]*z+m[14])/w}}
+    if(best<0)return false;V.grabbed={i:best,z:bz};c.grab=best;c.W[best]=0;moveGrab(e);return true}
+  function moveGrab(e){const c=V.cloth,g=V.grabbed,iv=inv4(V.mvp);if(!g||!iv)return;const r=V.cv.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=1-(e.clientY-r.top)/r.height*2,nz=g.z;
+    const w=iv[3]*nx+iv[7]*ny+iv[11]*nz+iv[15];let x=(iv[0]*nx+iv[4]*ny+iv[8]*nz+iv[12])/w,y=(iv[1]*nx+iv[5]*ny+iv[9]*nz+iv[13])/w,z=(iv[2]*nx+iv[6]*ny+iv[10]*nz+iv[14])/w;
+    const j=g.i*3,dx=x-c.R[j],dy=y-c.R[j+1],dz=z-c.R[j+2],d=Math.hypot(dx,dy,dz),mx=.14;if(d>mx){x=c.R[j]+dx/d*mx;y=c.R[j+1]+dy/d*mx;z=c.R[j+2]+dz/d*mx}
+    c.gt[0]=x;c.gt[1]=y;c.gt[2]=z}
+  function dropGrab(){const c=V.cloth,g=V.grabbed;if(g&&c){c.W[g.i]=1;c.grab=-1}V.grabbed=null}
+  const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o};
+  const persp=(f,asp,n,fa)=>{const t=1/Math.tan(f/2);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])};
+  const rotY=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])};
+  const rotX=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])};
+  const tr=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);
+  function mkTex(gl){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return t}
+  async function init(cv,url){
+    V.cv=cv;const gl=cv.getContext('webgl2',{antialias:true,premultipliedAlpha:false,alpha:true,preserveDrawingBuffer:true});if(!gl)throw new Error('no webgl2');V.gl=gl;
+    const p=gl.createProgram();gl.attachShader(p,sh(gl,gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl,gl.FRAGMENT_SHADER,FS));
+    gl.bindAttribLocation(p,0,'aP');gl.bindAttribLocation(p,1,'aN');gl.bindAttribLocation(p,2,'aR');gl.bindAttribLocation(p,3,'aRN');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));V.prog=p;
+    const data=await (await fetch(url)).json();data.long=garment(data.tee,'long');data.hoodie=garment(data.tee,'hoodie');V.cloths={};for(const k in data){V.meshes[k]=build(gl,data[k],k!=='pants');if(k!=='pants')V.cloths[k]=mkCloth(V.meshes[k])}V.cloth=V.cloths.tee;
+    V.tex.front=mkTex(gl);V.tex.back=mkTex(gl);V.tex.pat=mkTex(gl);if(V.pendingPat!==undefined)setPattern(V.pendingPat);
+    // pointer controls
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);V.lastInput=performance.now();if(V.grab&&V.motion&&pick(e))return;V.drag={x:e.clientX,y:e.clientY};V.vyaw=0;V.yawT=null});
+    cv.addEventListener('pointermove',e=>{if(V.grabbed){moveGrab(e);V.lastInput=performance.now();return}if(!V.drag)return;const dx=e.clientX-V.drag.x,dy=e.clientY-V.drag.y;V.drag={x:e.clientX,y:e.clientY};
+      V.yaw+=dx*.011;V.vyaw=dx*.011;V.pitch=Math.max(-.45,Math.min(.6,V.pitch+dy*.006));V.lastInput=performance.now()});
+    const up=()=>{dropGrab();V.drag=null;V.lastInput=performance.now()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    cv.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(.55,Math.min(1.8,V.dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+    V.ready=true}
+  function setPattern(p){V.pat=p;const gl=V.gl;if(!gl||!V.tex.pat){V.pendingPat=p;return}if(!p)return;gl.bindTexture(gl.TEXTURE_2D,V.tex.pat);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,p.canvas);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+  function setPrint(side,p){const gl=V.gl;V.prints[side]=p;if(!gl||!p||!p.art)return;gl.bindTexture(gl.TEXTURE_2D,V.tex[side]);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,p.art);
+    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+  const hexLin=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  // 2D mock (1000 px) -> tee model units: the mock's shirt box maps onto the model's x/y box
+  function rect(p){const m=V.meshes.tee;if(!p||!p.art)return null;const sx=(m.max[0]-m.min[0])/(924-95),sy=(m.max[1]-m.min[1])/(956-63);
+    const w=1000*p.size/100,h=w*p.art.height/p.art.width,a=-p.rot*Math.PI/180;
+    return{r:[m.min[0]+(p.ax-95)*sx,m.max[1]-(p.ay-63)*sy,w*sx,h*sy],rot:[Math.cos(a),Math.sin(a)],ink:p.ink/100}}
+  function frame(){if(!V.running)return;requestAnimationFrame(frame);const gl=V.gl,cv=V.cv;
+    const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);if(!W||!H)return;
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    const t=(performance.now()-V.t0)/1000;
+    const now=performance.now(),dt=Math.min(1/30,Math.max(1/240,(now-(V.lastT||now-16))/1000));V.lastT=now;
+    if(!V.drag&&!V.grabbed){if(V.yawT!==null){const d=V.yawT-V.yaw;V.yaw+=d*Math.min(1,dt*7);if(Math.abs(d)<.003){V.yaw=V.yawT;V.yawT=null}}
+      else if(Math.abs(V.vyaw)>1e-4){V.yaw+=V.vyaw;V.vyaw*=.93}else if(V.auto&&now-V.lastInput>1500)V.yaw+=.36*dt}
+    // cloth: feed the turning speed into the physics, step it, send the new shape to the GPU
+    const key=V.cloths[V.item]?V.item:'tee',c=V.cloth=V.cloths[key],m0=V.meshes[key];
+    if(c){if(V.motion){const raw=Math.max(-8,Math.min(8,(V.yaw-V.pyaw)/dt));V.pom=V.om;V.om+=(raw-V.om)*.4;const al=Math.max(-80,Math.min(80,(V.om-V.pom)/dt));
+        V.gust=Math.max(0,V.gust-dt*2.2);c.step(dt,{om:V.om,al,t,weight:V.weight,gust:V.gust*V.gust*40,gx:Math.sin(V.yaw),gz:-Math.cos(V.yaw)});V.still=false}
+      else if(!V.still){c.reset();V.still=true;V.om=0}
+      gl.bindBuffer(gl.ARRAY_BUFFER,m0.pb);gl.bufferSubData(gl.ARRAY_BUFFER,0,c.P);gl.bindBuffer(gl.ARRAY_BUFFER,m0.nb);gl.bufferSubData(gl.ARRAY_BUFFER,0,c.N)}
+    V.pyaw=V.yaw;
+    gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+    gl.useProgram(V.prog);const U=n=>gl.getUniformLocation(V.prog,n);
+    const tee=V.meshes.tee,pants=V.meshes.pants,top=tee.max[1],bot=V.pants?pants.min[1]:tee.min[1],cy=(top+bot)/2,span=top-bot;
+    const dist=span*1.9*V.dist*(key==='tee'?1:1.6),M=mul(rotX(V.pitch),mul(rotY(V.yaw),tr(0,-cy,0))),VP=mul(persp(.62,W/H,.05,20),tr(0,0,-dist));
+    V.mvp=mul(VP,M);gl.uniformMatrix4fv(U('uMVP'),false,V.mvp);gl.uniformMatrix4fv(U('uM'),false,M);gl.uniform3fv(U('uCam'),[0,0,dist]);
+    const fr=rect(V.prints.front),br=rect(V.prints.back);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,V.tex.front);gl.uniform1i(U('uFront'),0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,V.tex.back);gl.uniform1i(U('uBack'),1);
+    gl.uniform1f(U('uFOn'),fr?1:0);gl.uniform1f(U('uBOn'),br?1:0);
+    if(fr){gl.uniform4fv(U('uFR'),fr.r);gl.uniform2fv(U('uFRot'),fr.rot);gl.uniform1f(U('uFInk'),fr.ink)}
+    if(br){gl.uniform4fv(U('uBR'),br.r);gl.uniform2fv(U('uBRot'),br.rot);gl.uniform1f(U('uBInk'),br.ink)}
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,V.tex.pat);gl.uniform1i(U('uPat'),2);gl.uniform1f(U('uPatOn'),V.pat?1:0);
+    if(V.pat){gl.uniform1f(U('uPatAll'),V.pat.allover?1:0);gl.uniform3fv(U('uPatAvg'),V.pat.avg.map(v=>v/255));
+      gl.uniform4fv(U('uMap'),[tee.min[0],tee.max[1],(tee.max[0]-tee.min[0])/829,(tee.max[1]-tee.min[1])/893])}
+    const draw=(m,col,print)=>{gl.uniform3fv(U('uCol'),col);gl.uniform1f(U('uPrint'),print);gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0)};
+    if(V.pants)draw(pants,V.pantsColor,0);
+    draw(m0,V.color,1);gl.bindVertexArray(null)}
+  return{V,init,setPrint,setPattern,snap(cb){V.cv.toBlob(cb,'image/png')},start(){if(!V.running){V.running=true;requestAnimationFrame(frame)}},stop(){V.running=false},
+    setColor(h){V.color=hexLin(h)},setPantsColor(h){V.pantsColor=hexLin(h)},set(k,v){V[k]=v},gust(){V.gust=1;V.lastInput=performance.now()},face(side){const b=side==='back'?Math.PI:0,tau=Math.PI*2;V.yawT=b+Math.round((V.yaw-b)/tau)*tau;V.vyaw=0;V.lastInput=performance.now()}};
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)}
+let DL;const dlReady=(async()=>{try{DL=window.claude?.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
+async function download(blob,name){
+  if(DL){try{await DL.save({filename:name,data:blob});toast('Saved '+name)}catch(e){toast(e?.code==='declined'?'Save cancelled':'Could not save: '+(e?.message||e?.code||'error'))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+/* ================= MERCH ================= */
+const Merch=(()=>{
+  const SHIRTS=[['White','#ffffff'],['Black','#1c1c1f'],['Heather grey','#9b9ca2'],['Navy','#1f2a44'],['SKAPA red','#ef4650'],['Red','#b3202c'],['Yellow','#f2c20f'],['Sand','#d8c7a4'],['Forest','#24502f'],['Teal','#1f7a7a'],['Pink','#e16898'],['Purple','#5f3a9a'],['Orange','#f26a1b'],['Sky','#7fc4ea']];
+  const M={pat:null,teeList:[],side:'front',prints:{front:null,back:null},view:'front',bgOn:false,bgTol:45,src:null,auto:true,big:null,bigF:0,color:'#ffffff',art:null,artName:'',ax:500,ay:330,size:34,rot:0,ink:100,ready:false,open:false,spinF:0,drop:[]};
+  let base=null,baseData=null,shade=null,alpha=null,spinSheet=null,spinBase=null,spinOut=null,arts=[],raf=0,BRAND=[];
+  try{M.drop=JSON.parse(localStorage.getItem('skapaLab.drop')||'[]')}catch(e){}
+  const saveDrop=()=>{try{localStorage.setItem('skapaLab.drop',JSON.stringify(M.drop))}catch(e){toast('Could not save the drop in this browser')}};
+  const img=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+  const cvOf=(i,w,h)=>{const c=document.createElement('canvas');c.width=w||i.width;c.height=h||i.height;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c};
+  async function init(){
+    if(M.ready)return;M.ready=true;
+    try{
+      base=cvOf(await img('merch/shade-front.png'),1000,1000);
+      const d=base.getContext('2d').getImageData(0,0,1000,1000).data;
+      shade=new Float32Array(1e6);alpha=new Uint8Array(1e6);
+      for(let i=0;i<1e6;i++){shade[i]=d[i*4]/255;alpha[i]=d[i*4+3]}
+      spinSheet=cvOf(await img('merch/shade-spin.png'));
+      spinBase=spinSheet.getContext('2d').getImageData(0,0,spinSheet.width,spinSheet.height);
+      BRAND=await (await fetch('brand/brand.json')).json();
+    }catch(e){toast('Merch files did not load');return}
+    renderArtLib();renderSw();renderSlots();gallery();setColor(M.color);
+  }
+  function hex2(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+  function tint(s,c,dark){ // s: 0 = deep fold, 1 = highlight (from the 3D render)
+    return Math.max(0,Math.min(255,dark?c*(0.55+0.75*s)+s*s*38:c*(0.42+0.68*s)+Math.max(0,s-0.82)*90))}
+
+  /* ---- background removal: flood from the edges, plus big enclosed patches of the same color ---- */
+  function borderInfo(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,px=[];
+    const add=(x,y)=>{const j=(y*w+x)*4;if(d[j+3]>200)px.push([d[j],d[j+1],d[j+2]])};
+    for(let x=0;x<w;x+=2){add(x,0);add(x,h-1)}for(let y=0;y<h;y+=2){add(0,y);add(w-1,y)}
+    const total=Math.ceil(w/2)*2+Math.ceil(h/2)*2;if(px.length<total*.6)return null;
+    const med=k=>px.map(p=>p[k]).sort((a,b)=>a-b)[px.length>>1];return[med(0),med(1),med(2)]}
+  function removeBg(c,tol){const bg=borderInfo(c);if(!bg)return c;const w=c.width,h=c.height,N=w*h;
+    const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');x.drawImage(c,0,0);
+    const id=x.getImageData(0,0,w,h),d=id.data,dist=new Uint8Array(N),lab=new Uint8Array(N);
+    for(let i=0;i<N;i++){const j=i*4;dist[i]=d[j+3]<20?0:Math.max(Math.abs(d[j]-bg[0]),Math.abs(d[j+1]-bg[1]),Math.abs(d[j+2]-bg[2]))}
+    const q=new Int32Array(N);
+    const fill=(seeds,mark)=>{let t=0,hd=0;for(const i of seeds){if(!lab[i]&&dist[i]<=tol){lab[i]=mark;q[t++]=i}}
+      while(hd<t){const i=q[hd++],X=i%w,Y=(i/w)|0;
+        for(const n of [X>0?i-1:-1,X<w-1?i+1:-1,Y>0?i-w:-1,Y<h-1?i+w:-1])if(n>=0&&!lab[n]&&dist[n]<=tol){lab[n]=mark;q[t++]=n}}return t};
+    const edge=[];for(let X=0;X<w;X++){edge.push(X,(h-1)*w+X)}for(let Y=0;Y<h;Y++){edge.push(Y*w,Y*w+w-1)}
+    fill(edge,1);
+    const minArea=N*.003;for(let i=0;i<N;i++)if(!lab[i]&&dist[i]<=tol){const n=fill([i],2);if(n<minArea)for(let k=0;k<n;k++)lab[q[k]]=3;else for(let k=0;k<n;k++)lab[q[k]]=1}
+    for(let i=0;i<N;i++){const j=i*4;if(lab[i]===1)d[j+3]=0;else if(dist[i]<tol*1.8){ // soften the cut edge
+        const X=i%w,Y=(i/w)|0;if((X>0&&lab[i-1]===1)||(X<w-1&&lab[i+1]===1)||(Y>0&&lab[i-w]===1)||(Y<h-1&&lab[i+w]===1))d[j+3]=Math.round(d[j+3]*Math.min(1,(dist[i]-tol)/(tol*.8)+.25))}}
+    x.putImageData(id,0,0);return o}
+  function applyBg(){if(!M.src){M.art=null;return}M.art=M.bgOn?removeBg(M.src,M.bgTol):M.src}
+  /* ---- art on the 3D spin: track the chest logo of the original black tee render, wrap the art round a cylinder ---- */
+  const TRACK=[[129.0, 52, 54.0], [129.0, 52, 54.0], [128.0, 52, 54.0], [127.0, 52, 54.0], [125.0, 52, 54.0], [122.5, 51, 54.0], [120.0, 50, 54.5], [118.0, 48, 54.5], [115.0, 46, 55.0], [113.0, 44, 55.5], [111.0, 42, 55.5], [109.0, 38, 56.5], [107.5, 37, 56.5], [106.5, 35, 56.5], [106.0, 34, 56.5], [105.5, 33, 56.5], [105.5, 33, 56.5], [106.0, 34, 56.5], [107.0, 36, 56.5], [107.5, 37, 56.5], [109.0, 38, 56.5], [110.5, 41, 55.5], [112.0, 42, 55.5], [114.5, 45, 55.5], [116.5, 47, 55.0], [118.5, 49, 54.5], [121.0, 50, 54.5], [123.5, 51, 54.0], [126.5, 51, 54.0], [129.0, 52, 54.0], [132.0, 52, 54.0], [134.5, 51, 54.0], [137.0, 50, 54.0], [140.0, 48, 54.0], [142.0, 46, 54.5], [144.0, 44, 54.5], [145.0, 42, 54.5], [147.0, 40, 55.0], [148.0, 38, 55.5], [149.0, 36, 55.5], [150.0, 34, 55.5], [150.5, 33, 55.5], [151.0, 32, 55.5], [150.5, 31, 55.5], [150.5, 33, 55.5], [150.5, 33, 55.5], [149.5, 35, 55.5], [148.5, 37, 55.5], [147.5, 39, 55.5], [146.0, 42, 54.5], [144.5, 43, 54.5], [142.5, 45, 54.5], [140.5, 47, 54.0], [138.5, 49, 54.0], [136.5, 51, 54.0], [134.5, 51, 54.0], [133.0, 52, 54.0], [131.0, 52, 54.0], [130.0, 52, 54.0], [130.0, 52, 54.0], [129.0, 52, 54.0]],R0=58,SC=.245,OX=26-95*SC,OY=18-63*SC;
+  const ANG=TRACK.map((t,f)=>{const c=Math.min(1,t[1]/TRACK[0][1]);return(t[0]<TRACK[0][0]-.5?-1:t[0]>TRACK[0][0]+.5?1:0)*Math.acos(c)});
+  let shadeBig=null;
+  const FIELDS=['src','art','artName','ax','ay','size','rot','ink','bgOn','bgTol'];
+  const cur=()=>{const o={};FIELDS.forEach(k=>o[k]=M[k]);return o};
+  const printOf=side=>side===M.side?cur():M.prints[side];
+  function push3D(){if(typeof Viewer3D==='undefined'||!Viewer3D.V.ready)return;for(const sd of ['front','back']){const p=printOf(sd);Viewer3D.setPrint(sd,p&&p.art?p:null)}}
+  function artLayer(p){p=p||cur();const art=document.createElement('canvas');art.width=art.height=1000;
+    if(p&&p.art){const a=art.getContext('2d'),w=1000*p.size/100,h=w*p.art.height/p.art.width;a.translate(p.ax,p.ay);a.rotate(p.rot*Math.PI/180);a.globalAlpha=p.ink/100;a.drawImage(p.art,-w/2,-h/2,w,h)}return art}
+  function buildSpinSheet(k){ // k = pixels per spin pixel (1 = 250 frames for the game, 2 = 500 for the big view)
+    const F=250*k,src=k===1?spinBase:shadeBig,sd=src.data,SW=src.width;
+    const fp=printOf('front'),al=fp&&fp.art?artLayer(fp):null,A=al?al.getContext('2d').getImageData(0,0,1000,1000).data:null;
+    const out=new ImageData(F*61,F),o=out.data,[cr,cg,cb]=hex2(M.color),dark=(cr*.3+cg*.59+cb*.11)<90,cx0=TRACK[0][0],cy0=TRACK[0][2];
+    const OD=M.pat&&k===1?M.pat.sheetData:null;
+    for(let f=0;f<61;f++){const th=ANG[f],st=Math.sin(th),xc=TRACK[f][0],dy=TRACK[f][2]-cy0;
+      for(let y=0;y<F;y++)for(let x=0;x<F;x++){const j=(y*SW+f*F+x)*4;if(!sd[j+3])continue;const L=sd[j]/255;
+        let r=cr,g=cg,b=cb,aa=0;
+        if(A){const v=(x+.5)/k-xc,arg=v/R0+st;
+          if(arg>-1&&arg<1){const u=R0*(Math.asin(arg)-th),fx=cx0+u,fy=(y+.5)/k-dy,X=((fx-OX)/SC)|0,Y=((fy-OY)/SC)|0;
+            if(X>=0&&X<1000&&Y>=0&&Y<1000){const q=(Y*1000+X)*4;aa=A[q+3]/255*Math.min(1,Math.cos(Math.asin(arg))*3);
+              if(aa){r=r*(1-aa)+A[q]*aa;g=g*(1-aa)+A[q+1]*aa;b=b*(1-aa)+A[q+2]*aa}}}}
+        if(OD){o[j]=OD[j]*(1-aa)+tint(L,r,false)*aa;o[j+1]=OD[j+1]*(1-aa)+tint(L,g,false)*aa;o[j+2]=OD[j+2]*(1-aa)+tint(L,b,false)*aa;o[j+3]=sd[j+3];continue}
+        o[j]=tint(L,r,dark&&!aa);o[j+1]=tint(L,g,dark&&!aa);o[j+2]=tint(L,b,dark&&!aa);o[j+3]=sd[j+3]}}
+    const c=document.createElement('canvas');c.width=F*61;c.height=F;c.getContext('2d').putImageData(out,0,0);return c}
+  function ensureShadeBig(){if(shadeBig)return;const c=document.createElement('canvas');c.width=500*61;c.height=500;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(spinSheet,0,0,c.width,c.height);shadeBig=x.getImageData(0,0,c.width,c.height)}
+  let spinT=0;function rebuildSpins(){clearTimeout(spinT);spinT=setTimeout(()=>{spinOut=buildSpinSheet(1)},150)}
+  function drawBig(){if(!M.big)return;const c=$('mockCv'),x=c.getContext('2d');x.clearRect(0,0,1000,1000);x.imageSmoothingQuality='high';x.drawImage(M.big,M.bigF*500,0,500,500,0,0,1000,1000)}
+  /* ---- original shop tees: lift the printed fabric out of the old render (divide out the lighting) ---- */
+  function makePattern(sheet,allover){
+    const f0=document.createElement('canvas');f0.width=f0.height=250;const fx=f0.getContext('2d');fx.drawImage(sheet,0,0,250,250,0,0,250,250);
+    const id=fx.getImageData(0,0,250,250),d=id.data,sd=spinBase.data,SW=spinBase.width;let ar=0,ag=0,ab=0,n=0;
+    for(let y=0;y<250;y++)for(let x=0;x<250;x++){const j=(y*250+x)*4,q=(y*SW+x)*4;if(d[j+3]<200||!sd[q+3]){d[j+3]=0;continue}
+      const k=Math.max(.35,.42+.68*sd[q]/255);for(let c=0;c<3;c++)d[j+c]=Math.min(255,d[j+c]/k);ar+=d[j];ag+=d[j+1];ab+=d[j+2];n++}
+    const dim=(ar*.3+ag*.59+ab*.11)/n<70?.6:1;if(dim<1){for(let j=0;j<d.length;j+=4)for(let c=0;c<3;c++)d[j+c]*=dim;ar*=dim;ag*=dim;ab*=dim}
+    fx.putImageData(id,0,0);const avg=[ar/n,ag/n,ab/n].map(Math.round);
+    const big=document.createElement('canvas');big.width=big.height=1000;const bx=big.getContext('2d');
+    bx.fillStyle=`rgb(${avg})`;bx.fillRect(0,0,1000,1000);bx.imageSmoothingQuality='high';
+    // soak the edge colors outward a little so the 3D projection never samples empty space
+    for(const r of [10,5,0]){bx.filter=r?`blur(${r}px)`:'none';bx.drawImage(f0,-OX/SC,-OY/SC,250/SC,250/SC)}bx.filter='none';
+    return{canvas:big,data:bx.getImageData(0,0,1000,1000).data,avg,allover,sheet,sheetData:(()=>{const c=document.createElement('canvas');c.width=sheet.width;c.height=sheet.height;const x=c.getContext('2d');x.drawImage(sheet,0,0);return x.getImageData(0,0,c.width,c.height).data})()}}
+  function setBase(i){M.base=i;document.querySelectorAll('#baseGrid .b').forEach(e=>e.classList.toggle('on',+e.dataset.b===i));
+    if(i<0){M.pat=null;if(typeof Viewer3D!=='undefined')Viewer3D.setPattern(null);rebuildSpins();redraw();return}
+    const t=M.teeList[i];const go=sh=>{M.pat=makePattern(sh,/tie|dais/i.test(t.name));if(typeof Viewer3D!=='undefined')Viewer3D.setPattern(M.pat);
+      {const v=$('itemName').value;if(!v||M.teeList.some(x=>x.name===v))$('itemName').value=t.name}rebuildSpins();redraw()};
+    if(t.img)go(t.img);else img(t.file).then(im=>{t.img=im;go(im)})}
+  function drawMock(withBg){
+    if(withBg===undefined&&M.view==='3d'){push3D();return}
+    const cv=withBg===undefined?$('mockCv'):document.createElement('canvas');cv.width=cv.height=1000;
+    const x=cv.getContext('2d');x.clearRect(0,0,1000,1000);
+    // art layer
+    const art=document.createElement('canvas');art.width=art.height=1000;
+    if(M.art){const a=art.getContext('2d'),w=1000*M.size/100,h=w*M.art.height/M.art.width;a.translate(M.ax,M.ay);a.rotate(M.rot*Math.PI/180);a.globalAlpha=M.ink/100;a.drawImage(M.art,-w/2,-h/2,w,h)}
+    const ad=art.getContext('2d').getImageData(0,0,1000,1000).data;
+    const out=x.createImageData(1000,1000),o=out.data,[cr,cg,cb]=hex2(M.color),dark=(cr*.3+cg*.59+cb*.11)<90;
+    const PD=M.pat?M.pat.data:null;
+    for(let i=0;i<1e6;i++){const al=alpha[i];if(!al)continue;const L=shade[i],j=i*4,aa=ad[j+3]/255;
+      let r=cr,g=cg,b=cb;if(PD){r=PD[j];g=PD[j+1];b=PD[j+2]}
+      if(aa){r=r*(1-aa)+ad[j]*aa;g=g*(1-aa)+ad[j+1]*aa;b=b*(1-aa)+ad[j+2]*aa}
+      const dk=dark&&!aa&&!PD;o[j]=tint(L,r,dk);o[j+1]=tint(L,g,dk);o[j+2]=tint(L,b,dk);o[j+3]=al}
+    if(withBg){x.fillStyle='#2a2a2f';x.fillRect(0,0,1000,1000);const t=document.createElement('canvas');t.width=t.height=1000;t.getContext('2d').putImageData(out,0,0);x.drawImage(t,0,0)}
+    else{x.putImageData(out,0,0);if(M.side==='back'){x.fillStyle='#ffffffb0';x.font='700 26px "JetBrains Mono",monospace';x.textAlign='center';x.fillText('BACK OF SHIRT',500,975)}}
+    return cv;
+  }
+  function buildSpin(){spinOut=buildSpinSheet(1)}
+  let last=0;function loop(t){if(!M.open)return;raf=requestAnimationFrame(loop);
+    if(t-last>45&&spinOut){last=t;M.spinF=(M.spinF+1)%61;const c=$('spinCv').getContext('2d');c.clearRect(0,0,250,250);c.drawImage(spinOut,M.spinF*250,0,250,250,0,0,250,250);
+      document.querySelectorAll('#gal canvas').forEach(g=>{const sh=g._sheet;if(!sh)return;const k=g.getContext('2d');k.clearRect(0,0,250,250);k.drawImage(sh,(M.spinF%g._n)*250,0,250,250,0,0,250,250)})}}
+  function setColor(c){M.color=c;if(typeof Viewer3D!=='undefined')Viewer3D.setColor(c);$('shirtPick').value=c;$('shirtHex').textContent=c.toUpperCase();
+    document.querySelectorAll('.shirtsw').forEach(e=>e.classList.toggle('on',e.dataset.c===c));if(!spinOut)buildSpin();redraw()}
+  let rq=0;function redraw(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{drawMock();if(M.view==='3d')push3D();if(M.side==='front')rebuildSpins()})}
+  function renderSw(){$('shirtSw').innerHTML=SHIRTS.map(([n,c])=>`<span class="shirtsw" title="${n}" data-c="${c}" style="background:${c}"></span>`).join('')}
+  function renderArtLib(){
+    arts=[...arts.filter(a=>a.up),...BRAND.map(b=>({name:b.name,group:b.group,url:b.file}))];
+    const groups={};arts.forEach((a,i)=>{a.i=i;const g=a.up?'Your art':a.group;(groups[g]=groups[g]||[]).push(a)});
+    $('artLib').innerHTML=Object.entries(groups).map(([g,list])=>`<div class="gh"><span>${esc(g)}</span><span>${list.length}</span></div><div class="artgrid">${list.map(a=>`<div class="art ${M.artName===a.name?'on':''}" data-a="${a.i}" title="${esc(a.name)}"><img src="${a.url}" alt=""></div>`).join('')}</div>`).join('');
+  }
+  async function pickArt(a,noHist){
+    if(!noHist&&typeof hist==='function')hist();
+    if(!a.canvas){try{a.canvas=cvOf(await img(a.url))}catch(e){toast('Could not load that art');return}}
+    M.src=a.canvas;if(a.autoBg===undefined)a.autoBg=!!borderInfo(a.canvas)&&!/coin|zeke ·|zia ·/i.test(a.name);M.bgOn=a.autoBg;$('bgOn').checked=M.bgOn;applyBg();
+    M.artName=a.name;if(!$('itemName').value)$('itemName').value=a.name.replace(/^Zeke · /,'Zeke ')+' tee';
+    document.querySelectorAll('.art').forEach(e=>e.classList.toggle('on',+e.dataset.a===a.i));redraw();if(typeof histUI==='function')histUI()}
+  function renderSlots(){
+    $('slots').innerHTML=[0,1,2].map(i=>{const d=M.drop[i];return d?`<div class="slot full" data-s="${i}"><span class="x" data-del="${i}">×</span><img src="${d.thumb}"><b>${esc(d.name)}</b><span class="tag">${esc(d.colorName||d.color)}</span></div>`:`<div class="slot" data-s="${i}">Slot ${i+1}<br>empty</div>`}).join('')}
+  function gallery(){
+    fetch('merch/merch.json').then(r=>r.json()).then(list=>{
+      $('gal').innerHTML=list.map((g,i)=>g.kind==='tee'?`<div class="g"><canvas width="250" height="250" data-g="${i}"></canvas>${esc(g.name)}</div>`:`<div class="g"><img src="${g.file}" alt="" loading="lazy">${esc(g.name)}</div>`).join('');
+      M.teeList=list.filter(g=>g.kind==='tee');
+      $('baseGrid').innerHTML=`<div class="b on" data-b="-1"><div class="sw0" id="plainSw" style="background:${M.color}"></div>Plain</div>`+M.teeList.map((t,i)=>`<div class="b" data-b="${i}" title="${esc(t.name)}"><canvas width="250" height="250" data-bt="${i}"></canvas>${esc(t.name.replace(/ tee$/i,'').replace('SKAPA',''))}</div>`).join('');
+      list.forEach((g,i)=>{if(g.kind!=='tee')return;img(g.file).then(im=>{g.img=im;const cv=document.querySelector(`#gal canvas[data-g="${i}"]`);cv._sheet=im;cv._n=g.frames;cv._t=M.teeList.indexOf(g);
+        const bt=document.querySelector(`#baseGrid canvas[data-bt="${M.teeList.indexOf(g)}"]`);if(bt)bt.getContext('2d').drawImage(im,0,0,250,250,0,0,250,250)})});
+    }).catch(()=>{});
+  }
+  /* ---- undo / redo ---- */
+  const H={past:[],future:[],t:0};
+  const snapState=()=>({color:M.color,base:M.base??-1,side:M.side,prints:{front:printOf('front'),back:printOf('back')}});
+  function hist(soft){const now=performance.now();if(soft&&now-H.t<700){H.t=now;return}H.t=now;
+    H.past.push(snapState());if(H.past.length>60)H.past.shift();H.future=[];histUI()}
+  function histUI(){$('undoBtn').disabled=!H.past.length;$('redoBtn').disabled=!H.future.length;$('rmArt').hidden=!M.art}
+  function restore(st){
+    if(st.color!==M.color){M.color=st.color;$('shirtPick').value=st.color;$('shirtHex').textContent=st.color.toUpperCase();if(typeof Viewer3D!=='undefined')Viewer3D.setColor(st.color);
+      document.querySelectorAll('.shirtsw').forEach(e=>e.classList.toggle('on',e.dataset.c===st.color));const p=$('plainSw');if(p)p.style.background=st.color}
+    M.prints={front:st.prints.front?{...st.prints.front}:null,back:st.prints.back?{...st.prints.back}:null};M.side=st.side;
+    const p=M.prints[M.side]||{src:null,art:null,artName:'',ax:500,ay:330,size:34,rot:0,ink:100,bgOn:false,bgTol:45};FIELDS.forEach(k=>M[k]=p[k]);
+    $('artSize').value=M.size;$('artRot').value=M.rot;$('artInk').value=M.ink;$('bgOn').checked=M.bgOn;$('bgTol').value=M.bgTol;
+    document.querySelectorAll('#sideSeg span').forEach(x=>x.classList.toggle('on',x.dataset.s===M.side));
+    document.querySelectorAll('.art').forEach(x=>x.classList.toggle('on',!!M.artName&&arts[+x.dataset.a]&&arts[+x.dataset.a].name===M.artName));
+    if((st.base??-1)!==(M.base??-1))setBase(st.base);else{rebuildSpins();redraw()}histUI()}
+  function undo(){if(!H.past.length)return;H.future.push(snapState());restore(H.past.pop());H.t=0;toast('Undone')}
+  function redo(){if(!H.future.length)return;H.past.push(snapState());restore(H.future.pop());H.t=0;toast('Redone')}
+  function removeArt(){if(!M.art)return;hist();M.art=null;M.src=null;M.artName='';document.querySelectorAll('.art').forEach(e=>e.classList.remove('on'));redraw();histUI();toast('Art removed: ⌘Z brings it back')}
+  $('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('rmArt').onclick=removeArt;
+  document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range'&&document.activeElement.type!=='checkbox';
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();e.shiftKey?redo():undo()}
+    else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='y'&&!typing){e.preventDefault();redo()}
+    else if((e.key==='Delete'||e.key==='Backspace')&&!typing&&M.art){e.preventDefault();removeArt()}});
+  // events
+  $('shirtSw').onclick=e=>{const el=e.target.closest('[data-c]');if(!el)return;hist();if(M.pat)setBase(-1);setColor(el.dataset.c);const p=$('plainSw');if(p)p.style.background=el.dataset.c};
+  $('baseGrid').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&+b.dataset.b!==(M.base??-1)){hist();setBase(+b.dataset.b)}};
+  $('gal').addEventListener('click',e=>{const c=e.target.closest('canvas[data-g]');if(c&&c._t>=0){hist();setBase(c._t);toast('Using the '+M.teeList[c._t].name+' as the base');$('mockBox').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  $('shirtPick').oninput=e=>{hist(true);if(M.pat)setBase(-1);setColor(e.target.value);const p=$('plainSw');if(p)p.style.background=e.target.value};
+  $('artLib').onclick=e=>{const el=e.target.closest('[data-a]');if(el)pickArt(arts[+el.dataset.a])};
+  $('artUp').onchange=async e=>{for(const f of e.target.files){try{const url=URL.createObjectURL(f),i=await img(url);const c=cvOf(i);arts.unshift({name:f.name.replace(/\.\w+$/,''),up:true,url,canvas:c,group:'Your art'})}catch(err){toast('Could not read '+f.name)}}
+    renderArtLib();const a=arts.find(x=>x.up);if(a)pickArt(a);e.target.value=''};
+  [['artSize','size'],['artRot','rot'],['artInk','ink']].forEach(([id,k])=>$(id).oninput=e=>{hist(true);M[k]=+e.target.value;redraw()});
+  const place=(x,y,sz)=>{hist();M.ax=x;M.ay=y;M.size=sz;$('artSize').value=sz;redraw()};
+  $('artCenter').onclick=()=>place(500,330,34);$('artPocket').onclick=()=>place(610,300,13);$('artBack').onclick=()=>place(500,430,58);
+  $('artClear').onclick=removeArt;
+  $('bgOn').onchange=e=>{hist();M.bgOn=e.target.checked;const a=arts.find(x=>x.name===M.artName);if(a)a.autoBg=M.bgOn;applyBg();redraw()};
+  let bgT=0;$('bgTol').oninput=e=>{hist(true);M.bgTol=+e.target.value;if(!M.bgOn){M.bgOn=true;$('bgOn').checked=true}clearTimeout(bgT);bgT=setTimeout(()=>{applyBg();redraw()},60)};
+  let v3=false;
+  $('viewSeg').onclick=async e=>{const v=e.target.closest('[data-v]');if(!v)return;M.view=v.dataset.v;document.querySelectorAll('#viewSeg span').forEach(x=>x.classList.toggle('on',x===v));
+    const is3=M.view==='3d';$('ctl3d').hidden=!is3;if(!is3){$('optRow').hidden=true;$('optBtn').textContent='3D options ▾'}$('glCv').hidden=!is3;$('hint3d').hidden=!is3;$('mockCv').style.visibility=is3?'hidden':'';
+    if(is3){if(!v3){v3=true;try{await Viewer3D.init($('glCv'),'merch/models3d.json')}catch(err){toast('3D view could not start on this browser');v3=false;return}
+        Viewer3D.setColor(M.color);Viewer3D.setPantsColor($('pantsCol').value);Viewer3D.face(M.side)}
+      push3D();Viewer3D.start()}else{Viewer3D.stop();redraw()}};
+  $('itemSeg').onclick=e=>{const it=e.target.closest('[data-it]');if(!it)return;M.item=it.dataset.it;document.querySelectorAll('#itemSeg span').forEach(x=>x.classList.toggle('on',x===it));
+    Viewer3D.set('item',M.item);$('itemNote').hidden=M.item==='tee';if(M.item==='hoodie'){$('fabW').value='heavy';Viewer3D.set('weight','heavy')}
+    if(M.view!=='3d')$('viewSeg').querySelector('[data-v="3d"]').click();const v=$('itemName').value;if(!v||/ (tee|long sleeve|hoodie)$/i.test(v))$('itemName').value=(v.replace(/ (tee|long sleeve|hoodie)$/i,'')||'SKAPA')+' '+({tee:'tee',long:'long sleeve',hoodie:'hoodie'})[M.item]};
+  $('optBtn').onclick=()=>{const r=$('optRow');r.hidden=!r.hidden;$('optBtn').textContent=r.hidden?'3D options ▾':'3D options ▴'};
+  $('autoSpin').onchange=e=>Viewer3D.set('auto',e.target.checked);
+  $('motion').onchange=e=>Viewer3D.set('motion',e.target.checked);
+  $('fabW').onchange=e=>Viewer3D.set('weight',e.target.value);
+  $('grab').onchange=e=>{Viewer3D.set('grab',e.target.checked);$('hint3d').textContent=e.target.checked?'drag the fabric to pull it · drag empty space to turn':'drag to turn · scroll to zoom'};
+  $('gustBtn').onclick=()=>Viewer3D.gust();
+  $('showPants').onchange=e=>Viewer3D.set('pants',e.target.checked);
+  $('pantsCol').oninput=e=>Viewer3D.setPantsColor(e.target.value);
+  $('faceFront').onclick=()=>Viewer3D.face('front');$('faceBack').onclick=()=>Viewer3D.face('back');
+  $('sideSeg').onclick=e=>{const sp=e.target.closest('[data-s]');if(!sp||sp.dataset.s===M.side)return;
+    M.prints[M.side]=cur();M.side=sp.dataset.s;const p=M.prints[M.side]||{src:null,art:null,artName:'',ax:500,ay:M.side==='back'?380:330,size:M.side==='back'?50:34,rot:0,ink:100,bgOn:false,bgTol:45};
+    FIELDS.forEach(k=>M[k]=p[k]);$('artSize').value=M.size;$('artRot').value=M.rot;$('artInk').value=M.ink;$('bgOn').checked=M.bgOn;$('bgTol').value=M.bgTol;
+    document.querySelectorAll('#sideSeg span').forEach(x=>x.classList.toggle('on',x===sp));
+    document.querySelectorAll('.art').forEach(x=>x.classList.toggle('on',arts[+x.dataset.a]&&arts[+x.dataset.a].name===M.artName));
+    if(M.view==='3d')Viewer3D.face(M.side);redraw();histUI()};
+  const cv=$('mockCv');let drag=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*1000/r.height]};
+  cv.onpointerdown=e=>{if(!M.art)return;hist();const[x,y]=pt(e);drag=[x-M.ax,y-M.ay];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;const[x,y]=pt(e);M.ax=Math.max(150,Math.min(850,x-drag[0]));M.ay=Math.max(120,Math.min(900,y-drag[1]));redraw()};
+  cv.onpointerup=()=>drag=null;
+  cv.onwheel=e=>{if(!M.art)return;e.preventDefault();hist(true);M.size=Math.max(8,Math.min(70,M.size-Math.sign(e.deltaY)*2));$('artSize').value=M.size;redraw()};
+  const fname=()=>($('itemName').value.trim()||'SKAPA tee').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');
+  $('saveMock').onclick=()=>{if(M.view==='3d'&&Viewer3D.V.ready){const c=$('glCv');Viewer3D.snap(b=>download(b,fname()+'-3d.png'));return}drawMock($('mockBg').checked).toBlob(b=>download(b,fname()+(M.side==='back'?'-back':'')+'-mockup.png'),'image/png')};
+  $('saveSpin').onclick=()=>spinOut.toBlob(b=>download(b,fname()+'-shop-spin-61f.png'),'image/png');
+  $('addDrop').onclick=()=>{const free=[0,1,2].find(i=>!M.drop[i]);if(free===undefined){toast('All 3 slots are full. Remove one first (×)');return}
+    const t=document.createElement('canvas');t.width=t.height=240;t.getContext('2d').drawImage(drawMock(true),0,0,240,240);
+    const cn=(SHIRTS.find(s=>s[1]===M.color)||[])[0];
+    M.drop[free]={name:$('itemName').value.trim()||'Item '+(free+1),color:M.color,colorName:cn,thumb:t.toDataURL('image/jpeg',.8),back:(()=>{const b=printOf('back');return b&&b.art?{art:b.artName,ax:b.ax,ay:b.ay,size:b.size,rot:b.rot,ink:b.ink,bgOn:b.bgOn,bgTol:b.bgTol}:null})(),art:M.artName,bgOn:M.bgOn,bgTol:M.bgTol,ax:M.ax,ay:M.ay,size:M.size,rot:M.rot,ink:M.ink};
+    saveDrop();renderSlots();toast(`Added to slot ${free+1}`)};
+  $('slots').onclick=async e=>{const del=e.target.closest('[data-del]');if(del){M.drop.splice(+del.dataset.del,1);saveDrop();renderSlots();return}
+    const sl=e.target.closest('[data-s]');const d=sl&&M.drop[+sl.dataset.s];if(!d)return;
+    hist();if(M.side!=='front')$('sideSeg').querySelector('[data-s=front]').click();
+    M.prints.back=null;
+    if(d.back){const b=arts.find(x=>x.name===d.back.art);if(b){if(!b.canvas){try{b.canvas=cvOf(await img(b.url))}catch(err){}}
+      if(b.canvas)M.prints.back={...d.back,artName:b.name,src:b.canvas,art:d.back.bgOn?removeBg(b.canvas,d.back.bgTol||45):b.canvas}}}
+    Object.assign(M,{ax:d.ax,ay:d.ay,size:d.size,rot:d.rot,ink:d.ink});$('artSize').value=d.size;$('artRot').value=d.rot;$('artInk').value=d.ink;$('itemName').value=d.name;
+    const a=arts.find(x=>x.name===d.art);if(a){if(d.bgOn!==undefined)a.autoBg=d.bgOn;if(d.bgTol){M.bgTol=d.bgTol;$('bgTol').value=d.bgTol}pickArt(a,true)}else if(d.art)toast('Uploaded art is not kept between visits; upload it again');setColor(d.color)};
+  return{open(){M.open=true;init();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)},close(){M.open=false}};
+})();
+
+
+Merch.open();
+}
+</script>
+</body>
+</html>

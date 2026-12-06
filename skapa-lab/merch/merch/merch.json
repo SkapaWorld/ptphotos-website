@@ -1,0 +1,54 @@
+[
+ {
+  "kind": "tee",
+  "name": "Black SKAPA tee",
+  "file": "merch/tee-black-skapa-tee.png",
+  "frames": 61,
+  "fw": 250,
+  "h": 250
+ },
+ {
+  "kind": "tee",
+  "name": "Tie-dye SKAPA tee",
+  "file": "merch/tee-tie-dye-skapa-tee.png",
+  "frames": 61,
+  "fw": 250,
+  "h": 250
+ },
+ {
+  "kind": "tee",
+  "name": "White SKAPA tee",
+  "file": "merch/tee-white-skapa-tee.png",
+  "frames": 61,
+  "fw": 250,
+  "h": 250
+ },
+ {
+  "kind": "tee",
+  "name": "Yellow daisies tee",
+  "file": "merch/tee-yellow-daisies-tee.png",
+  "frames": 61,
+  "fw": 250,
+  "h": 250
+ },
+ {
+  "kind": "zeke3d",
+  "name": "3D Zeke \u00b7 Black shirt",
+  "file": "merch/zeke3d-black-shirt.gif"
+ },
+ {
+  "kind": "zeke3d",
+  "name": "3D Zeke \u00b7 Tie-dye shirt",
+  "file": "merch/zeke3d-tie-dye-shirt.gif"
+ },
+ {
+  "kind": "zeke3d",
+  "name": "3D Zeke \u00b7 White shirt",
+  "file": "merch/zeke3d-white-shirt.gif"
+ },
+ {
+  "kind": "zeke3d",
+  "name": "3D Zeke \u00b7 Yellow shirt",
+  "file": "merch/zeke3d-yellow-shirt.gif"
+ }
+]

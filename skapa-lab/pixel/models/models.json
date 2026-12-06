@@ -1,0 +1,2437 @@
+[
+ {
+  "char": "Zeke",
+  "name": "Skate 01",
+  "file": "models/zeke/00-skate-01.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_01.png",
+  "mask": "models/zeke/masks/00-skate-01.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 02",
+  "file": "models/zeke/01-skate-02.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_02.png",
+  "mask": "models/zeke/masks/01-skate-02.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 03",
+  "file": "models/zeke/02-skate-03.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_03.png",
+  "mask": "models/zeke/masks/02-skate-03.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 04",
+  "file": "models/zeke/03-skate-04.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_04.png",
+  "mask": "models/zeke/masks/03-skate-04.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 05",
+  "file": "models/zeke/04-skate-05.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_05.png",
+  "mask": "models/zeke/masks/04-skate-05.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 06",
+  "file": "models/zeke/05-skate-06.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_06.png",
+  "mask": "models/zeke/masks/05-skate-06.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 07",
+  "file": "models/zeke/06-skate-07.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_07.png",
+  "mask": "models/zeke/masks/06-skate-07.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 08",
+  "file": "models/zeke/07-skate-08.png",
+  "w": 768,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_08.png",
+  "mask": "models/zeke/masks/07-skate-08.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 1",
+  "file": "models/zeke/08-skate-1.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_1.png",
+  "mask": "models/zeke/masks/08-skate-1.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 2",
+  "file": "models/zeke/09-skate-2.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_2.png",
+  "mask": "models/zeke/masks/09-skate-2.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 3",
+  "file": "models/zeke/10-skate-3.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_3.png",
+  "mask": "models/zeke/masks/10-skate-3.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 4",
+  "file": "models/zeke/11-skate-4.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_4.png",
+  "mask": "models/zeke/masks/11-skate-4.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 5",
+  "file": "models/zeke/12-skate-5.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_5.png",
+  "mask": "models/zeke/masks/12-skate-5.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 6",
+  "file": "models/zeke/13-skate-6.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_6.png",
+  "mask": "models/zeke/masks/13-skate-6.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 7",
+  "file": "models/zeke/14-skate-7.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_7.png",
+  "mask": "models/zeke/masks/14-skate-7.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 8",
+  "file": "models/zeke/15-skate-8.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_8.png",
+  "mask": "models/zeke/masks/15-skate-8.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 1",
+  "file": "models/zeke/16-skate-kick-1.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_1.png",
+  "mask": "models/zeke/masks/16-skate-kick-1.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 2",
+  "file": "models/zeke/17-skate-kick-2.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_2.png",
+  "mask": "models/zeke/masks/17-skate-kick-2.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 3",
+  "file": "models/zeke/18-skate-kick-3.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_3.png",
+  "mask": "models/zeke/masks/18-skate-kick-3.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 4",
+  "file": "models/zeke/19-skate-kick-4.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_4.png",
+  "mask": "models/zeke/masks/19-skate-kick-4.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 5",
+  "file": "models/zeke/20-skate-kick-5.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_5.png",
+  "mask": "models/zeke/masks/20-skate-kick-5.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 6",
+  "file": "models/zeke/21-skate-kick-6.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_6.png",
+  "mask": "models/zeke/masks/21-skate-kick-6.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 7",
+  "file": "models/zeke/22-skate-kick-7.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_7.png",
+  "mask": "models/zeke/masks/22-skate-kick-7.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 8",
+  "file": "models/zeke/23-skate-kick-8.png",
+  "w": 384,
+  "h": 74,
+  "from": "8 Bit Ready/Skate Zeke 8bit/Zeke_skate_kick_8.png",
+  "mask": "models/zeke/masks/23-skate-kick-8.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick",
+  "file": "models/zeke/24-skate-kick.png",
+  "w": 540,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_skate_kick.png",
+  "mask": "models/zeke/masks/24-skate-kick.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate slide",
+  "file": "models/zeke/25-skate-slide.png",
+  "w": 540,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_skate_slide.png",
+  "mask": "models/zeke/masks/25-skate-slide.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 01",
+  "file": "models/zeke/26-spray-01.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_01.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 02",
+  "file": "models/zeke/27-spray-02.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_02.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 03",
+  "file": "models/zeke/28-spray-03.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_03.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 04",
+  "file": "models/zeke/29-spray-04.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_04.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 05",
+  "file": "models/zeke/30-spray-05.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_05.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 06",
+  "file": "models/zeke/31-spray-06.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_06.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 07",
+  "file": "models/zeke/32-spray-07.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_07.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray 08",
+  "file": "models/zeke/33-spray-08.png",
+  "w": 720,
+  "h": 90,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_spray_08.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Walk 01 (1)",
+  "file": "models/zeke/34-walk-01-1.png",
+  "w": 512,
+  "h": 64,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_walk_01 (1).png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Walk 05",
+  "file": "models/zeke/35-walk-05.png",
+  "w": 512,
+  "h": 64,
+  "from": "8 Bit Ready/Zeke_spray plus straight and back walk/zeke_walk_05.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 01",
+  "file": "models/zia/37-angel-flying-01.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_01.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 02",
+  "file": "models/zia/38-angel-flying-02.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_02.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 03",
+  "file": "models/zia/39-angel-flying-03.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_03.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 04",
+  "file": "models/zia/40-angel-flying-04.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_04.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 05",
+  "file": "models/zia/41-angel-flying-05.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_05.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 06",
+  "file": "models/zia/42-angel-flying-06.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_06.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 07",
+  "file": "models/zia/43-angel-flying-07.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_07.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Angel flying 08",
+  "file": "models/zia/44-angel-flying-08.png",
+  "w": 960,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Angle Flying 8 directions/Zia_angel_flying_08.png"
+ },
+ {
+  "char": "Zia",
+  "name": "360",
+  "file": "models/zia/46-360.png",
+  "w": 384,
+  "h": 80,
+  "from": "Zia/Zia Fly 8bit/Zia_360.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Wings",
+  "file": "models/zia/55-wings.png",
+  "w": 66,
+  "h": 33,
+  "from": "Zia/Zia Fly 8bit/wings.png"
+ },
+ {
+  "char": "Zia",
+  "name": "Front 8 bit",
+  "file": "models/zia/56-front-8-bit.png",
+  "w": 61,
+  "h": 61,
+  "from": "Zia/Zia front 8 bit.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "HeelFlip (shadow)",
+  "file": "models/zeke/57-heelflip-shadow.png",
+  "w": 1260,
+  "h": 90,
+  "from": "new/Skate animations with Shadow/Zeke_HeelFlip.png",
+  "mask": "models/zeke/masks/57-heelflip-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Ollie (shadow)",
+  "file": "models/zeke/58-ollie-shadow.png",
+  "w": 1260,
+  "h": 90,
+  "from": "new/Skate animations with Shadow/Zeke_Ollie.png",
+  "mask": "models/zeke/masks/58-ollie-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skating (1) (shadow)",
+  "file": "models/zeke/59-skating-1-shadow.png",
+  "w": 540,
+  "h": 90,
+  "from": "new/Skate animations with Shadow/Zeke_Skating (1).png",
+  "mask": "models/zeke/masks/59-skating-1-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate Fall (2) (shadow)",
+  "file": "models/zeke/60-skate-fall-2-shadow.png",
+  "w": 900,
+  "h": 90,
+  "from": "new/Skate animations with Shadow/Zeke_skate_Fall (2).png",
+  "mask": "models/zeke/masks/60-skate-fall-2-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate Push (shadow)",
+  "file": "models/zeke/61-skate-push-shadow.png",
+  "w": 540,
+  "h": 90,
+  "from": "new/Skate animations with Shadow/Zeke_skate_Push.png",
+  "mask": "models/zeke/masks/61-skate-push-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "HeelFlip no shadow",
+  "file": "models/zeke/62-heelflip-no-shadow.png",
+  "w": 1260,
+  "h": 90,
+  "from": "new/Skate animations without Shadow/Zeke_HeelFlip(No Shadow).png",
+  "mask": "models/zeke/masks/62-heelflip-no-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Ollie no shadow",
+  "file": "models/zeke/63-ollie-no-shadow.png",
+  "w": 1260,
+  "h": 90,
+  "from": "new/Skate animations without Shadow/Zeke_Ollie(No Shadow).png",
+  "mask": "models/zeke/masks/63-ollie-no-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skating no shadow",
+  "file": "models/zeke/64-skating-no-shadow.png",
+  "w": 540,
+  "h": 90,
+  "from": "new/Skate animations without Shadow/Zeke_Skating(No Shadow).png",
+  "mask": "models/zeke/masks/64-skating-no-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "UpToSkate no shadow",
+  "file": "models/zeke/65-uptoskate-no-shadow.png",
+  "w": 2700,
+  "h": 90,
+  "from": "new/Skate animations without Shadow/Zeke_UpToSkate(No Shadow).png",
+  "mask": "models/zeke/masks/65-uptoskate-no-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate Fall no shadow",
+  "file": "models/zeke/66-skate-fall-no-shadow.png",
+  "w": 900,
+  "h": 90,
+  "from": "new/Skate animations without Shadow/Zeke_skate_Fall(No Shadow).png",
+  "mask": "models/zeke/masks/66-skate-fall-no-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate Push no shadow",
+  "file": "models/zeke/67-skate-push-no-shadow.png",
+  "w": 540,
+  "h": 90,
+  "from": "new/Skate animations without Shadow/Zeke_skate_Push(No Shadow).png",
+  "mask": "models/zeke/masks/67-skate-push-no-shadow.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 04",
+  "file": "models/zeke/68-skate-04.png",
+  "w": 768,
+  "h": 90,
+  "from": "new/Zeke_skate_04.png",
+  "mask": "models/zeke/masks/68-skate-04.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 06",
+  "file": "models/zeke/69-skate-06.png",
+  "w": 768,
+  "h": 90,
+  "from": "new/Zeke_skate_06.png",
+  "mask": "models/zeke/masks/69-skate-06.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 4",
+  "file": "models/zeke/70-skate-4.png",
+  "w": 384,
+  "h": 90,
+  "from": "new/Zeke_skate_4.png",
+  "mask": "models/zeke/masks/70-skate-4.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate 6",
+  "file": "models/zeke/73-skate-6.png",
+  "w": 384,
+  "h": 90,
+  "from": "new/Zeke_skate_6.png",
+  "mask": "models/zeke/masks/73-skate-6.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 4",
+  "file": "models/zeke/74-skate-kick-4.png",
+  "w": 384,
+  "h": 90,
+  "from": "new/Zeke_skate_kick_4.png",
+  "mask": "models/zeke/masks/74-skate-kick-4.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "Skate kick 6",
+  "file": "models/zeke/75-skate-kick-6.png",
+  "w": 384,
+  "h": 90,
+  "from": "new/Zeke_skate_kick_6.png",
+  "mask": "models/zeke/masks/75-skate-kick-6.png"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Gold shirt",
+  "file": "models/zeke/nft-00-gold-shirt.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Orange camo",
+  "file": "models/zeke/nft-01-orange-camo.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 OG polo",
+  "file": "models/zeke/nft-02-og-polo-shirt.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Two color",
+  "file": "models/zeke/nft-03-two-color.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue shirt",
+  "file": "models/zeke/nft-04-blue-shirt.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Camo",
+  "file": "models/zeke/nft-05-camo.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Lavender checkered tee",
+  "file": "models/zeke/nft-06-lavender-checkered-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue purple hoodie",
+  "file": "models/zeke/nft-07-blue-purple-hoodie.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Gold shirt, no logo",
+  "file": "models/zeke/nft-08-gold-shirt-no-designer.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Grey checkered tee",
+  "file": "models/zeke/nft-09-grey-checkered-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue polo shirt",
+  "file": "models/zeke/nft-10-blue-polo-shirt.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "NFT \u00b7 Red classic camera",
+  "file": "models/zia/nft-11-zia-red-classic-camera.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue shirt, no backpack",
+  "file": "models/zeke/nft-12-blue-shirt.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "360 \u00b7 OG",
+  "file": "models/zia/nft-13-ziaog.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Freddy",
+  "file": "models/zeke/nft-14-freddy.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 OG 2",
+  "file": "models/zeke/nft-15-og.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Green purple grandaddy",
+  "file": "models/zeke/nft-18-green-purple-grandaddy.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Teal tee",
+  "file": "models/zeke/nft-19-teal-teal-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "NFT \u00b7 Classic",
+  "file": "models/zeke/nft-20-og.png",
+  "w": 616,
+  "h": 77,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue green Freddy",
+  "file": "models/zeke/nft-21-blue-green-freedy.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Grey tee",
+  "file": "models/zeke/nft-22-grey-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Black and white stripe",
+  "file": "models/zeke/nft-23-black-and-white-stripe.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue grey tee",
+  "file": "models/zeke/nft-24-bluegrey-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Green tee",
+  "file": "models/zeke/nft-25-green-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray NFT \u00b7 Spray paint",
+  "file": "models/zeke/nft-26-spray-paint.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Baby blue tee",
+  "file": "models/zeke/nft-27-baby-blue-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 OG black shorts",
+  "file": "models/zeke/nft-28-og-black-shorts.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Teal grey stripe tee",
+  "file": "models/zeke/nft-29-teal-grey-short-strip-sleve.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "NFT \u00b7 Purple chain wallet",
+  "file": "models/zeke/nft-30-purple-chain-wallet.png",
+  "w": 616,
+  "h": 77,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "NFT \u00b7 Blue purple hoodie",
+  "file": "models/zeke/nft-31-blue-purple-hoodie.png",
+  "w": 616,
+  "h": 77,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 OG green, black shorts",
+  "file": "models/zeke/nft-32-og-green-black-shorts.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "NFT \u00b7 Red white stripe",
+  "file": "models/zeke/nft-33-red-white-stripe.png",
+  "w": 616,
+  "h": 77,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Purple chain wallet",
+  "file": "models/zeke/nft-35-purple-chain-wallet.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray NFT \u00b7 Grape spray paint",
+  "file": "models/zeke/nft-37-grape-spray-paint.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Red white stripe",
+  "file": "models/zeke/nft-38-red-white-stripe.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 OG 3",
+  "file": "models/zeke/nft-41-og.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Green teal tee",
+  "file": "models/zeke/nft-42-green-teal-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spray NFT \u00b7 Teal purple spray paint",
+  "file": "models/zeke/nft-43-teal-purple-spray-paint.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "NFT looks"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Brown shirt checkered tee",
+  "file": "models/zeke/nft-44-brown-shirt-checkered-tee.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "\u0420\u0443\u043a\u0430\u0432 2",
+  "file": "models/zeke/x015-2.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 2",
+  "file": "models/effects/x016-2.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 1-(2)",
+  "file": "models/zeke/x018-1-2.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 3",
+  "file": "models/effects/x019-3.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "\u041a\u0440\u0430\u0441\u043d\u044b\u0438\u0306",
+  "file": "models/effects/x020-sprite.png",
+  "w": 960,
+  "h": 30,
+  "frames": 16,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 10-12",
+  "file": "models/zeke/x025-10-12.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 3-(5)",
+  "file": "models/effects/x026-3-5.png",
+  "w": 160,
+  "h": 32,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 4-(1)",
+  "file": "models/zia/x028-4-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 8-(2)",
+  "file": "models/zia/x033-8-2.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 10-10",
+  "file": "models/zeke/x035-10-10.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 10-15",
+  "file": "models/zeke/x045-10-15.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Fly4 (1)",
+  "file": "models/zia/x046-fly4-1.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 4",
+  "file": "models/effects/x049-4.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 5",
+  "file": "models/effects/x053-5.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (3)",
+  "file": "models/effects/x058-animation-3.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 3-(4)",
+  "file": "models/zeke/x060-3-4.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 7",
+  "file": "models/effects/x065-7.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "\u0420\u0443\u043a\u0430\u0432\u04301",
+  "file": "models/zeke/x066-1.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 1-(3)",
+  "file": "models/effects/x068-1-3.png",
+  "w": 160,
+  "h": 32,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 6",
+  "file": "models/effects/x069-6.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 12-12",
+  "file": "models/zeke/x072-12-12.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 5-(1)",
+  "file": "models/zia/x073-5-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u042510",
+  "file": "models/effects/x075-10.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 4",
+  "file": "models/zeke/x080-4.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04254",
+  "file": "models/effects/x082-4.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "\u041f",
+  "file": "models/effects/x090-sprite.png",
+  "w": 660,
+  "h": 40,
+  "frames": 12,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04255",
+  "file": "models/effects/x092-5.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 5",
+  "file": "models/zeke/x094-5.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (8)",
+  "file": "models/effects/x095-animation-8.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 2-(2)",
+  "file": "models/zeke/x096-2-2.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 7",
+  "file": "models/zeke/x100-7.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04257",
+  "file": "models/effects/x101-7.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 11-(2)",
+  "file": "models/zeke/x104-11-2.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 7-(1)",
+  "file": "models/zia/x107-7-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04256",
+  "file": "models/effects/x109-6.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 3-(3)",
+  "file": "models/zia/x113-3-3.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 6",
+  "file": "models/zeke/x114-6.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (4)",
+  "file": "models/effects/x115-animation-4.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (5)",
+  "file": "models/effects/x118-animation-5.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 2",
+  "file": "models/zia/x120-2.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Flame Flame 3",
+  "file": "models/effects/x123-3.png",
+  "w": 120,
+  "h": 30,
+  "frames": 4,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 10-(2)",
+  "file": "models/zia/x125-10-2.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04252",
+  "file": "models/effects/x127-2.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 11-(3)",
+  "file": "models/zeke/x129-11-3.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04253",
+  "file": "models/effects/x131-3.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 6-(1)",
+  "file": "models/zia/x133-6-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 3",
+  "file": "models/zeke/x135-3.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 2-(3)",
+  "file": "models/effects/x139-2-3.png",
+  "w": 160,
+  "h": 32,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (9)",
+  "file": "models/effects/x140-animation-9.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 1",
+  "file": "models/zia/x143-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Flame Flame 0",
+  "file": "models/effects/x145-0.png",
+  "w": 364,
+  "h": 52,
+  "frames": 7,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 12-12-(1)",
+  "file": "models/zeke/x147-12-12-1.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Flame Flame 1",
+  "file": "models/effects/x151-1.png",
+  "w": 64,
+  "h": 16,
+  "frames": 4,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Explosion Explosion 1",
+  "file": "models/effects/x153-1.png",
+  "w": 224,
+  "h": 32,
+  "frames": 7,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Fly4",
+  "file": "models/zia/x162-fly4.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0422\u0440\u0438\u043e",
+  "file": "models/effects/x167-sprite.png",
+  "w": 560,
+  "h": 32,
+  "frames": 7,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (6)",
+  "file": "models/effects/x171-animation-6.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "\u042f\u0440\u043a\u0438\u0438\u0306",
+  "file": "models/effects/x172-sprite.png",
+  "w": 960,
+  "h": 30,
+  "frames": 16,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (10)",
+  "file": "models/effects/x175-animation-10.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 3-2-(2)",
+  "file": "models/effects/x181-3-2-2.png",
+  "w": 540,
+  "h": 30,
+  "frames": 9,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 6-(3)",
+  "file": "models/zia/x184-6-3.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "\u0410\u043d\u0433",
+  "file": "models/zia/x185-sprite.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 11-(1)",
+  "file": "models/zia/x188-11-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (11)",
+  "file": "models/effects/x192-animation-11.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Fly",
+  "file": "models/zia/x193-fly.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 4-(4)",
+  "file": "models/effects/x194-4-4.png",
+  "w": 160,
+  "h": 32,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation (7)",
+  "file": "models/effects/x195-animation-7.png",
+  "w": 60,
+  "h": 74,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 8",
+  "file": "models/zeke/x199-8.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04258",
+  "file": "models/effects/x201-8.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "FX \u04259",
+  "file": "models/effects/x207-9.png",
+  "w": 200,
+  "h": 40,
+  "frames": 5,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Fly 1",
+  "file": "models/zia/x209-fly-1.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 9",
+  "file": "models/zeke/x211-9.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 4-(3)",
+  "file": "models/zia/x213-4-3.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Flame Flame1",
+  "file": "models/effects/x214-1.png",
+  "w": 240,
+  "h": 30,
+  "frames": 8,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 14",
+  "file": "models/zia/x215-14.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "\u0418\u0434 \u0438\u0441 1",
+  "file": "models/zeke/x220-1.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 10-5",
+  "file": "models/effects/x223-10-5.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 15",
+  "file": "models/zia/x225-15.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "Animation",
+  "file": "models/effects/x228-animation.png",
+  "w": 65,
+  "h": 75,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "Flame Flame2",
+  "file": "models/effects/x229-2.png",
+  "w": 256,
+  "h": 32,
+  "frames": 8,
+  "group": "All"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 03",
+  "file": "models/effects/x230-03.png",
+  "w": 960,
+  "h": 30,
+  "frames": 16,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Anim F4",
+  "file": "models/zia/x231-f4.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Effects",
+  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 8",
+  "file": "models/effects/x234-8.png",
+  "w": 64,
+  "h": 77,
+  "frames": 1,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "\u0413\u0438\u0444 2",
+  "file": "models/zeke/x236-2.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Anim F5",
+  "file": "models/zia/x239-f5.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Effects",
+  "name": "Flame Flame3",
+  "file": "models/effects/x240-3.png",
+  "w": 660,
+  "h": 40,
+  "frames": 12,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 12",
+  "file": "models/zia/x245-12.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 13",
+  "file": "models/zia/x252-13.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 12-(1)",
+  "file": "models/zia/x254-12-1.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "\u041d\u043e\u0432",
+  "file": "models/effects/x255-sprite.png",
+  "w": 960,
+  "h": 30,
+  "frames": 16,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Anim F2",
+  "file": "models/zia/x258-f2.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 11",
+  "file": "models/zia/x260-11.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Spin 5-(3)",
+  "file": "models/zia/x261-5-3.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "PickedMedia1",
+  "file": "models/effects/x267-pickedmedia1.png",
+  "w": 480,
+  "h": 74,
+  "frames": 8,
+  "group": "All"
+ },
+ {
+  "char": "Zeke",
+  "name": "Spin 10",
+  "file": "models/zeke/x268-10.png",
+  "w": 512,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Effects",
+  "name": "FX 3-(6)",
+  "file": "models/effects/x269-3-6.png",
+  "w": 780,
+  "h": 30,
+  "frames": 13,
+  "group": "All"
+ },
+ {
+  "char": "Zia",
+  "name": "Anim F3",
+  "file": "models/zia/x270-f3.png",
+  "w": 960,
+  "h": 80,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia",
+  "file": "models/zia/x273-zia.png",
+  "w": 640,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 4",
+  "file": "models/zia/x274-zia-walk-4.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 03",
+  "file": "models/zia/x276-zia-walk-03.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 07",
+  "file": "models/zia/x277-zia-walk-07.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia landing",
+  "file": "models/zia/x278-zia-landing.png",
+  "w": 308,
+  "h": 77,
+  "frames": 4,
+  "group": "Animations"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 08",
+  "file": "models/zia/x279-zia-walk-08.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 06",
+  "file": "models/zia/x280-zia-walk-06.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 02",
+  "file": "models/zia/x281-zia-walk-02.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 01",
+  "file": "models/zia/x282-zia-walk-01.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk 05",
+  "file": "models/zia/x283-zia-walk-05.png",
+  "w": 384,
+  "h": 80,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia fly loop",
+  "file": "models/zia/x285-zia-fly-loop.png",
+  "w": 770,
+  "h": 77,
+  "frames": 10,
+  "group": "Animations"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia walk cycle",
+  "file": "models/zia/x286-zia-walk-cycle.png",
+  "w": 924,
+  "h": 77,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Zia",
+  "name": "Zia transition",
+  "file": "models/zia/x287-zia-transition.png",
+  "w": 320,
+  "h": 80,
+  "frames": 4,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke HeelFlip me no back",
+  "file": "models/zeke/x288-zeke-heelflip-me-no-back.png",
+  "w": 990,
+  "h": 90,
+  "frames": 11,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke walk 01",
+  "file": "models/zeke/x296-zeke-walk-01.png",
+  "w": 512,
+  "h": 64,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke walk 05",
+  "file": "models/zeke/x297-zeke-walk-05.png",
+  "w": 512,
+  "h": 64,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 01",
+  "file": "models/zeke/x298-zeke-spray-01.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 02",
+  "file": "models/zeke/x299-zeke-spray-02.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 03",
+  "file": "models/zeke/x300-zeke-spray-03.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 04",
+  "file": "models/zeke/x301-zeke-spray-04.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 05",
+  "file": "models/zeke/x302-zeke-spray-05.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 06",
+  "file": "models/zeke/x303-zeke-spray-06.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 07",
+  "file": "models/zeke/x304-zeke-spray-07.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke spray 08",
+  "file": "models/zeke/x305-zeke-spray-08.png",
+  "w": 720,
+  "h": 90,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Zeke",
+  "file": "models/zeke/x327-zeke.png",
+  "w": 512,
+  "h": 64,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Walk",
+  "file": "models/zeke/x328-walk.png",
+  "w": 512,
+  "h": 64,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Flame ON hair1",
+  "file": "models/zeke/x329-flame-on-hair1.png",
+  "w": 768,
+  "h": 64,
+  "frames": 12,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Side walk",
+  "file": "models/zeke/x330-side-walk.png",
+  "w": 512,
+  "h": 64,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid floating (1)",
+  "file": "models/druid/x331-druid-floating-1.png",
+  "w": 2048,
+  "h": 128,
+  "frames": 16,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Back walk",
+  "file": "models/zeke/x332-back-walk.png",
+  "w": 512,
+  "h": 64,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid floating",
+  "file": "models/druid/x333-druid-floating.png",
+  "w": 800,
+  "h": 100,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid all",
+  "file": "models/druid/x334-druid-all.png",
+  "w": 8576,
+  "h": 128,
+  "frames": 67,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid die",
+  "file": "models/druid/x335-druid-die.png",
+  "w": 3712,
+  "h": 128,
+  "frames": 29,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Monkgif",
+  "file": "models/druid/x336-monkgif.png",
+  "w": 512,
+  "h": 112,
+  "frames": 8,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid summon (1)",
+  "file": "models/druid/x338-druid-summon-1.png",
+  "w": 2816,
+  "h": 128,
+  "frames": 22,
+  "group": "Animations"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Ollie",
+  "file": "models/zeke/r00-big-ramp-ollie.png",
+  "w": 450,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 IdlePosition",
+  "file": "models/zeke/r01-big-ramp-idleposition.png",
+  "w": 270,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Landing",
+  "file": "models/zeke/r02-big-ramp-landing.png",
+  "w": 360,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 360",
+  "file": "models/zeke/r03-big-ramp-360.png",
+  "w": 810,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 360Christ",
+  "file": "models/zeke/r04-big-ramp-360christ.png",
+  "w": 1170,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 BackFlip",
+  "file": "models/zeke/r05-big-ramp-backflip.png",
+  "w": 810,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Benihana",
+  "file": "models/zeke/r06-big-ramp-benihana.png",
+  "w": 810,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Christ",
+  "file": "models/zeke/r07-big-ramp-christ.png",
+  "w": 1170,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 End",
+  "file": "models/zeke/r08-big-ramp-end.png",
+  "w": 180,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Hello",
+  "file": "models/zeke/r09-big-ramp-hello.png",
+  "w": 360,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Impossible",
+  "file": "models/zeke/r10-big-ramp-impossible.png",
+  "w": 720,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Method",
+  "file": "models/zeke/r11-big-ramp-method.png",
+  "w": 900,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 NollieFlip",
+  "file": "models/zeke/r12-big-ramp-nollieflip.png",
+  "w": 720,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 OllieFlip",
+  "file": "models/zeke/r13-big-ramp-ollieflip.png",
+  "w": 450,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Big ramp \u00b7 Start",
+  "file": "models/zeke/r14-big-ramp-start.png",
+  "w": 1350,
+  "h": 90,
+  "group": "Big ramp tricks"
+ },
+ {
+  "char": "Zeke",
+  "name": "Crash \u00b7 Skate Rotation Fail",
+  "file": "models/zeke/r15-crash-skate-rotation-fail.png",
+  "w": 1710,
+  "h": 90,
+  "group": "Crashes & falls"
+ },
+ {
+  "char": "Zeke",
+  "name": "Crash \u00b7 Crash On Ramp",
+  "file": "models/zeke/r16-crash-crash-on-ramp.png",
+  "w": 1440,
+  "h": 90,
+  "group": "Crashes & falls"
+ },
+ {
+  "char": "Zeke",
+  "name": "Crash \u00b7 Crash Over Ramp",
+  "file": "models/zeke/r17-crash-crash-over-ramp.png",
+  "w": 1260,
+  "h": 90,
+  "group": "Crashes & falls"
+ },
+ {
+  "char": "Zeke",
+  "name": "Crash \u00b7 Fail",
+  "file": "models/zeke/r18-crash-fail.png",
+  "w": 180,
+  "h": 90,
+  "group": "Crashes & falls"
+ },
+ {
+  "char": "Zeke",
+  "name": "Ouch",
+  "file": "models/zeke/r20-ouch.png",
+  "w": 2200,
+  "h": 200,
+  "group": "Crashes & falls",
+  "frames": 11
+ },
+ {
+  "char": "Zeke",
+  "name": "Game over",
+  "file": "models/zeke/r21-game-over.png",
+  "w": 10400,
+  "h": 200,
+  "group": "Crashes & falls",
+  "frames": 26
+ },
+ {
+  "char": "Zia",
+  "name": "Coin pop-up (4000)",
+  "file": "models/zia/r22-coin-pop-up-4000.png",
+  "w": 22984,
+  "h": 164,
+  "group": "Animations",
+  "frames": 34
+ },
+ {
+  "char": "Props",
+  "name": "Helicopter",
+  "file": "models/props/u00-helicopter.png",
+  "w": 13536,
+  "h": 334,
+  "frames": 24,
+  "group": "Big ramp props"
+ },
+ {
+  "char": "Props",
+  "name": "Golf cart with Zeke",
+  "file": "models/props/u01-golf-cart-zeke.png",
+  "w": 320,
+  "h": 160,
+  "frames": 2,
+  "group": "Big ramp props"
+ },
+ {
+  "char": "Props",
+  "name": "Golf cart (empty)",
+  "file": "models/props/u01-golf-cart-empty.png",
+  "w": 320,
+  "h": 160,
+  "frames": 2,
+  "group": "Big ramp props"
+ },
+ {
+  "char": "Props",
+  "name": "DOPE! pop-up",
+  "file": "models/props/u02-dope-pop-up.png",
+  "w": 6000,
+  "h": 400,
+  "frames": 15,
+  "group": "Pop-ups"
+ },
+ {
+  "char": "Props",
+  "name": "Bust coin x10",
+  "file": "models/props/u04-bust-coin-x10.png",
+  "w": 2880,
+  "h": 40,
+  "frames": 36,
+  "group": "Pop-ups"
+ },
+ {
+  "char": "Zeke",
+  "name": "360 \u00b7 Blue chain wallet",
+  "file": "models/zeke/g00-blue-chain-wallet.png",
+  "w": 616,
+  "h": 77,
+  "frames": 8,
+  "group": "360 spins"
+ },
+ {
+  "char": "Zeke",
+  "name": "Sucked into the slot machine",
+  "file": "models/props/slot00.png",
+  "w": 14100,
+  "h": 150,
+  "frames": 94,
+  "group": "Slot machine"
+ },
+ {
+  "char": "Zeke",
+  "name": "Slot machine (DHF version)",
+  "file": "models/props/slot01.png",
+  "w": 14100,
+  "h": 150,
+  "frames": 94,
+  "group": "Slot machine"
+ },
+ {
+  "char": "Zeke",
+  "name": "Slot machine sample 10",
+  "file": "models/props/slot02.png",
+  "w": 10350,
+  "h": 150,
+  "frames": 69,
+  "group": "Slot machine"
+ },
+ {
+  "char": "Zeke",
+  "name": "Slot machine sample 07",
+  "file": "models/props/slot03.png",
+  "w": 27000,
+  "h": 450,
+  "frames": 60,
+  "group": "Slot machine"
+ },
+ {
+  "char": "Zeke",
+  "name": "Entrance to the slot machine",
+  "file": "models/props/slot04.png",
+  "w": 2850,
+  "h": 150,
+  "frames": 19,
+  "group": "Slot machine"
+ },
+ {
+  "char": "Zeke",
+  "name": "Machine vortex",
+  "file": "models/props/slot05.png",
+  "w": 1950,
+  "h": 150,
+  "frames": 13,
+  "group": "Slot machine"
+ },
+ {
+  "char": "Druid",
+  "name": "Hooded monk glow",
+  "file": "models/druid/b00-hooded-monk-glow.png",
+  "w": 5120,
+  "h": 128,
+  "frames": 40,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Hooded monk glow 2",
+  "file": "models/druid/b01-hooded-monk-glow-2.png",
+  "w": 5120,
+  "h": 128,
+  "frames": 40,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Hooded monk summon",
+  "file": "models/druid/b02-hooded-monk-summon.png",
+  "w": 8576,
+  "h": 128,
+  "frames": 67,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Hooded monk summon 2",
+  "file": "models/druid/b05-hooded-monk-summon-2.png",
+  "w": 8448,
+  "h": 128,
+  "frames": 66,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid die (thin)",
+  "file": "models/druid/b10-druid-die-thin.png",
+  "w": 36,
+  "h": 75,
+  "frames": 1,
+  "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Monk (Paul edit)",
+  "file": "models/druid/b11-monk-paul-edit.png",
+  "w": 256,
+  "h": 73,
+  "frames": 1,
+  "group": "Animations"
+ }
+]
