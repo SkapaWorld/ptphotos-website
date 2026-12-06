@@ -171,6 +171,8 @@
         <h3>Outfit</h3>
         <div class="seg" id="zoutfit"><span data-o="tee" class="on" title="The game's own frames">Tee · game</span><span data-o="tee-blender" title="Zeke redrawn in Blender: patterns and art stay locked to the shirt">Tee · new</span><span data-o="hoodie">Zip hoodie</span><span data-o="pullover" title="Zeke's own hoodie from the 2021 files, zipped up">Hoodie · closed</span><span data-o="openhood" title="Zeke's own hoodie from the 2021 files, worn open over his tee">Hoodie · open</span><span data-o="sweater" title="Zeke's hooded sweater from the 2021 files: no zip, front pocket">Sweater</span></div>
         <div class="note hoodonly">Drawn fresh in Blender for all 123 frames, so colour, patterns and art sit on the fabric and move with it exactly.</div>
+        <div class="hoodonly"><h3>Studio</h3><div class="chips" id="zbg"></div>
+        <div class="row" style="margin-top:10px"><label>Any colour</label><input type="color" id="zbgc" value="#2fd651"><label class="btn" style="margin-left:auto;cursor:pointer">Your picture<input type="file" id="zbgf" accept="image/*" hidden></label></div></div>
         <h3>Color</h3>
         <div class="sws" id="zsws"></div>
         <div class="row" style="margin-top:10px"><label>Custom</label><input type="color" id="zcol" value="#2fd651"></div>
@@ -795,13 +797,25 @@ const Menu=(()=>{const SETS={},G={outfit:'tee',color:'#2fd651',ink:'auto',slot:1
       else{const fx=(FU?1-c.u[p]/4095:c.u[p]/4095)*m,fy=(1-c.v[p]/4095)*m,x0=fx|0,y0=fy|0,x1=Math.min(m,x0+1),y1=Math.min(m,y0+1),ax=fx-x0,ay=fy-y0,q00=(y0*TS+x0)*3,q10=(y0*TS+x1)*3,q01=(y1*TS+x0)*3,q11=(y1*TS+x1)*3;
         for(let k=0;k<3;k++)A[k]=(tex[q00+k]*(1-ax)+tex[q10+k]*ax)*(1-ay)+(tex[q01+k]*(1-ax)+tex[q11+k]*ax)*ay}
       for(let k=0;k<3;k++){const wf=LUT[hiW?w[j+k]:b[j+k]],bf=LUT[hiW?b[j+k]:w[j+k]];d[j+k]=inv(bf+(wf-bf)*A[k])}}return o}
-  function paint(x,i){x.clearRect(0,0,M.W,M.H);x.drawImage(W[i],0,0);const P=crops[i].pants;
+  /* Studio: Blender outfits come with a clear background, so Zeke can stand anywhere: the skate park, a colour sweep, or your own picture */
+  const STUDIOS=[['park','Skate park'],['#2fd651','Green'],['#f4f4f0','White'],['#141418','Black'],['#ef4650','Red'],['#f2c20f','Yellow'],['#7fc4ea','Sky'],['#e16898','Pink'],['#5f3a9a','Purple'],['sunset','Sunset']],BGC={};let parkImg=null,sc2=null;
+  function bgCanvas(k){if(BGC[k])return BGC[k];const c=document.createElement('canvas');c.width=1000;c.height=563;const x=c.getContext('2d'),hz=368;
+    if(k==='pic'&&G.bgImg){const im=G.bgImg,r=Math.max(1000/im.width,563/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(1000-w)/2,(563-h)/2,w,h);return c}
+    if(k==='park'){if(parkImg&&parkImg.complete&&parkImg.naturalWidth){x.drawImage(parkImg,0,0);return BGC[k]=c}if(!parkImg){parkImg=new Image();parkImg.onload=()=>{delete BGC.park;G.dirty=true};parkImg.src='game/studio/park.webp'}return c}
+    let top,bot,bot0;if(k==='sunset'){bot0='rgba(58,36,64,0)';top=x.createLinearGradient(0,0,0,hz);top.addColorStop(0,'#2b1b5a');top.addColorStop(.55,'#d8456b');top.addColorStop(1,'#ffb347');bot='#3a2440'}
+    else{const C=lin(k),mk=f=>'rgb('+C.map(v=>inv(v*f)).join(',')+')';top=x.createRadialGradient(500,250,60,500,250,720);top.addColorStop(0,mk(1.12));top.addColorStop(1,mk(.62));bot=mk(.8);bot0=bot.replace('rgb(','rgba(').replace(')',',0)')}
+    x.fillStyle=top;x.fillRect(0,0,1000,563);const g=x.createLinearGradient(0,hz-26,0,563);g.addColorStop(0,bot0);g.addColorStop(.12,bot);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,hz-26,1000,563-hz+26);
+    const v=x.createRadialGradient(500,300,260,500,300,700);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=v;x.fillRect(0,0,1000,563);return BGC[k]=c}
+  function setBg(k,img){if(img){G.bgImg=img;G.bg='pic'}else G.bg=k;G.dirty=true;ui()}
+  function paint(x,i){x.clearRect(0,0,M.W,M.H);if(M.studio)x.drawImage(bgCanvas(G.bg||'park'),0,0);x.drawImage(W[i],0,0);const P=crops[i].pants;
     if(G.pants&&P&&P.list.length){const id=x.getImageData(P.x,P.y,P.w,P.h),d=id.data,C=lin(G.pants);for(const q of P.list){const j=q*4,l=(.2126*LUT[d[j]]+.7152*LUT[d[j+1]]+.0722*LUT[d[j+2]])/(M.jl||.034),s2=Math.min(2.2,Math.max(.25,l));
         for(let k=0;k<3;k++)d[j+k]=inv((C[k]*.72+.02)*s2)}x.putImageData(id,P.x,P.y)}
-    x.putImageData(crop(i),M.x,M.y)}
+    if(M.studio){const o=crop(i),b=crops[i].b,q=new ImageData(new Uint8ClampedArray(o.data),M.w,M.h),d=q.data;for(let k=3;k<d.length;k+=4)d[k]=b[k];
+      if(!sc2){sc2=document.createElement('canvas')}if(sc2.width!==M.w||sc2.height!==M.h){sc2.width=M.w;sc2.height=M.h}sc2.getContext('2d').putImageData(q,0,0);x.drawImage(sc2,M.x,M.y)}
+    else x.putImageData(crop(i),M.x,M.y)}
   function loop(t){if(!G.on)return;raf=requestAnimationFrame(loop);if(!G.ready)return;if(t-last<33&&!G.dirty)return;if(t-last>=33){last=t;if(G.play)G.f=(G.f+1)%M.n}G.dirty=false;paint(cv().getContext('2d'),G.f)}
   function ui(){document.querySelectorAll('#zsws .sw').forEach(e=>e.classList.toggle('on',e.dataset.c===G.color));$('zcol').value=G.color;document.querySelectorAll('#zink span').forEach(e=>e.classList.toggle('on',e.dataset.k===G.ink));$('zinkRow').hidden=G.ink!=='pick';
-    document.querySelectorAll('#zslot .chip').forEach(e=>e.classList.toggle('on',+e.dataset.s===G.slot));document.querySelectorAll('#zoutfit span').forEach(e=>e.classList.toggle('on',e.dataset.o===G.outfit));document.body.dataset.outfit=G.outfit;
+    document.querySelectorAll('#zslot .chip').forEach(e=>e.classList.toggle('on',+e.dataset.s===G.slot));document.querySelectorAll('#zoutfit span').forEach(e=>e.classList.toggle('on',e.dataset.o===G.outfit));document.body.dataset.outfit=G.outfit;document.querySelectorAll('#zbg .chip').forEach(e=>e.classList.toggle('on',e.dataset.bg===(G.bg||'park')));
     const ZP0=[['none','None'],['stripes','Stripes'],['pin','Pinstripe'],['plaid','Plaid'],['check','Checker'],['dots','Dots'],['camo','Camo'],['tiedye','Tie-dye'],['uv:tiedye','Zeke tie-dye'],['uv:daisies','Zeke daisies'],['img','SKAPA S']],ZP=ZP0.filter(([k])=>!k.startsWith('uv:')||G.outfit==='tee'||G.outfit==='tee-blender');
     $('zpat').innerHTML=ZP.map(([k,n])=>`<span class="chip ${G.pat.type===k?'on':''}" data-zp="${k}">${n}</span>`).join('');$('zpatBox').hidden=G.pat.type==='none'||G.pat.type.startsWith('uv:');$('zpc2').closest('.row').hidden=G.pat.type==='img';$('zpc2').value=G.pat.c2;$('zpsize').value=G.pat.scale;
     document.querySelectorAll('#zlogo span').forEach(e=>e.classList.toggle('on',e.dataset.l===G.logo));$('zorig').hidden=G.logo!=='orig';$('zart').hidden=G.logo!=='art';
@@ -817,8 +831,11 @@ const Menu=(()=>{const SETS={},G={outfit:'tee',color:'#2fd651',ink:'auto',slot:1
       const d=new Date(),p2=v=>String(v).padStart(2,'0');await download(await z.generateAsync({type:'blob',compression:'STORE'}),`SKAPA-to-game-menu-${G.outfit}${G.slot}-${G.color.slice(1)}-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.zip`);
       toast('Menu shirt ready · now open "Send to Unity" on your Desktop')}catch(e){toast('Could not build the menu shirt: '+(e&&e.message||e))}btn.disabled=false;btn.textContent=old}
   async function outfit(o){if(o===G.outfit)return;G.outfit=o;if(o!=='tee'&&G.logo==='orig'){G.logo='art';if(!G.art)G.art='brand/b17-skapa-tag.png'}if(o!=='tee'&&o!=='tee-blender'&&G.pat.type.startsWith('uv:'))G.pat.type='none';texKey='';await load();ui()}
-  return{G,open,close,ui,send,prep,paint,outfit,get M(){return M},get crops(){return crops}}})();
-$('zoutfit').onclick=e=>{const o=e.target.dataset.o;if(o)Menu.outfit(o)};
+  return{G,open,close,ui,send,prep,paint,outfit,setBg,STUDIOS,get M(){return M},get crops(){return crops}}})();
+$('zoutfit').onclick=e=>{const o=e.target.dataset.o;if(o)Menu.outfit(o)}
+$('zbg').innerHTML=Menu.STUDIOS.map(([k,n])=>`<span class="chip" data-bg="${k}">${n}</span>`).join('');
+$('zbg').onclick=e=>{const k=e.target.dataset.bg;if(k)Menu.setBg(k)};$('zbgc').oninput=e=>Menu.setBg(e.target.value);
+$('zbgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>Menu.setBg(null,im);im.src=URL.createObjectURL(f)};
 $('zsws').innerHTML=COLORS.map(([n,c])=>`<span class="sw" title="${n}" data-c="${c}" style="background:${c}"></span>`).join('');
 $('zsws').onclick=e=>{const c=e.target.dataset.c;if(c){Menu.G.color=c;Menu.ui()}};$('zcol').oninput=e=>{Menu.G.color=e.target.value;Menu.ui()};
 $('zink').onclick=e=>{const k=e.target.dataset.k;if(k){Menu.G.ink=k;Menu.ui()}};$('zinkCol').oninput=()=>Menu.ui();
