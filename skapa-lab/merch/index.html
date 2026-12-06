@@ -766,9 +766,10 @@ const Menu=(()=>{const SETS={},G={outfit:'tee',color:'#2fd651',ink:'auto',slot:1
               if(cnt){for(let k=0;k<3;k++){w2[q*4+k]=sw[k]/cnt;b2[q*4+k]=sb[k]/cnt}H2[q]=0}else left++}H=H2;if(!left)break}
           c.w2=w2;c.b2=b2}
         // jeans: dark blue pixels connected to the bottom of the shirt
+        const JR=M.jeans||100,JD=M.jd==null?7:M.jd,JG=M.jg||0;
         fx.clearRect(0,0,M.W,M.H);fx.drawImage(W[i],0,0);const px0=Math.max(0,M.x+bx0-14),px1=Math.min(M.W,M.x+bx1+14),py0=Math.max(0,M.y+ymax-70),py1=Math.min(M.H,M.y+ymax+126),pw=px1-px0,ph=py1-py0;
         if(n&&pw>0&&ph>0){const d=fx.getImageData(px0,py0,pw,ph).data,ok=new Uint8Array(pw*ph),seen=new Uint8Array(pw*ph),st=[];
-          for(let k=0,j=0;k<pw*ph;k++,j+=4)ok[k]=d[j+3]>200&&d[j]<100&&d[j+1]<110&&d[j+2]<135&&d[j+2]>d[j]+7&&d[j+2]>=d[j+1]?1:0;
+          for(let k=0,j=0;k<pw*ph;k++,j+=4)ok[k]=d[j+3]>200&&d[j]<JR&&d[j+1]<JR+10&&d[j+2]<JR+35&&d[j+2]>d[j]+JD&&d[j+2]>=d[j+1]-JG?1:0;
           for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(!b[(y*M.w+x)*4+3])continue;const X=M.x+x-px0,Y=M.y+y-py0;if(X<0||Y<0||X>=pw||Y>=ph)continue;for(const [dx,dy] of [[0,1],[0,2],[0,3],[-1,1],[1,1]]){const q=(Y+dy)*pw+X+dx;if(Y+dy<ph&&X+dx>=0&&X+dx<pw&&ok[q]&&!seen[q]){seen[q]=1;st.push(q)}}}
           const list=[];while(st.length){const q=st.pop();list.push(q);const X=q%pw,Y=(q-X)/pw;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=X+dx,yy=Y+dy;if(xx<0||yy<0||xx>=pw||yy>=ph)continue;const r=yy*pw+xx;if(ok[r]&&!seen[r]){seen[r]=1;st.push(r)}}}
           c.pants={x:px0,y:py0,w:pw,h:ph,list:Int32Array.from(list)}}
@@ -794,7 +795,7 @@ const Menu=(()=>{const SETS={},G={outfit:'tee',color:'#2fd651',ink:'auto',slot:1
         for(let k=0;k<3;k++)A[k]=(tex[q00+k]*(1-ax)+tex[q10+k]*ax)*(1-ay)+(tex[q01+k]*(1-ax)+tex[q11+k]*ax)*ay}
       for(let k=0;k<3;k++){const wf=LUT[hiW?w[j+k]:b[j+k]],bf=LUT[hiW?b[j+k]:w[j+k]];d[j+k]=inv(bf+(wf-bf)*A[k])}}return o}
   function paint(x,i){x.clearRect(0,0,M.W,M.H);x.drawImage(W[i],0,0);const P=crops[i].pants;
-    if(G.pants&&P&&P.list.length){const id=x.getImageData(P.x,P.y,P.w,P.h),d=id.data,C=lin(G.pants);for(const q of P.list){const j=q*4,l=(.2126*LUT[d[j]]+.7152*LUT[d[j+1]]+.0722*LUT[d[j+2]])/.034,s2=Math.min(2.2,Math.max(.25,l));
+    if(G.pants&&P&&P.list.length){const id=x.getImageData(P.x,P.y,P.w,P.h),d=id.data,C=lin(G.pants);for(const q of P.list){const j=q*4,l=(.2126*LUT[d[j]]+.7152*LUT[d[j+1]]+.0722*LUT[d[j+2]])/(M.jl||.034),s2=Math.min(2.2,Math.max(.25,l));
         for(let k=0;k<3;k++)d[j+k]=inv((C[k]*.72+.02)*s2)}x.putImageData(id,P.x,P.y)}
     x.putImageData(crop(i),M.x,M.y)}
   function loop(t){if(!G.on)return;raf=requestAnimationFrame(loop);if(!G.ready)return;if(t-last<33&&!G.dirty)return;if(t-last>=33){last=t;if(G.play)G.f=(G.f+1)%M.n}G.dirty=false;paint(cv().getContext('2d'),G.f)}
