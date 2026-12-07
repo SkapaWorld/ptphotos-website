@@ -364,7 +364,7 @@
         <h3>Characters</h3><button class="small" id="lvAddChar" title="Adds the sprite you picked in the Characters tab, in its current outfit">＋ Add picked character</button><div class="muted" style="font-size:11px;margin:4px 0 10px">Pick a pose and outfit in Characters, then add it here.</div><h3>Pieces <span class="muted" style="font-size:11px;text-transform:none;letter-spacing:0">· tap to add</span></h3><div class="pcs" id="lvPieces"></div>
       </aside>
       <section>
-        <div class="scene" id="sceneBox"><canvas id="sceneCv"></canvas></div>
+        <div class="stagewrap"><div class="zoomctl" role="group" aria-label="Zoom the scene"><button type="button" id="lvZOut" title="Zoom out (pinch or ctrl + scroll)" aria-label="Zoom out">−</button><span id="lvZLbl">Fit</span><button type="button" id="lvZIn" title="Zoom in (pinch or ctrl + scroll)" aria-label="Zoom in">+</button></div><div class="scene" id="sceneBox"><canvas id="sceneCv"></canvas></div></div>
         <div class="spots" id="lvSpots" hidden></div>
         <div class="lvctl">
           <span class="lvnav"><button class="small" id="lvLeft" title="Hold to move left (← key)">◂</button><button class="small" id="lvDir" title="Which way it scrolls">Scroll ▸</button><button class="small" id="lvRight" title="Hold to move right (→ key)">▸</button></span><label><input type="checkbox" id="lvPlay" checked> Scroll</label>
@@ -1280,7 +1280,20 @@ const Levels=(()=>{
   $('lvRun').onclick=()=>startRun();
   /* key spots: jump straight to a place in the level, optionally as a tight close-up scene */
   /* true pixels: show the scene at a whole-number scale so nothing is squeezed or smeared */
-  function setPx(z){const box=$('sceneBox'),cv=$('sceneCv');z=+z||0;box.classList.toggle('px',!!z);cv.style.width=z?cv.width*z+'px':'';cv.style.height=z?cv.height*z+'px':'';try{localStorage.setItem('skapaLvPx',z)}catch(e){}}
+  function setPx(z){const box=$('sceneBox'),cv=$('sceneCv');z=+z||0;box.classList.toggle('px',!!z);cv.style.width=z?cv.width*z+'px':'';cv.style.height=z?cv.height*z+'px':'';L.px=z;
+    $('lvPx').value=String(z);$('lvZLbl').textContent=z?z+'×':'Fit';try{localStorage.setItem('skapaLvPx',z)}catch(e){}}
+  /* zoom the map in place: buttons, trackpad pinch or ctrl + scroll, two-finger pinch on touch. The point under the cursor stays put */
+  const ZS=[0,1,2,3,4,6];
+  function zoomBy(dir,cx,cy){const box=$('sceneBox'),cv=$('sceneCv'),cur=L.px||0;let i=ZS.indexOf(cur);if(i<0)i=0;const ni=Math.max(0,Math.min(ZS.length-1,i+dir));if(ni===i)return;
+    const br=box.getBoundingClientRect(),r=cv.getBoundingClientRect();if(cx==null){cx=br.left+br.width/2;cy=br.top+br.height/2}
+    const fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height;setPx(ZS[ni]);
+    if(ZS[ni]){const nr=cv.getBoundingClientRect();box.scrollLeft=fx*nr.width-(cx-br.left);box.scrollTop=fy*nr.height-(cy-br.top)}}
+  $('lvZIn').onclick=()=>zoomBy(1);$('lvZOut').onclick=()=>zoomBy(-1);
+  {let acc=0;$('sceneBox').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>30){zoomBy(acc<0?1:-1,e.clientX,e.clientY);acc=0}},{passive:false})}
+  {const tp=new Map();let d0=0;const box=$('sceneBox');
+    box.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;tp.set(e.pointerId,[e.clientX,e.clientY]);if(tp.size===2){const[a,b]=[...tp.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}},true);
+    box.addEventListener('pointermove',e=>{if(!tp.has(e.pointerId))return;tp.set(e.pointerId,[e.clientX,e.clientY]);if(tp.size===2&&d0){const[a,b]=[...tp.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d/d0>1.35||d/d0<.74){zoomBy(d>d0?1:-1,(a[0]+b[0])/2,(a[1]+b[1])/2);d0=d}}},true);
+    const end=e=>{tp.delete(e.pointerId);if(tp.size<2)d0=0};box.addEventListener('pointerup',end,true);box.addEventListener('pointercancel',end,true)}
   $('lvPx').addEventListener('change',e=>setPx(e.target.value));
   try{const z=localStorage.getItem('skapaLvPx');if(z&&+z){$('lvPx').value=z;setTimeout(()=>setPx(z),0)}}catch(e){}
   function setZoom(z,fy){const cv=$('sceneCv');if(!z||z<=1){cv.style.transform='';cv.style.transformOrigin='';L.zoom=0}else{cv.style.transformOrigin='50% '+(fy*100)+'%';cv.style.transform='scale('+z+')';L.zoom=z}
@@ -1307,8 +1320,8 @@ const Levels=(()=>{
   let drag=null,pan=null;const cv=$('sceneCv');
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
   cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if((piece(p)||{}).auto)continue;if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
-    L.sel=hit;renderSel();if(hit>=0){drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}else{pan={x0:x,cam0:L.cam,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}draw()};
-  cv.onpointermove=e=>{const[x,y]=pt(e);if(pan){if(Math.abs(x-pan.x0)>3)pan.moved=true;if(pan.moved){L.cam=pan.cam0-(x-pan.x0)/(street().speed||1);cv.style.cursor='grabbing';draw()}return}if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
+    L.sel=hit;renderSel();if(hit>=0){drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}else{pan={x0:x,cam0:L.cam,moved:false,cy0:e.clientY,st0:$('sceneBox').scrollTop};try{cv.setPointerCapture(e.pointerId)}catch(_){}}draw()};
+  cv.onpointermove=e=>{const[x,y]=pt(e);if(pan){if(Math.abs(x-pan.x0)>3)pan.moved=true;if(pan.moved){L.cam=pan.cam0-(x-pan.x0)/(street().speed||1);if(L.px)$('sceneBox').scrollTop=pan.st0-(e.clientY-pan.cy0);cv.style.cursor='grabbing';draw()}return}if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
     const p=st().placed[drag.i];p.x+=(x-drag.dx)-p._sx;p.y=Math.round(y-drag.dy);drag.moved=true;draw()};
   cv.onpointerup=()=>{if(drag&&drag.moved)save();drag=null;
     if(pan){if(!pan.moved){const cb=$('lvPlay');cb.checked=!cb.checked;const ps=document.getElementById('pkScroll');if(ps){ps.classList.toggle('on',cb.checked);ps.textContent=cb.checked?'Scrolling':'Paused'}toast(cb.checked?'Scrolling':'Paused · drag to move')}pan=null;cv.style.cursor=''}};
@@ -1870,7 +1883,10 @@ window.Draw=(()=>{
   @media(min-width:701px){nav.tabs button .n{display:none}header{gap:12px}#fsBtn span{display:none}}
   #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
   #sceneCv{touch-action:pan-y;cursor:pointer}
-  .scene.px{overflow:auto}.scene.px canvas{max-width:none}
+  .scene.px{overflow:auto;max-height:78vh;overscroll-behavior:contain}.scene.px canvas{max-width:none}
+  .stagewrap{position:relative}.zoomctl{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;align-items:center;gap:2px;background:rgba(10,10,14,.82);border:1px solid var(--line);border-radius:10px;padding:3px;font:600 12px/1 system-ui,sans-serif;color:#eee}
+  .zoomctl button{width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:inherit;font:600 18px/1 system-ui,sans-serif;cursor:pointer;padding:0;min-height:0}.zoomctl button:hover{background:#26262b}.zoomctl button:focus-visible{outline:2px solid var(--accent)}
+  .zoomctl span{min-width:30px;text-align:center}
   .pc .pcf{display:block;height:44px;max-width:88%;background-repeat:no-repeat;background-position:0 0;image-rendering:pixelated}
   .ledbox{display:inline-flex;align-items:center;gap:6px;margin-right:8px;font-size:12px}.ledbox input[type=text]{width:210px;font:12px var(--mono);text-transform:uppercase}.ledbox input[type=color]{width:28px;height:24px;padding:0;border:0;background:none}
   .spots{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.spots .lbl{font:11px var(--mono);color:var(--dim);margin-right:2px}.spots button.on{border-color:var(--accent);color:var(--accent)}
