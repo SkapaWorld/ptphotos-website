@@ -1173,7 +1173,7 @@ const Levels=(()=>{
       for(let i=0;i<5;i++){const h=((i*2654435761)^(fr*40503))>>>0;if(h%3===0)continue;c.fillStyle=cols[(h>>4)%cols.length];c.fillRect(Math.round((h>>3)%W),0,8+(h>>12)%40,H)}}
     /* 3 · back over the Strip at night: the SKAPA plane climbs out across the sky */
     if(t>=5.2&&t<10.6){black(1-(t-5.2)/.5);const pl=fimg('levels/las-vegas/plane/skapa-plane.png');
-      if(pl){const fw=pl.width/4,q=Math.min(1,Math.max(0,(t-5.4)/4.6)),x=Math.round(-fw-6+(W+fw+12)*q),y=Math.round(H*.42-H*.3*q),f=Math.floor(t*8)%4;
+      if(pl){const fw=pl.width/8,q=Math.min(1,Math.max(0,(t-5.4)/4.6)),x=Math.round(-fw-6+(W+fw+12)*q),y=Math.round(H*.42-H*.3*q),f=Math.floor(t*8)%8;
         c.drawImage(pl,f*fw,0,fw,pl.height,x,y,fw,pl.height)}
       if(t>9.8)black((t-9.8)/.8)}
     /* 4 · next morning */
