@@ -174,43 +174,53 @@
   "file": "brand/b45-skapa-symbol-two-tone.png"
  },
  {
-  "name": "Zia \u00b7 OG angel",
+  "name": "Zia · OG angel",
   "group": "SKAPA characters",
   "file": "brand/zeke-og.png"
  },
  {
-  "name": "Zeke \u00b7 Camo",
+  "name": "Zeke · Camo",
   "group": "SKAPA characters",
   "file": "brand/zeke-camo.png"
  },
  {
-  "name": "Zeke \u00b7 Blue purple hoodie",
+  "name": "Zeke · Blue purple hoodie",
   "group": "SKAPA characters",
   "file": "brand/zeke-blue-purple-hoodie.png"
  },
  {
-  "name": "Zeke \u00b7 Gold shirt",
+  "name": "Zeke · Gold shirt",
   "group": "SKAPA characters",
   "file": "brand/zeke-gold-shirt.png"
  },
  {
-  "name": "Zeke \u00b7 Red white stripe",
+  "name": "Zeke · Red white stripe",
   "group": "SKAPA characters",
   "file": "brand/zeke-red-white-stripe.png"
  },
  {
-  "name": "Zeke \u00b7 Freddy",
+  "name": "Zeke · Freddy",
   "group": "SKAPA characters",
   "file": "brand/zeke-freddy.png"
  },
  {
-  "name": "Zeke \u00b7 Purple chain wallet",
+  "name": "Zeke · Purple chain wallet",
   "group": "SKAPA characters",
   "file": "brand/zeke-purple-chain-wallet.png"
  },
  {
-  "name": "Zeke \u00b7 Orange camo",
+  "name": "Zeke · Orange camo",
   "group": "SKAPA characters",
   "file": "brand/zeke-orange-camo.png"
+ },
+ {
+  "name": "SKAPA snowflake",
+  "group": "Logos",
+  "file": "brand/b46-skapa-snowflake.png"
+ },
+ {
+  "name": "SKAPA snowflake · white",
+  "group": "Logos",
+  "file": "brand/b47-skapa-snowflake-white.png"
  }
 ]
