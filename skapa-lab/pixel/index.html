@@ -1714,7 +1714,7 @@ window.Draw=(()=>{
   #pocket .sws span.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
   #pocket .note{color:var(--dim);font-size:13px;line-height:1.45;margin:8px 0}
   #pocket input[type=text]{font:500 16px var(--sans);color:var(--text);background:#0b0b0c;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;flex:1;min-width:0}
-  #pocket .scene{margin-bottom:10px}
+  #pocket .scene{margin-bottom:10px;position:relative}#pkOver{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
   #pocket .save{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 <div id="pocket">
@@ -1736,6 +1736,7 @@ window.Draw=(()=>{
     <div class="pkrow"><label class="pkbtn go" style="flex:1">Add a photo or drawing<input type="file" id="pkArtFile" accept="image/*" hidden></label><button id="pkArtClear">Clear</button></div>
     <div class="pkrow" style="margin-top:8px"><input type="text" id="pkArtText" placeholder="or write a tag, e.g. SKAPA" maxlength="24"><input type="color" id="pkArtCol" value="#ff4d3d" style="width:46px;height:46px;border:0;background:none;padding:0"><button id="pkArtTextGo">Put</button></div>
     <div class="note" id="pkWallNote"></div>
+    <h4>Character in the picture</h4><div class="pkscroll" id="pkChar"><span class="pkchip" data-ch="on"></span><span class="pkchip" data-ch="big">Bigger</span><span class="pkchip" data-ch="small">Smaller</span><span class="pkchip" data-ch="flip">Flip</span></div><div class="note">Drag the character to place it. Change the pose and colours in “Dress a character”.</div>
     <h4>Time of day</h4><div class="pkscroll" id="pkLook"></div>
     <div class="pkrow" style="margin-top:10px"><span class="pkchip on" id="pkScroll">Scrolling</span></div>
     <div class="save"><button class="go" id="pkSaveScene">Save picture</button><button id="pkWallReset">Start over</button></div>
@@ -1768,7 +1769,7 @@ window.Draw=(()=>{
   function frameCanvas(){const sh=cur(),o=outfit(sh.scope),key=sh.id+JSON.stringify([o.swaps,o.board||0,o.fx||0]);
     if(key!==P.key){P.key=key;const t=document.createElement('canvas');t.width=sh.w;t.height=sh.h;t.getContext('2d').putImageData(recolor(sh,o.swaps,o.board,o.fx),0,0);P.img=t}
     return P.img}
-  let last=0;function tick(t){requestAnimationFrame(tick);if(!document.body.classList.contains('pocket')||P.tab!=='dress')return;const sh=cur();if(!sh||t-last<100)return;last=t;
+  let last=0;function tick(t){requestAnimationFrame(tick);if(!document.body.classList.contains('pocket'))return;const sh=cur();if(!sh||t-last<100)return;last=t;if(P.tab!=='dress'){drawChar();return}
     const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f),cv=q('pkCv'),st=q('pkStage'),z=Math.max(1,Math.floor(Math.min((st.clientWidth-110)/fw,(st.clientHeight-40)/sh.h)));
     if(cv.width!==fw||cv.height!==sh.h){cv.width=fw;cv.height=sh.h}cv.style.width=fw*z+'px';cv.style.height=sh.h*z+'px';
     const x=cv.getContext('2d');x.clearRect(0,0,fw,sh.h);x.drawImage(frameCanvas(),(P.frame++%f)*fw,0,fw,sh.h,0,0,fw,sh.h)}
@@ -1794,6 +1795,25 @@ window.Draw=(()=>{
   /* swipe on the stage to change pose */
   let sx=null;q('pkStage').addEventListener('pointerdown',e=>{sx=e.clientX});q('pkStage').addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40&&!e.target.closest('button'))setPose(P.i+(e.clientX<sx?1:-1));sx=null});
 
+  /* ----- the dressed character standing in the wall scene (an overlay canvas, so the level engine is untouched) ----- */
+  let CH={};try{CH=JSON.parse(localStorage.getItem('skapaLab.pocketChar')||'{}')}catch(e){}
+  const chSave=()=>{try{localStorage.setItem('skapaLab.pocketChar',JSON.stringify(CH))}catch(e){}};
+  const ch=()=>{const a=A();if(!a.L.cur)return null;const id=a.L.cur.id;return CH[id]||(CH[id]={on:true,x:Math.round(a.L.cur.w*.3),y:Math.round(a.L.cur.h*.9),s:1,flip:false})};
+  function over(){let o=q('pkOver');if(!o){o=document.createElement('canvas');o.id='pkOver'}if(o.parentNode!==q('sceneBox'))q('sceneBox').appendChild(o);return o}
+  function charBox(){const c=ch(),sh=cur();if(!c||!sh)return null;const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f),w=fw*c.s,h=sh.h*c.s;return{x:Math.round(c.x-w/2),y:Math.round(c.y-h),w,h,fw,f}}
+  function paintChar(x,frame){const c=ch(),b=charBox(),sh=cur(),a=A();if(!c||!c.on||!b)return;const g=a.GRADES[a.L.grade]||{};x.save();x.imageSmoothingEnabled=false;x.filter=g.f||'none';
+    if(c.flip){x.translate(b.x+b.w,b.y);x.scale(-1,1);x.drawImage(frameCanvas(),(frame%b.f)*b.fw,0,b.fw,sh.h,0,0,b.w,b.h)}else x.drawImage(frameCanvas(),(frame%b.f)*b.fw,0,b.fw,sh.h,b.x,b.y,b.w,b.h);x.restore()}
+  function drawChar(){const a=A();if(!a.L.cur||P.tab!=='wall')return;const sc=q('sceneCv'),o=over();if(o.width!==sc.width||o.height!==sc.height){o.width=sc.width;o.height=sc.height}
+    const x=o.getContext('2d');x.clearRect(0,0,o.width,o.height);paintChar(x,P.frame++)}
+  function renderChar(){const c=ch();if(!c)return;const el=q('pkChar').querySelector('[data-ch=on]'),sh=cur();el.classList.toggle('on',c.on);el.textContent=(c.on?'✓ ':'')+(sh?sh.scope:'Character')+' in the picture'}
+  q('pkChar').onclick=e=>{const k=e.target.dataset.ch,c=ch();if(!k||!c)return;if(k==='on')c.on=!c.on;else if(k==='big')c.s=Math.min(4,c.s+.5);else if(k==='small')c.s=Math.max(.5,c.s-.5);else c.flip=!c.flip;if(k!=='on')c.on=true;chSave();renderChar()};
+  /* drag the character; anything else falls through to the level (moving the art) */
+  let cd=null;const spt=e=>{const sc=q('sceneCv'),r=sc.getBoundingClientRect();return[(e.clientX-r.left)*sc.width/r.width,(e.clientY-r.top)*sc.height/r.height]};
+  q('sceneBox').addEventListener('pointerdown',e=>{if(!document.body.classList.contains('pocket')||P.tab!=='wall')return;const c=ch(),b=charBox();if(!c||!c.on||!b)return;const[x,y]=spt(e);
+    if(x>=b.x-4&&x<=b.x+b.w+4&&y>=b.y-4&&y<=b.y+b.h+4){e.stopPropagation();e.preventDefault();cd={dx:x-c.x,dy:y-c.y};try{q('sceneBox').setPointerCapture(e.pointerId)}catch(_){}}},true);
+  q('sceneBox').addEventListener('pointermove',e=>{if(!cd)return;e.stopPropagation();const c=ch(),[x,y]=spt(e),sc=q('sceneCv');c.x=Math.round(Math.max(0,Math.min(sc.width,x-cd.dx)));c.y=Math.round(Math.max(10,Math.min(sc.height+20,y-cd.dy)))},true);
+  for(const ev of ['pointerup','pointercancel'])q('sceneBox').addEventListener(ev,e=>{if(!cd)return;e.stopPropagation();cd=null;chSave()},true);
+
   /* ----- wall ----- */
   const faceIdx=()=>{const a=A(),pl=a.st().placed;let i=pl.findIndex(p=>p.p==='Art spot'&&a.piece(p));if(i<0)i=pl.findIndex(p=>{const pc=a.piece(p);return pc&&pc.face});return i};
   function target(){const a=A();if(!a.L.cur)return -1;let i=faceIdx();
@@ -1804,7 +1824,7 @@ window.Draw=(()=>{
     q('pkLook').innerHTML=Object.keys(a.GRADES).map(g=>`<span class="pkchip ${g===a.L.grade?'on':''}" data-gr="${g}">${g}</span>`).join('');
     const has=a.L.cur.pieces.some(p=>p.face);q('pkWallNote').textContent=has?'Your art lands on the wall or sign in this place. Drag it in the picture to move it.':'This place has no wall or sign yet. Try Graffiti wall, Train tracks or Las Vegas.';
     for(const id of ['pkArtClear','pkArtTextGo'])q(id).disabled=!has;
-    a.L.sel=-1;a.renderSel()}
+    a.L.sel=-1;a.renderSel();renderChar()}
   async function art(x){const a=A(),i=target();if(i<0){toast('No wall here. Pick another place.');return}a.L.sel=i;await a.setArt(x);a.L.sel=-1;a.renderSel();const pl=a.st().placed[i],ly=a.L.cur.layers,sp=(ly.find(v=>v.speed===1)||ly[ly.length-1]).speed||1;a.L.cam=(pl.x-(a.L.cur.w-(pl._w||0))/2)/sp;const cb=q('lvPlay');if(cb.checked){cb.checked=false;q('pkScroll').classList.remove('on');q('pkScroll').textContent='Paused'}a.draw(performance.now())}
   async function openWall(){const a=A();Levels.open();for(let n=0;n<80&&!document.querySelector('#lvList .on');n++)await new Promise(r=>setTimeout(r,150));
     if(a.L.cur&&!P.wallPicked){P.wallPicked=true;const w=a.L.list.find(l=>/graffiti/i.test(l.name));if(w&&w.id!==a.L.cur.id)await a.pick(w.id)}
@@ -1816,7 +1836,7 @@ window.Draw=(()=>{
     else if(t.id==='pkArtTextGo'){const v=q('pkArtText').value.trim();if(!v){toast('Type a tag first');return}await art({kind:'text',text:v,color:q('pkArtCol').value,bg:'#111111'})}
     else if(t.id==='pkArtClear'){const i=faceIdx();if(i>=0){const pl=a.st().placed[i];pl.art=null;pl.baked=null;a.save();a.draw()}}
     else if(t.id==='pkWallReset'){q('lvReset').click();setTimeout(renderWall,400)}
-    else if(t.id==='pkSaveScene'){a.L.sel=-1;a.draw(performance.now());const cv=q('sceneCv'),z=Math.max(1,Math.round(1920/cv.width)),k=document.createElement('canvas');k.width=cv.width*z;k.height=cv.height*z;const x=k.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(cv,0,0,k.width,k.height);
+    else if(t.id==='pkSaveScene'){a.L.sel=-1;a.draw(performance.now());const cv=q('sceneCv'),z=Math.max(1,Math.round(1920/cv.width)),k=document.createElement('canvas');k.width=cv.width*z;k.height=cv.height*z;const x=k.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(cv,0,0,k.width,k.height);x.scale(z,z);paintChar(x,P.frame);
       k.toBlob(b=>download(b,`${a.L.cur.id}-${a.L.grade.toLowerCase()}.png`),'image/png')}
   });
   q('pkArtFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=new Image();i.onload=()=>{const m=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*m);c.height=Math.round(i.height*m);c.getContext('2d').drawImage(i,0,0,c.width,c.height);art({kind:'upload',canvas:c,bg:'#111111'})};i.onerror=()=>toast('Could not read that picture');i.src=URL.createObjectURL(f)});
@@ -1826,7 +1846,7 @@ window.Draw=(()=>{
     const box=q('sceneBox');
     if(t==='wall'){if(!P.home)P.home={p:box.parentNode,n:box.nextSibling};q('pkSceneSlot').appendChild(box);openWall()}
     else{home();Levels.close();renderDress()}}
-  function home(){if(P.home){P.home.p.insertBefore(q('sceneBox'),P.home.n);P.home=null}}
+  function home(){const o=q('pkOver');if(o)o.remove();if(P.home){P.home.p.insertBefore(q('sceneBox'),P.home.n);P.home=null}}
   function enter(){document.body.classList.add('pocket');if(!S.sheets.length||!S.cur){q('pkPose').textContent='Loading the characters…';setTimeout(enter,300);return}
     if(S.cur&&['Zeke','Zia'].includes(S.cur.scope))P.who=S.cur.scope;poses();const k=P.list.indexOf(S.cur);P.i=k>=0?k:0;if(k<0&&P.list.length)select(cur());tab(P.tab)}
   function leave(){home();document.body.classList.remove('pocket');const on=document.querySelector('#tabs button.on');if(!on||on.dataset.tab!=='levels')Levels.close();else Levels.open();draw()}
@@ -1843,11 +1863,15 @@ window.Draw=(()=>{
   LABS=[['merch','Merch Lab','Clothes on Zeke, send to the game','2Z53rDoY92YLpH4kE9gJgK'],['pixel','Pixel Lab','Sprites, levels, game art','9ezW1V1iktZitpsrGPGj1o'],['reel','Reel Lab','Reels, covers, captions, client pieces','8XWyo15cZofxgZTTdB6GWt']];
   const h=document.querySelector('header');if(!h)return;
   const st=document.createElement('style');st.textContent='#labsBtn{font:600 12px/1 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 11px;cursor:pointer;opacity:.75;white-space:nowrap;text-transform:none;letter-spacing:0;min-height:0}#labsBtn:hover{opacity:1}#labsPop{position:fixed;z-index:2000;background:#17171a;color:#eee;border:1px solid #33333a;border-radius:14px;padding:6px;min-width:230px;box-shadow:0 14px 40px #000a;font:500 14px/1.3 system-ui,sans-serif}#labsPop a{display:block;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none}#labsPop a:hover{background:#26262b}#labsPop a.on{background:#26262b}#labsPop small{display:block;color:#9a9aa3;font-size:12px}';document.head.appendChild(st);
-  const b=document.createElement('button');b.id='labsBtn';b.type='button';b.textContent='Labs ▾';b.title='Switch to another lab';h.appendChild(b);
+  /* on a phone the lab's own name is the switcher (no extra row); on desktop it is a button at the end of the header */
+  const small=matchMedia('(max-width:700px)').matches,name=[...h.querySelectorAll('.ttl,.logo,img')].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().width>0),trig=[];
+  if(small&&name){const v=document.createElement('span');v.textContent=' ▾';v.style.cssText='opacity:.6;font-size:12px;cursor:pointer';if(name.tagName==='IMG')name.after(v);else name.appendChild(v);name.style.cursor='pointer';trig.push(name);if(name.tagName==='IMG')trig.push(v)}
+  else{const b=document.createElement('button');b.id='labsBtn';b.type='button';b.textContent='Labs ▾';b.title='Switch to another lab';h.appendChild(b);trig.push(b)}
+  const pk=document.querySelector('#pocket .pkhead b');if(pk){const v=document.createElement('span');v.textContent=' ▾';v.style.cssText='opacity:.6;font-size:.7em;color:inherit';pk.appendChild(v);pk.style.cursor='pointer';trig.push(pk)}
   let pop=null;const close=()=>{if(pop){pop.remove();pop=null}};
-  b.onclick=e=>{e.stopPropagation();if(pop){close();return}pop=document.createElement('div');pop.id='labsPop';
+  for(const b of trig)b.onclick=e=>{e.stopPropagation();if(pop){close();return}pop=document.createElement('div');pop.id='labsPop';
     pop.innerHTML=LABS.map(([k,n,d,a])=>`<a class="${k===HERE?'on':''}" href="${site?'../'+k+'/':'https://claude.ai/artifact/'+a}" ${site||k===HERE?'':'target="_blank" rel="noopener"'}>${n}${k===HERE?' · you are here':''}<small>${d}</small></a>`).join('');
-    document.body.appendChild(pop);const r=b.getBoundingClientRect();pop.style.top=Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.right-pop.offsetWidth))+'px';
+    document.body.appendChild(pop);const r=b.getBoundingClientRect();pop.style.top=Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,(b.id==='labsBtn'?r.right-pop.offsetWidth:r.left)))+'px';
     pop.onclick=ev=>{const a=ev.target.closest('a');if(a&&a.classList.contains('on')){ev.preventDefault();close()}}};
   document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))close()});
 })();

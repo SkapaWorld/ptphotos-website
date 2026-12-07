@@ -88,7 +88,8 @@
     <section>
       <h2><i>3</i> The job</h2>
       <div class="seg" id="kind"><span data-k="wedding" class="on">White Chapel wedding</span><span data-k="volleyball">Volleyball</span><span data-k="event">Family / event</span><span data-k="skapa">SKAPA</span></div>
-      <div class="row"><label>Names / title</label><input type="text" id="names" placeholder="first names, team or event"></div>
+      <div class="row" id="subRow" hidden><label>Type</label><div class="seg" id="sub" style="flex:1"></div></div>
+      <div class="row"><label id="namesL">Couple</label><input type="text" id="names" placeholder="first names, e.g. Ana &amp; Leo"></div>
       <div class="row"><label>Date</label><input type="text" id="date" placeholder="e.g. December 6, 2026"></div>
       <div class="row" id="pkgRow"><label>Package</label><div class="seg" id="pkg" style="flex:1"><span data-p="Pkg 1" class="on">Pkg 1</span><span data-p="Pkg 2">Pkg 2</span><span data-p="Art District">Art District</span><span data-p="City Site">City Site</span></div></div>
       <div class="row"><label>Place tag</label><input type="text" id="tag" value="@littlewhitechapel" placeholder="@venue, team or partner"></div>
@@ -214,7 +215,7 @@ $('mvR').onclick=()=>{const k=S.sel;if(k>=0&&k<S.order.length-1){[S.order[k+1],S
 $('mkHook').onclick=()=>{const k=S.sel;if(k>0){const [v]=S.order.splice(k,1);S.order.unshift(v);S.sel=0;render()}};
 $('rmSel').onclick=()=>{if(S.sel>=0){S.order.splice(S.sel,1);S.sel=Math.min(S.sel,S.order.length-1);render()}};
 $('kind').onclick=e=>{const k=e.target.dataset.k;if(!k)return;S.kind=k;document.querySelectorAll('#kind span').forEach(s=>s.classList.toggle('on',s.dataset.k===k));
-  $('tag').value=k==='wedding'?'@littlewhitechapel':'';$('handle').value=K().handle||'';$('pkgRow').hidden=k!=='wedding';S.capEdited=false;S.cards={};remember();render()};
+  $('tag').value=k==='wedding'?'@littlewhitechapel':'';$('handle').value=K().handle||'';jobUI();S.capEdited=false;S.cards={};remember();render()};
 for(const id of ['names','tag','handle','date','gal','rev'])$(id).oninput=()=>{if(!S.capEdited)$('caption').value=caption();$('prompt').value=prompt();checks();words();cards();remember()};
 $('caption').oninput=()=>{S.capEdited=true;checks()};$('reCap').onclick=()=>{S.capEdited=false;$('caption').value=caption();checks()};
 $('capStyle').onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.cap=c;S.capEdited=false;document.querySelectorAll('#capStyle span').forEach(x=>x.classList.toggle('on',x.dataset.c===c));$('caption').value=caption();checks();remember()};
@@ -232,13 +233,18 @@ function caption(style=S.cap){const n=who(),tag=$('tag').value.trim(),h=$('handl
     if(style==='short')return `${n||'Just married'}. ${d?d+'. ':''}Las Vegas.\n\n${thanks}Photos by ${h}\n\n${tags}`;
     if(style==='book')return `${n?`${n} said yes to forever`:'They said yes to forever'}${d?` on ${d}`:''}, and we got to be there for every second.\n\n${thanks}Getting married in Las Vegas? We photograph chapel weddings, the Arts District and the Strip. Message us or book at ${web}.\n\nPhotos by ${h}\n\n${tags}`;
     return `${n?`Congratulations ${n}!`:'Congratulations to these two!'} It was an honor to photograph your day.\n\n${thanks}Photos by ${h}\n\nGetting married in Las Vegas? Message us to book your photos.\n\n${tags}`}
-  if(k==='volleyball'){if(style==='short')return `${n||'Game day'}.\n\n${tag?tag+'\n':''}Photos by ${h}\n\n${tags}`;
-    if(style==='book')return `${n||'Game day'}. Every point, every dig, every celebration.\n\n${tag?tag+'\n':''}Want your team's season on camera? Team sets, player portraits and end-of-season galleries. Message us or book at ${web}.\n\nPhotos by ${h}\n\n${tags}`;
-    return `${n||'Game day'}. Every point, every dig.\n\n${tag?`${tag}\n`:''}Photos by ${h}\n\nWant your team's season on camera? Message us.\n\n${tags}`}
+  const t2=tag?tag+'\n':'',by=`Photos by ${h}`;
+  if(k==='volleyball'){const sb=sub(),line={'Match day':`${n||'Game day'}. Every point, every dig, every celebration.`,'Tournament':`${n||'Tournament weekend'}. Long days, big swings, louder benches.`,'Team photo day':`${n||'Team photo day'}. Uniforms on, game faces ready.`,'End of season':`${n||'That is a wrap on the season'}. Thank you for letting us follow it from the first serve to the last.`}[sb];
+    const ask=sb==='End of season'?'End-of-season sets are open: team photo, player portraits and action shots in one gallery.':"Want your team's season on camera? Team sets, player portraits and end-of-season galleries.";
+    if(style==='short')return `${n||kick().charAt(0)+kick().slice(1).toLowerCase()}.${d?' '+d+'.':''}\n\n${t2}${by}\n\n${tags}`;
+    if(style==='book')return `${line}\n\n${t2}${ask} Message us or book at ${web}.\n\n${by}\n\n${tags}`;
+    return `${line}\n\n${t2}${by}\n\nWant your team's season on camera? Message us.\n\n${tags}`}
   if(k==='skapa')return `${n||'SKAPA'}.\n\n${h?h+'\n\n':''}${tags}`;
-  if(style==='short')return `${n||'What a day'}.\n\n${tag?tag+'\n':''}Photos by ${h}\n\n${tags}`;
-  if(style==='book')return `${n||'What a day'}. Thank you for trusting us with it.\n\n${tag?tag+'\n':''}Booking family sessions and events in Las Vegas. Message us or book at ${web}.\n\nPhotos by ${h}\n\n${tags}`;
-  return `${n||'What a day'}.\n\n${tag?`${tag}\n`:''}Photos by ${h}\n\nBooking families and events in Las Vegas. Message us.\n\n${tags}`}
+  {const sb=sub(),line={'Family session':`${n?`The ${n.replace(/^the\s+/i,'')} family`:'This family'}. Real laughs, no stiff poses.`,'Birthday':`${n||'Happy birthday'}. Cake, candles and everyone who showed up.`,'Event':`${n||'What a day'}. Thank you for trusting us with it.`}[sb];
+    const ask=sb==='Family session'?'Booking family sessions in Las Vegas: parks, the Arts District or your own backyard.':'Booking birthdays and events in Las Vegas.';
+    if(style==='short')return `${n||'What a day'}.${d?' '+d+'.':''}\n\n${t2}${by}\n\n${tags}`;
+    if(style==='book')return `${line}\n\n${t2}${ask} Message us or book at ${web}.\n\n${by}\n\n${tags}`;
+    return `${line}\n\n${t2}${by}\n\n${ask.replace(/:.*$/,'.')} Message us.\n\n${tags}`}}
 function words(){const tag=$('tag').value.trim(),h=$('handle').value.trim(),k=S.kind,list=[];
   if(tag)list.push([tag,k==='wedding'?'the chapel: thank and tag them every time':'venue, team or partner']);if(h)list.push([h,'your own account']);
   if(k==='wedding')list.push(['the couple','ask for their handles and tag them in the photo and the caption']);if(k==='volleyball')list.push(['the club and coach','tag the team account; skip player names for minors unless parents said yes']);
@@ -252,10 +258,14 @@ function msgs(){const n=who(),first=n?n.replace(/\s*(&|and)\s*/i,' and '):'',gal
      ['Gallery is ready',`${hi} Your wedding gallery is ready:\n${gal}\n\nYou can download every photo and share the link with family. It was an honor to photograph your day.`],
      ['Review ask (a few days later)',`${hi} I hope you are loving the photos. If you have one minute, a short review helps other couples find us:\n${rev}\n\nThank you, and congratulations again.`],
      ['Anniversary or prints follow-up',`${hi} Thinking of you two. If you would like prints, an album or an anniversary session when you are back in Las Vegas, just reply here.`]]
-   :k==='volleyball'?[['Photos are live (parents)',`Hi parents! Photos from ${n||'the match'} are ready:\n${gal}\n\nYou can download your player's photos from the gallery. If you share them, tag ${h}.`],
+   :k==='volleyball'?[['Photo day reminder (parents, the day before)',`Hi parents! Photo day for ${n||'the team'} is ${$('date').value.trim()||'[day and time]'}.\n\nPlease send your player in full uniform, hair the way they like it for games, and arrive 15 minutes early. Team photo first, then individual portraits.`],
+     ['For the coach (gallery handoff)',`Hi Coach! The gallery from ${n||'the match'} is ready:\n${gal}\n\nFeel free to send it to the parents and use anything for the team page. If you post, tag ${h}.`],
+     ['Photos are live (parents)',`Hi parents! Photos from ${n||'the match'} are ready:\n${gal}\n\nYou can download your player's photos from the gallery. If you share them, tag ${h}.`],
      ['Review ask',`Thank you for having me at ${n||'the games'}. If the photos made you smile, a short review helps a lot:\n${rev}`],
      ['End-of-season offer',`Hi parents! I am putting together end-of-season sets: team photo, player portraits and action shots in one gallery. Reply if you want your player included.`]]
-   :[['Sneak peek',`${hi} Here is a sneak peek while I finish the full set.`],['Gallery is ready',`${hi} Your gallery is ready:\n${gal}\n\nYou can download every photo and share the link.`],['Review ask',`${hi} I hope you love the photos. A short review helps other families find us:\n${rev}\n\nThank you!`]];
+   :[['Before the session (what to wear)',`${hi} Looking forward to ${$('date').value.trim()||'our session'}. A few tips: pick two or three colours that go together instead of matching outfits, skip big logos, and bring a snack and a favourite toy for little ones. See you there.`],
+     ['Sneak peek',`${hi} Here is a sneak peek while I finish the full set.`],['Gallery is ready',`${hi} Your gallery is ready:\n${gal}\n\nYou can download every photo and share the link.`],['Review ask',`${hi} I hope you love the photos. A short review helps other families find us:\n${rev}\n\nThank you!`],
+     ['Next time (holiday or yearly photos)',`${hi} I am opening a few family sessions for the holidays. Past families get first pick of dates. Reply here if you want one.`]];
   $('msgs').innerHTML=M.map(([t,b],i)=>`<div class="msg"><b>${t}</b><textarea data-m="${i}">${b.replace(/</g,'&lt;')}</textarea><div class="row"><button class="small" data-cm="${i}">Copy</button></div></div>`).join('');S.msgs=M}
 function prompt(){const fx=FX[+$('fx').value||0][1],people=S.kind==='skapa'?'the character':'the people';
   return `Image to video, vertical 9:16, about 4 seconds.\n\nStart on the uploaded photo exactly as it is: frame 1 must be this photo with no change.\nThen ${fx}.\nEnd on the same photo again: the last frame must match the first frame, so it cuts back to the real photo with no visible jump.\n\nKeep ${people} exactly as photographed: same faces, same bodies, same clothes, same poses. Do not add, remove or reshape anyone. Photorealistic.\nThe effect happens around them, never on them.\nNo text, no captions, no logos, no watermarks anywhere in the video.\nNo new people, no camera cut, no change of location.`}
@@ -290,6 +300,7 @@ function checks(){const o=S.order.map(i=>S.photos[i]),out=[],add=(cls,t)=>out.pu
   const cap=$('caption').value,tag=$('tag').value.trim();if(S.kind==='wedding')(tag&&cap.includes(tag))?add('',`The caption thanks and tags ${tag}.`):add('bad','The caption does not tag the chapel. Add the thank-you and tag.');
   /no text/i.test($('prompt').value)&&/same faces/i.test($('prompt').value)?add('','The AI prompt keeps people unchanged, bans text, and starts and ends on the real frame.'):add('bad','The AI prompt lost one of its rules (no text, same faces, same first and last frame).');
   add('info',S.kind==='wedding'?'Wedding reel: keep it to this couple only, no non-wedding photos mixed in.':'Not a wedding: keep wedding photos out of this one.');
+  if(S.kind==='volleyball')add('info','Players are minors: no player names in the caption or on cards unless the parents said yes. Team and club names are fine.');
   o.length<5?add('info',`${o.length} photos picked. Six to ten makes a fuller reel.`):o.length>14?add('info',`${o.length} photos picked. Over 14 runs long; the best ten hit harder.`):add('',`${o.length} photos: a good length.`);
   $('checks').innerHTML=out.join('')}
 /* ---------- the kit ---------- */
@@ -307,7 +318,7 @@ $('zipBtn').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (of
     z.file('4 AI hook prompt.txt',$('prompt').value);z.file('5 caption.txt',$('caption').value);
     z.file('6 order and timing.txt',tl.map((t,n)=>`${String(n+1).padStart(2,'0')}  ${t.d}s  ${t.k==='end'?'brand end card':S.photos[S.order[t.k]].name}${n===0?'   <- hook':''}`).join('\n')+`\n\nTotal about ${tl.reduce((a,t)=>a+t.d,0).toFixed(1)} s. Kind: ${S.kind}.`);
     for(const i of S.order)z.file('7 originals/'+S.photos[i].name,S.photos[i].file);
-    for(const cd of CARDS){btn.textContent='Card: '+cd.name+'…';z.file(`${cd.tab==='post'?'8 cover and cards':'9 for the client'}/${cd.name.replace(/[^\w\- ]+/g,'')} ${cd.w}x${cd.h}.jpg`,await blob(cardCanvas(cd,1),.93))}
+    for(const cd of CARDS.filter(c=>!c.only||c.only===S.kind)){btn.textContent='Card: '+cd.name+'…';z.file(`${cd.tab==='post'?'8 cover and cards':'9 for the client'}/${cd.name.replace(/[^\w\- ]+/g,'')} ${cd.w}x${cd.h}.jpg`,await blob(cardCanvas(cd,1),.93))}
     z.file('5 captions - all three styles.txt',['warm','short','book'].map(st=>`--- ${st.toUpperCase()} ---\n${caption(st)}`).join('\n\n\n')+`\n\n\n--- HASHTAG SETS ---\n${HASH[S.kind].map(([n,t])=>n+':\n'+t).join('\n\n')}\n\n--- ALT TEXT ---\n${$('alt').value}`);
     z.file('9 for the client/messages to send.txt',[...document.querySelectorAll('#msgs textarea')].map((t,i)=>`--- ${S.msgs[i][0]} ---\n${t.value}`).join('\n\n\n'));
     z.file('job.txt',`Kind: ${S.kind}\nNames: ${who()}\nDate: ${$('date').value}\n${S.kind==='wedding'?'Package: '+S.pkg+'\n':''}Place tag: ${$('tag').value}\nBrand: ${K().name}\nPhotos in the reel: ${S.order.length}`);
@@ -315,25 +326,34 @@ $('zipBtn').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (of
   btn.disabled=false;btn.textContent=old};
 for(const id of ['beat','hookT','endc'])$(id).onchange=outs;
 /* ---------- cover, story cards and client cards: drawn from the picked photos and the brand kit ---------- */
-const KICK={wedding:'JUST MARRIED',volleyball:'GAME DAY',event:'A DAY TO REMEMBER',skapa:'NEW DROP'};
+const SUBS={volleyball:[['Match day','GAME DAY'],['Tournament','TOURNAMENT'],['Team photo day','PHOTO DAY'],['End of season','SEASON RECAP']],event:[['Family session','FAMILY SESSION'],['Birthday','HAPPY BIRTHDAY'],['Event','A DAY TO REMEMBER']]};
+const NAMEL={wedding:['Couple','first names, e.g. Ana & Leo'],volleyball:['Team / match','team or match, e.g. Thrive 14s vs Vegas Aces'],event:['Family / event','family name or event'],skapa:['Title','drop or post title']};
+const sub=()=>{const l=SUBS[S.kind];if(!l)return'';S.sub=S.sub||{};return S.sub[S.kind]||(S.sub[S.kind]=l[0][0])};
+const kick=()=>{const l=SUBS[S.kind];return l?(l.find(x=>x[0]===sub())||l[0])[1]:S.kind==='wedding'?'JUST MARRIED':'NEW DROP'};
+function jobUI(){const l=SUBS[S.kind];$('subRow').hidden=!l;if(l)$('sub').innerHTML=l.map(([n])=>`<span data-s="${n}" class="${n===sub()?'on':''}">${n}</span>`).join('');
+  $('namesL').textContent=NAMEL[S.kind][0];$('names').placeholder=NAMEL[S.kind][1];$('pkgRow').hidden=S.kind!=='wedding'}
 const place=()=>S.kind==='skapa'?'':'Las Vegas';
 function pf(c,p,x,y,w,h,fy){if(p){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();cover(c,pic(p),x,y,w,h,fy);c.restore()}else{c.fillStyle='#2a2a2f';c.fillRect(x,y,w,h);c.fillStyle='#ffffff55';c.textAlign='center';setF(c,34,600);c.fillText('pick photos first',x+w/2,y+h/2)}}
 const CARDS=[
- {id:'cover',tab:'post',name:'Reel cover',w:1080,h:1920,ph:0,f:()=>({head:who()||KICK[S.kind],sub:[$('date').value.trim(),place()].filter(Boolean).join(' · ')}),
+ {id:'cover',tab:'post',name:'Reel cover',w:1080,h:1920,ph:0,f:()=>({head:who()||kick(),sub:[$('date').value.trim(),place()].filter(Boolean).join(' · ')}),
   draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.5,.98,.86);mark(c,W/2,1562,300,56,'#ffffffcc','center');c.textAlign='center';c.fillStyle='#fff';fit(c,f.head,W-170,150,900,true);c.fillText(f.head,W/2,1400);
    c.fillStyle=k.c.accent;c.fillRect(W/2-60,1445,120,8);setF(c,44,600);c.fillStyle='#ffffffdd';c.fillText(f.sub,W/2,1530)}},
- {id:'story1',tab:'post',name:'Story · announce',w:1080,h:1920,ph:1,f:()=>({kicker:KICK[S.kind],head:who()||'',sub:[$('date').value.trim(),$('tag').value.trim()].filter(Boolean).join(' · ')}),
+ {id:'story1',tab:'post',name:'Story · announce',w:1080,h:1920,ph:1,f:()=>({kicker:kick(),head:who()||'',sub:[$('date').value.trim(),$('tag').value.trim()].filter(Boolean).join(' · ')}),
   draw(c,W,H,f,P){const k=K();c.fillStyle=k.c.bg;c.fillRect(0,0,W,H);pf(c,P(0),70,300,W-140,1080);c.textAlign='center';c.fillStyle=k.c.accent;setF(c,46,800,true);c.fillText(f.kicker,W/2,235);
    c.fillStyle=k.c.text;fit(c,f.head||K().word,W-180,120,900,true);c.fillText(f.head||K().word,W/2,1530);setF(c,40,400);c.fillStyle=alpha(k.c.text,.65);c.fillText(f.sub,W/2,1600);mark(c,W/2,1650,320,60,alpha(k.c.text,.8),'center')}},
  {id:'story2',tab:'post',name:'Story · gallery is live',w:1080,h:1920,ph:2,f:()=>({head:S.kind==='volleyball'?'Photos are live':'Your gallery is live',sub:S.kind==='volleyball'?'Find your player in the gallery':'Every photo, ready to download',cta:'Tap the link'}),
   draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.42,1,.9);mark(c,W/2,1610,320,60,'#ffffffcc','center');c.textAlign='center';c.fillStyle='#fff';fit(c,f.head,W-160,112,900,true);c.fillText(f.head,W/2,1340);
    setF(c,42,400);c.fillStyle='#ffffffd0';c.fillText(f.sub,W/2,1415);pill(c,W/2-230,1470,460,100,f.cta,k.c.accent,onc(k.c.accent))}},
- {id:'carousel',tab:'post',name:'Carousel first slide',w:1080,h:1350,ph:0,f:()=>({head:who()||KICK[S.kind],sub:[$('date').value.trim(),place()].filter(Boolean).join(' · '),swipe:'Swipe for more  →'}),
+ {id:'carousel',tab:'post',name:'Carousel first slide',w:1080,h:1350,ph:0,f:()=>({head:who()||kick(),sub:[$('date').value.trim(),place()].filter(Boolean).join(' · '),swipe:'Swipe for more  →'}),
   draw(c,W,H,f,P){const k=K(),bh=270;pf(c,P(0),0,0,W,H-bh);c.fillStyle=k.c.surface;c.fillRect(0,H-bh,W,bh);c.fillStyle=k.c.accent;c.fillRect(0,H-bh,W,10);c.textAlign='left';c.fillStyle=k.c.text;fit(c,f.head,W-120,88,900,true);c.fillText(f.head,60,H-bh+118);
    setF(c,40,400);c.fillStyle=alpha(k.c.text,.62);c.fillText(f.sub,62,H-bh+174);setF(c,32,600);c.fillText(f.swipe,62,H-44);mark(c,W-60,H-84,260,50,k.c.text,'right')}},
  {id:'booking',tab:'post',name:'Now booking post',w:1080,h:1350,ph:3,f:()=>({kicker:'NOW BOOKING',head:S.kind==='wedding'?'Las Vegas weddings':S.kind==='volleyball'?'Team and season photos':S.kind==='skapa'?'SKAPA':'Family sessions and events',sub:S.kind==='wedding'?'Chapel · Arts District · the Strip':'Las Vegas',cta:K().web?'Book at '+K().web:'Message to book'}),
   draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.38,1,.9);c.save();c.translate(60,110);c.rotate(-.035);rr(c,0,0,400,84,10);c.fillStyle=k.c.accent;c.fill();c.fillStyle=onc(k.c.accent);c.textAlign='center';c.textBaseline='middle';fit(c,f.kicker,350,50,900,true);c.fillText(f.kicker,200,44);c.restore();c.textBaseline='alphabetic';
    c.textAlign='left';c.fillStyle='#fff';fit(c,f.head,W-120,110,900,true);c.fillText(f.head,60,H-290);setF(c,40,400);c.fillStyle='#ffffffd8';c.fillText(f.sub,62,H-225);pill(c,60,H-175,520,92,f.cta,'#ffffff','#111111');mark(c,W-60,H-160,300,60,'#fff','right')}},
+ {id:'notice',tab:'client',only:'volleyball',name:'Photo day notice',w:1080,h:1920,ph:0,f:()=>({kicker:'PHOTO DAY',head:who()||'Team photos',sub:$('date').value.trim()||'Day and time',l1:'Full uniform',l2:'Arrive 15 minutes early',l3:'Team photo first, then portraits'}),
+  draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);c.fillStyle='rgba(0,0,0,.66)';c.fillRect(0,0,W,H);c.textAlign='center';c.fillStyle=k.c.accent;setF(c,54,800,true);c.fillText(f.kicker,W/2,420);
+   c.fillStyle='#fff';fit(c,f.head,W-160,130,900,true);c.fillText(f.head,W/2,600);setF(c,56,600);c.fillStyle='#ffffffe0';c.fillText(f.sub,W/2,700);c.fillStyle=k.c.accent;c.fillRect(W/2-60,760,120,8);
+   setF(c,46,400);c.fillStyle='#fff';[f.l1,f.l2,f.l3].filter(Boolean).forEach((t,i)=>c.fillText(t,W/2,900+i*84));mark(c,W/2,1500,360,70,'#fff','center')}},
  {id:'peek',tab:'client',name:'Sneak peek card',w:1080,h:1350,ph:0,f:()=>({kicker:'SNEAK PEEK',head:who()||'',sub:'Full gallery coming soon'}),
   draw(c,W,H,f,P){const k=K();c.fillStyle=k.c.bg;c.fillRect(0,0,W,H);c.save();c.shadowColor='#0005';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='#fff';c.fillRect(90,150,W-180,960);c.restore();pf(c,P(0),120,180,W-240,810);
    c.textAlign='center';c.fillStyle=k.c.accent;setF(c,36,800,true);c.fillText(f.kicker,W/2,1046);c.fillStyle='#111';setF(c,38,600);c.fillText(f.head,W/2,1094);
@@ -348,11 +368,11 @@ function cardFields(cd){const st=S.cards[cd.id]||{};return Object.assign({},cd.f
 function cardCanvas(cd,scale){const c=document.createElement('canvas');c.width=Math.round(cd.w*scale);c.height=Math.round(cd.h*scale);const x=c.getContext('2d');x.scale(scale,scale);x.imageSmoothingQuality='high';const st=S.cards[cd.id]||{},n=S.order.length,base=st.ph==null?cd.ph:st.ph;
   const P=j=>n?S.photos[S.order[(base+j)%n]]:null;try{cd.draw(x,cd.w,cd.h,cardFields(cd),P)}catch(e){x.fillStyle='#400';x.fillRect(0,0,cd.w,cd.h)}return c}
 let cardRaf=0;function cards(){cancelAnimationFrame(cardRaf);cardRaf=requestAnimationFrame(()=>{for(const [tab,box] of [['post','cardsPost'],['client','cardsClient']]){if(S.tab!==(tab==='post'?'cards':'client'))continue;const el=$(box);el.innerHTML='';
-    for(const cd of CARDS.filter(c=>c.tab===tab)){const d=document.createElement('div');d.className='card'+(S.card===cd.id?' on':'');d.dataset.c=cd.id;d.appendChild(cardCanvas(cd,300/cd.w));const l=document.createElement('div');l.innerHTML=`<span>${cd.name}</span><span>${cd.w}×${cd.h}</span>`;d.appendChild(l);el.appendChild(d)}}
+    for(const cd of CARDS.filter(c=>c.tab===tab&&(!c.only||c.only===S.kind))){const d=document.createElement('div');d.className='card'+(S.card===cd.id?' on':'');d.dataset.c=cd.id;d.appendChild(cardCanvas(cd,300/cd.w));const l=document.createElement('div');l.innerHTML=`<span>${cd.name}</span><span>${cd.w}×${cd.h}</span>`;d.appendChild(l);el.appendChild(d)}}
   editor()})}
 function editor(){for(const [tab,id] of [['post','cardEdit'],['client','cardEdit2']]){const box=$(id),cd=CARDS.find(c=>c.id===S.card&&c.tab===tab);if(!cd||S.tab!==(tab==='post'?'cards':'client')){box.hidden=true;continue}
     const f=cardFields(cd),act=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.cf;
-    if(box.dataset.card!==cd.id||!act){box.dataset.card=cd.id;box.innerHTML=`<div class="big"><div id="${id}Pv"></div><div style="flex:1;min-width:200px"><b>${cd.name}</b>${Object.keys(f).map(k=>`<div class="row"><label>${({head:'Headline',sub:'Line under it',kicker:'Small label',cta:'Button',swipe:'Swipe line',foot:'Bottom line'})[k]||k}</label><input type="text" data-cf="${k}" value="${String(f[k]).replace(/"/g,'&quot;')}"></div>`).join('')}
+    if(box.dataset.card!==cd.id||!act){box.dataset.card=cd.id;box.innerHTML=`<div class="big"><div id="${id}Pv"></div><div style="flex:1;min-width:200px"><b>${cd.name}</b>${Object.keys(f).map(k=>`<div class="row"><label>${({head:'Headline',sub:'Line under it',kicker:'Small label',cta:'Button',swipe:'Swipe line',foot:'Bottom line',l1:'Line 1',l2:'Line 2',l3:'Line 3'})[k]||k}</label><input type="text" data-cf="${k}" value="${String(f[k]).replace(/"/g,'&quot;')}"></div>`).join('')}
       <div class="row"><button class="small" data-ca="prev">◂ Photo</button><button class="small" data-ca="next">Photo ▸</button><button class="small" data-ca="reset">Reset words</button><button class="small go" data-ca="save">Save picture</button></div></div></div>`}
     const pv=$(id+'Pv');pv.innerHTML='';pv.appendChild(cardCanvas(cd,400/cd.w));box.hidden=false}}
 for(const id of ['cardsPost','cardsClient'])$(id).onclick=e=>{const d=e.target.closest('[data-c]');if(!d)return;S.card=d.dataset.c;cards()};
@@ -363,16 +383,17 @@ for(const id of ['cardEdit','cardEdit2']){$(id).addEventListener('input',e=>{con
 /* ---------- tabs, brand, remembering the job ---------- */
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;S.tab=t;document.querySelectorAll('#tabs span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));for(const n of ['reel','cards','words','client'])$('t-'+n).hidden=n!==t;if(t==='reel')frame0();cards()};
 $('pkg').onclick=e=>{const p=e.target.dataset.p;if(!p)return;S.pkg=p;document.querySelectorAll('#pkg span').forEach(x=>x.classList.toggle('on',x.dataset.p===p));remember()};
+$('sub').onclick=e=>{const v=e.target.dataset.s;if(!v)return;S.sub[S.kind]=v;S.capEdited=false;S.cards={};jobUI();remember();render()};
 $('hashSets').onclick=e=>{const i=e.target.dataset.h;if(i!=null)copy(HASH[S.kind][+i][1],'Hashtags')};
 $('msgs').onclick=e=>{const i=e.target.dataset.cm;if(i!=null)copy(document.querySelector(`#msgs textarea[data-m="${i}"]`).value,'Message')};
 $('alt').oninput=()=>{$('alt')._edited=true};
-function remember(){try{localStorage.setItem('ptReelLab',JSON.stringify({brand:K().id,kind:S.kind,pkg:S.pkg,cap:S.cap,names:$('names').value,date:$('date').value,tag:$('tag').value,handle:$('handle').value,gal:$('gal').value,rev:$('rev').value}))}catch(e){}}
+function remember(){try{localStorage.setItem('ptReelLab',JSON.stringify({brand:K().id,kind:S.kind,pkg:S.pkg,cap:S.cap,sub:S.sub,names:$('names').value,date:$('date').value,tag:$('tag').value,handle:$('handle').value,gal:$('gal').value,rev:$('rev').value}))}catch(e){}}
 function fontsThen(fn){const k=K();Promise.all([k.disp,k.font].flatMap(f=>['400','700','900'].map(w=>document.fonts.load(`${w} 30px "${f}"`)))).catch(()=>{}).finally(fn)}
 $('brand').innerHTML=KITS.map((k,i)=>`<option value="${i}" ${i===KI?'selected':''}>${k.name}</option>`).join('');
 $('brand').onchange=async e=>{KI=+e.target.value;$('handle').value=K().handle||$('handle').value;await loadLogo(K());remember();fontsThen(()=>{S.capEdited=false;render()})};
 try{const m=JSON.parse(localStorage.getItem('ptReelLab')||'null');if(m){for(const k of ['names','date','tag','handle','gal','rev'])if(m[k]!=null)$(k).value=m[k];if(m.kind){S.kind=m.kind;document.querySelectorAll('#kind span').forEach(s=>s.classList.toggle('on',s.dataset.k===m.kind));$('pkgRow').hidden=m.kind!=='wedding'}
-  if(m.pkg){S.pkg=m.pkg;document.querySelectorAll('#pkg span').forEach(x=>x.classList.toggle('on',x.dataset.p===m.pkg))}if(m.cap){S.cap=m.cap;document.querySelectorAll('#capStyle span').forEach(x=>x.classList.toggle('on',x.dataset.c===m.cap))}}else $('handle').value=K().handle||'@ptphotos.vegas'}catch(e){}
-loadLogo(K()).then(()=>fontsThen(render));
+  if(m.sub)S.sub=m.sub;if(m.pkg){S.pkg=m.pkg;document.querySelectorAll('#pkg span').forEach(x=>x.classList.toggle('on',x.dataset.p===m.pkg))}if(m.cap){S.cap=m.cap;document.querySelectorAll('#capStyle span').forEach(x=>x.classList.toggle('on',x.dataset.c===m.cap))}}else $('handle').value=K().handle||'@ptphotos.vegas'}catch(e){}
+jobUI();loadLogo(K()).then(()=>fontsThen(render));
 render();
 </script>
 <script>
@@ -381,11 +402,15 @@ render();
   LABS=[['merch','Merch Lab','Clothes on Zeke, send to the game','2Z53rDoY92YLpH4kE9gJgK'],['pixel','Pixel Lab','Sprites, levels, game art','9ezW1V1iktZitpsrGPGj1o'],['reel','Reel Lab','Reels, covers, captions, client pieces','8XWyo15cZofxgZTTdB6GWt']];
   const h=document.querySelector('header');if(!h)return;
   const st=document.createElement('style');st.textContent='#labsBtn{font:600 12px/1 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 11px;cursor:pointer;opacity:.75;white-space:nowrap;text-transform:none;letter-spacing:0;min-height:0}#labsBtn:hover{opacity:1}#labsPop{position:fixed;z-index:2000;background:#17171a;color:#eee;border:1px solid #33333a;border-radius:14px;padding:6px;min-width:230px;box-shadow:0 14px 40px #000a;font:500 14px/1.3 system-ui,sans-serif}#labsPop a{display:block;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none}#labsPop a:hover{background:#26262b}#labsPop a.on{background:#26262b}#labsPop small{display:block;color:#9a9aa3;font-size:12px}';document.head.appendChild(st);
-  const b=document.createElement('button');b.id='labsBtn';b.type='button';b.textContent='Labs ▾';b.title='Switch to another lab';h.appendChild(b);
+  /* on a phone the lab's own name is the switcher (no extra row); on desktop it is a button at the end of the header */
+  const small=matchMedia('(max-width:700px)').matches,name=[...h.querySelectorAll('.ttl,.logo,img')].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().width>0),trig=[];
+  if(small&&name){const v=document.createElement('span');v.textContent=' ▾';v.style.cssText='opacity:.6;font-size:12px;cursor:pointer';if(name.tagName==='IMG')name.after(v);else name.appendChild(v);name.style.cursor='pointer';trig.push(name);if(name.tagName==='IMG')trig.push(v)}
+  else{const b=document.createElement('button');b.id='labsBtn';b.type='button';b.textContent='Labs ▾';b.title='Switch to another lab';h.appendChild(b);trig.push(b)}
+  const pk=document.querySelector('#pocket .pkhead b');if(pk){const v=document.createElement('span');v.textContent=' ▾';v.style.cssText='opacity:.6;font-size:.7em;color:inherit';pk.appendChild(v);pk.style.cursor='pointer';trig.push(pk)}
   let pop=null;const close=()=>{if(pop){pop.remove();pop=null}};
-  b.onclick=e=>{e.stopPropagation();if(pop){close();return}pop=document.createElement('div');pop.id='labsPop';
+  for(const b of trig)b.onclick=e=>{e.stopPropagation();if(pop){close();return}pop=document.createElement('div');pop.id='labsPop';
     pop.innerHTML=LABS.map(([k,n,d,a])=>`<a class="${k===HERE?'on':''}" href="${site?'../'+k+'/':'https://claude.ai/artifact/'+a}" ${site||k===HERE?'':'target="_blank" rel="noopener"'}>${n}${k===HERE?' · you are here':''}<small>${d}</small></a>`).join('');
-    document.body.appendChild(pop);const r=b.getBoundingClientRect();pop.style.top=Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.right-pop.offsetWidth))+'px';
+    document.body.appendChild(pop);const r=b.getBoundingClientRect();pop.style.top=Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,(b.id==='labsBtn'?r.right-pop.offsetWidth:r.left)))+'px';
     pop.onclick=ev=>{const a=ev.target.closest('a');if(a&&a.classList.contains('on')){ev.preventDefault();close()}}};
   document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))close()});
 })();

@@ -871,11 +871,15 @@ $('zslot').onclick=e=>{const k=e.target.dataset.s;if(k){Menu.G.slot=+k;Menu.ui()
   LABS=[['merch','Merch Lab','Clothes on Zeke, send to the game','2Z53rDoY92YLpH4kE9gJgK'],['pixel','Pixel Lab','Sprites, levels, game art','9ezW1V1iktZitpsrGPGj1o'],['reel','Reel Lab','Reels, covers, captions, client pieces','8XWyo15cZofxgZTTdB6GWt']];
   const h=document.querySelector('header');if(!h)return;
   const st=document.createElement('style');st.textContent='#labsBtn{font:600 12px/1 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 11px;cursor:pointer;opacity:.75;white-space:nowrap;text-transform:none;letter-spacing:0;min-height:0}#labsBtn:hover{opacity:1}#labsPop{position:fixed;z-index:2000;background:#17171a;color:#eee;border:1px solid #33333a;border-radius:14px;padding:6px;min-width:230px;box-shadow:0 14px 40px #000a;font:500 14px/1.3 system-ui,sans-serif}#labsPop a{display:block;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none}#labsPop a:hover{background:#26262b}#labsPop a.on{background:#26262b}#labsPop small{display:block;color:#9a9aa3;font-size:12px}';document.head.appendChild(st);
-  const b=document.createElement('button');b.id='labsBtn';b.type='button';b.textContent='Labs ▾';b.title='Switch to another lab';h.appendChild(b);
+  /* on a phone the lab's own name is the switcher (no extra row); on desktop it is a button at the end of the header */
+  const small=matchMedia('(max-width:700px)').matches,name=[...h.querySelectorAll('.ttl,.logo,img')].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().width>0),trig=[];
+  if(small&&name){const v=document.createElement('span');v.textContent=' ▾';v.style.cssText='opacity:.6;font-size:12px;cursor:pointer';if(name.tagName==='IMG')name.after(v);else name.appendChild(v);name.style.cursor='pointer';trig.push(name);if(name.tagName==='IMG')trig.push(v)}
+  else{const b=document.createElement('button');b.id='labsBtn';b.type='button';b.textContent='Labs ▾';b.title='Switch to another lab';h.appendChild(b);trig.push(b)}
+  const pk=document.querySelector('#pocket .pkhead b');if(pk){const v=document.createElement('span');v.textContent=' ▾';v.style.cssText='opacity:.6;font-size:.7em;color:inherit';pk.appendChild(v);pk.style.cursor='pointer';trig.push(pk)}
   let pop=null;const close=()=>{if(pop){pop.remove();pop=null}};
-  b.onclick=e=>{e.stopPropagation();if(pop){close();return}pop=document.createElement('div');pop.id='labsPop';
+  for(const b of trig)b.onclick=e=>{e.stopPropagation();if(pop){close();return}pop=document.createElement('div');pop.id='labsPop';
     pop.innerHTML=LABS.map(([k,n,d,a])=>`<a class="${k===HERE?'on':''}" href="${site?'../'+k+'/':'https://claude.ai/artifact/'+a}" ${site||k===HERE?'':'target="_blank" rel="noopener"'}>${n}${k===HERE?' · you are here':''}<small>${d}</small></a>`).join('');
-    document.body.appendChild(pop);const r=b.getBoundingClientRect();pop.style.top=Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.right-pop.offsetWidth))+'px';
+    document.body.appendChild(pop);const r=b.getBoundingClientRect();pop.style.top=Math.min(innerHeight-pop.offsetHeight-8,r.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,(b.id==='labsBtn'?r.right-pop.offsetWidth:r.left)))+'px';
     pop.onclick=ev=>{const a=ev.target.closest('a');if(a&&a.classList.contains('on')){ev.preventDefault();close()}}};
   document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))close()});
 })();
