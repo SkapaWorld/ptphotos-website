@@ -370,7 +370,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
+          <span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1096,16 +1096,24 @@ const Levels=(()=>{
       const nf=pc.frames||1,fw=im.width/nf,fi=nf>1&&!pl.baked?pieceFrame(pc,t):0,sc=pl.s||1,w=fw*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
       let fi2=fi;if(pc.once&&nf>1){const pass=cm=>Math.floor((cm*psp-pl.x+W)/ww);if(pass(L.cam)!==pass(L.introCam!=null?L.introCam:L.cam))fi2=(pc.seq||[0])[0]}
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi2*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi2*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
+      if(pc.led)drawLed(c,pc,x,pl.y,sc,t);
       pl._sx=x;pl._w=w;pl._h=h;
       if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}};
     (L.cur.placed||[]).forEach(pl=>{const pc=piece(pl);if(pc&&pc.auto)one(pl,-2)});
     st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;one(pl,i)});
     c.restore();
   }
+  /* LED sign: any text in a 5x7 pixel font, scrolling right to left across the board */
+  const LEDF={"A":"01110|10001|10001|11111|10001|10001|10001","B":"11110|10001|10001|11110|10001|10001|11110","C":"01110|10001|10000|10000|10000|10001|01110","D":"11110|10001|10001|10001|10001|10001|11110","E":"11111|10000|10000|11110|10000|10000|11111","F":"11111|10000|10000|11110|10000|10000|10000","G":"01110|10001|10000|10111|10001|10001|01111","H":"10001|10001|10001|11111|10001|10001|10001","I":"111|010|010|010|010|010|111","J":"00111|00010|00010|00010|00010|10010|01100","K":"10001|10010|10100|11000|10100|10010|10001","L":"10000|10000|10000|10000|10000|10000|11111","M":"10001|11011|10101|10101|10001|10001|10001","N":"10001|11001|10101|10011|10001|10001|10001","O":"01110|10001|10001|10001|10001|10001|01110","P":"11110|10001|10001|11110|10000|10000|10000","Q":"01110|10001|10001|10001|10101|10010|01101","R":"11110|10001|10001|11110|10100|10010|10001","S":"01111|10000|10000|01110|00001|00001|11110","T":"11111|00100|00100|00100|00100|00100|00100","U":"10001|10001|10001|10001|10001|10001|01110","V":"10001|10001|10001|10001|10001|01010|00100","W":"10001|10001|10001|10101|10101|10101|01010","X":"10001|10001|01010|00100|01010|10001|10001","Y":"10001|10001|01010|00100|00100|00100|00100","Z":"11111|00001|00010|00100|01000|10000|11111","0":"01110|10001|10011|10101|11001|10001|01110","1":"010|110|010|010|010|010|111","2":"01110|10001|00001|00010|00100|01000|11111","3":"11110|00001|00001|01110|00001|00001|11110","4":"00010|00110|01010|10010|11111|00010|00010","5":"11111|10000|11110|00001|00001|10001|01110","6":"00110|01000|10000|11110|10001|10001|01110","7":"11111|00001|00010|00100|01000|01000|01000","8":"01110|10001|10001|01110|10001|10001|01110","9":"01110|10001|10001|01111|00001|00010|01100"," ":"00|00|00|00|00|00|00",".":"0|0|0|0|0|0|1",",":"00|00|00|00|00|01|10","!":"1|1|1|1|1|0|1","?":"01110|10001|00001|00010|00100|00000|00100","-":"000|000|000|111|000|000|000",":":"0|0|1|0|1|0|0","'":"1|1|0|0|0|0|0","$":"00100|01111|10100|01110|00101|11110|00100","&":"01100|10010|10100|01000|10101|10010|01101","#":"01010|01010|11111|01010|11111|01010|01010","/":"00001|00010|00010|00100|01000|01000|10000","@":"01110|10001|10111|10101|10111|10000|01111","*":"000|101|010|101|000|000|000"};
+  function ledText(pc){const s=st();return ((s.ledText!=null?s.ledText:pc.led.text)||'').toUpperCase()}
+  function ledColor(pc){const s=st();return s.ledColor||pc.led.color}
+  function drawLed(c,pc,x,y,sc,t){const txt=ledText(pc),gl=[...txt].map(ch=>(LEDF[ch]||LEDF['?']).split('|'));let tw=0;for(const g of gl)tw+=g[0].length+1;const gap=pc.led.gap||28,per=tw+gap,bw=pc.w,bh=pc.h,ty=Math.floor((bh-7)/2);
+    const off=Math.floor(((t||performance.now())-(L.t0||0))/1000*(pc.led.fps||14))%per;c.save();c.beginPath();c.rect(x,y,bw*sc,bh*sc);c.clip();c.filter='none';c.fillStyle=ledColor(pc);
+    for(const rep of[0,1]){let cx=bw-off+rep*per;for(const g of gl){const gw=g[0].length;if(cx>-gw&&cx<bw)for(let r=0;r<7;r++)for(let k=0;k<gw;k++)if(g[r][k]==='1'){const px=cx+k;if(px>=0&&px<bw)c.fillRect(x+px*sc,y+(ty+r)*sc,sc,sc)}cx+=gw+1}}c.restore()}
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){L.t0=performance.now();try{renderLed()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
     const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold)L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold)L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
@@ -1169,6 +1177,10 @@ const Levels=(()=>{
   $('lvGrade').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;L.grade=st().grade=c.dataset.g;markGrade();save();draw()};
   $('lvReset').onclick=()=>{delete L.state[L.cur.id];save();pick(L.cur.id)};
   $('lvIntro').onclick=()=>intro();
+  const ledPc=()=>L.cur&&L.cur.pieces.find(p=>p.led);
+  function renderLed(){const pc=ledPc();$('lvLedBox').hidden=!pc;if(pc){$('lvLedText').value=ledText(pc);$('lvLedCol').value=ledColor(pc)}}
+  $('lvLedText').addEventListener('input',e=>{st().ledText=e.target.value;save();draw()});
+  $('lvLedCol').addEventListener('input',e=>{st().ledColor=e.target.value;save();draw()});
   /* left / right: hold the arrows (or the arrow keys) to move; the middle button flips the auto-scroll direction */
   const hold=(id,d)=>{const b=$(id),go=e=>{e.preventDefault();L.hold=d;try{b.setPointerCapture(e.pointerId)}catch(_){}},stop=()=>{if(L.hold===d)L.hold=0};b.addEventListener('pointerdown',go);for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,stop)};
   hold('lvLeft',-1);hold('lvRight',1);
@@ -1742,6 +1754,7 @@ window.Draw=(()=>{
   #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
   #sceneCv{touch-action:pan-y;cursor:pointer}
   .pc .pcf{display:block;height:44px;max-width:88%;background-repeat:no-repeat;background-position:0 0;image-rendering:pixelated}
+  .ledbox{display:inline-flex;align-items:center;gap:6px;margin-right:8px;font-size:12px}.ledbox input[type=text]{width:210px;font:12px var(--mono);text-transform:uppercase}.ledbox input[type=color]{width:28px;height:24px;padding:0;border:0;background:none}
   .lvnav{display:inline-flex;gap:4px;margin-right:8px}.lvnav button{min-width:34px;touch-action:none;user-select:none}
 </style>
 <div id="pocket">

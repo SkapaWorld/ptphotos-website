@@ -931,13 +931,19 @@
    },
    {
     "name": "Subway LED",
-    "src": "levels/school/anim/subway-led.png",
+    "src": "levels/school/anim/subway-board.png",
     "w": 58,
     "h": 9,
     "kind": "prop",
-    "frames": 135,
+    "frames": 1,
     "fps": 14,
-    "auto": true
+    "auto": true,
+    "led": {
+     "text": "ENLIGHTENMENT THIS WAY",
+     "color": "#2fd651",
+     "fps": 14,
+     "gap": 28
+    }
    }
   ],
   "placed": [
