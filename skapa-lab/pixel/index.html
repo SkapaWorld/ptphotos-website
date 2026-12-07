@@ -1716,6 +1716,13 @@ window.Draw=(()=>{
   #pocket input[type=text]{font:500 16px var(--sans);color:var(--text);background:#0b0b0c;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;flex:1;min-width:0}
   #pocket .scene{margin-bottom:10px;position:relative}#pkOver{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
   #pocket .save{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  /* phone: keep the art in view while you change things below it */
+  #pocket #pkStage{position:sticky;top:0;z-index:3;height:30vh;min-height:200px;box-shadow:0 10px 14px -8px #000}
+  #pkSceneSlot{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -14px;padding:0 0 4px;box-shadow:0 10px 14px -8px #000}
+  #pkSceneSlot .scene{margin-bottom:0}
+  #pocket .save{padding-top:10px;background:linear-gradient(transparent,var(--bg) 12px)}
+  /* desktop: one header row; tab numbers dropped since the tabs are not steps */
+  @media(min-width:701px){nav.tabs button .n{display:none}header{gap:12px}#fsBtn span{display:none}}
 </style>
 <div id="pocket">
   <div class="pkhead"><img src="models/brand/b17-skapa-tag.png" alt=""><b>PIXEL <span>LAB</span></b><button class="sm" id="pkFull">Full lab</button></div>
@@ -1725,7 +1732,7 @@ window.Draw=(()=>{
     <h4>Who</h4><div class="pkrow" id="pkWho"></div>
     <h4>Pose</h4><div class="pkscroll" id="pkPoses"></div>
     <h4>Looks</h4><div class="pkscroll" id="pkLooks"></div>
-    <h4>Colours</h4><div id="pkParts"></div>
+    <h4>Colors</h4><div id="pkParts"></div>
     <div id="pkBoardBox"><h4>Board</h4><div class="pkscroll" id="pkBoard"></div></div>
     <div class="save"><button class="go" id="pkSavePic">Save picture</button><button id="pkSaveSheet">Save sprite sheet</button></div>
   </div>
@@ -1736,7 +1743,7 @@ window.Draw=(()=>{
     <div class="pkrow"><label class="pkbtn go" style="flex:1">Add a photo or drawing<input type="file" id="pkArtFile" accept="image/*" hidden></label><button id="pkArtClear">Clear</button></div>
     <div class="pkrow" style="margin-top:8px"><input type="text" id="pkArtText" placeholder="or write a tag, e.g. SKAPA" maxlength="24"><input type="color" id="pkArtCol" value="#ff4d3d" style="width:46px;height:46px;border:0;background:none;padding:0"><button id="pkArtTextGo">Put</button></div>
     <div class="note" id="pkWallNote"></div>
-    <h4>Character in the picture</h4><div class="pkscroll" id="pkChar"><span class="pkchip" data-ch="on"></span><span class="pkchip" data-ch="big">Bigger</span><span class="pkchip" data-ch="small">Smaller</span><span class="pkchip" data-ch="flip">Flip</span></div><div class="note">Drag the character to place it. Change the pose and colours in “Dress a character”.</div>
+    <h4>Character in the picture</h4><div class="pkscroll" id="pkChar"><span class="pkchip" data-ch="on">Character in the picture</span><span class="pkchip" data-ch="big">Bigger</span><span class="pkchip" data-ch="small">Smaller</span><span class="pkchip" data-ch="flip">Flip</span></div><div class="note">Drag the character to place it. Change the pose and colors in “Dress a character”.</div>
     <h4>Time of day</h4><div class="pkscroll" id="pkLook"></div>
     <div class="pkrow" style="margin-top:10px"><span class="pkchip on" id="pkScroll">Scrolling</span></div>
     <div class="save"><button class="go" id="pkSaveScene">Save picture</button><button id="pkWallReset">Start over</button></div>
@@ -1844,7 +1851,7 @@ window.Draw=(()=>{
   /* ----- mode and tabs ----- */
   function tab(t){P.tab=t;document.querySelectorAll('#pkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.pk===t));q('pkDress').hidden=t!=='dress';q('pkWall').hidden=t!=='wall';
     const box=q('sceneBox');
-    if(t==='wall'){if(!P.home)P.home={p:box.parentNode,n:box.nextSibling};q('pkSceneSlot').appendChild(box);openWall()}
+    if(t==='wall'){if(!P.home)P.home={p:box.parentNode,n:box.nextSibling};if(!A().L.cur)q('pkWallNote').textContent='Loading the wall…';q('pkSceneSlot').appendChild(box);openWall()}
     else{home();Levels.close();renderDress()}}
   function home(){const o=q('pkOver');if(o)o.remove();if(P.home){P.home.p.insertBefore(q('sceneBox'),P.home.n);P.home=null}}
   function enter(){document.body.classList.add('pocket');if(!S.sheets.length||!S.cur){q('pkPose').textContent='Loading the characters…';setTimeout(enter,300);return}
