@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Brand & designs · PT Reel Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Inter+Tight:ital,wght@0,400;0,600;0,800;1,800&family=JetBrains+Mono:wght@400;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Anton&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  /* UI Lab: brand toolkit. One kit (colors, fonts, wordmark, logo) drives website, social, photo-business and print templates. */
+  :root{--bg:#0c0c0d;--case:#161618;--panel:#1d1d20;--line:#2c2c31;--text:#ececec;--dim:#8b8b93;--accent:#ff4d3d;--accent2:#ffb02e;
+    --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Inter Tight',system-ui,sans-serif;--dot:'Doto',var(--mono)}
+  *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 var(--sans)}
+  body{padding:18px}
+  .case{height:calc(100vh - 36px);background:var(--case);border:1px solid var(--line);border-radius:28px;box-shadow:inset 0 1px 0 #ffffff10,0 30px 80px #000a;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--dot);font-weight:900;font-size:30px;letter-spacing:2px;line-height:1;white-space:nowrap}.logo span{color:var(--accent)}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px}
+  nav.packs{display:flex;gap:4px;margin-left:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  nav.packs button{border:0;background:none;padding:6px 13px;color:var(--dim)}nav.packs button.on{background:var(--accent);color:#fff}
+  .spacer{flex:1}
+  button,.btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  button:hover,.btn:hover{border-color:#55555c}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.small{padding:4px 10px;font-size:11px}
+  main{display:grid;grid-template-columns:280px 1fr 300px;min-height:0}
+  aside,section{min-height:0;overflow:auto;padding:16px}aside.l{border-right:1px solid var(--line)}aside.r{border-left:1px solid var(--line)}
+  h3{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin:18px 0 8px}h3:first-child{margin-top:0}
+  input[type=text],select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-family:var(--mono);font-size:12px;width:100%}
+  textarea{resize:vertical;min-height:70px;font-family:var(--sans);font-size:13px}
+  input[type=color]{width:34px;height:28px;border:none;background:none;padding:0;cursor:pointer}
+  .kits{display:flex;flex-direction:column;gap:6px}
+  .kit{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--panel)}
+  .kit.on{border-color:var(--accent);background:#ff4d3d1a}.kit .sw{display:flex;gap:3px}.kit .sw i{width:12px;height:12px;border-radius:3px;display:block;border:1px solid #0006}.kit b{flex:1;font-weight:600}
+  .crow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+  .seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg span{flex:1;text-align:center;font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:999px;cursor:pointer;color:var(--dim)}.seg span.on{background:var(--accent);color:#fff}
+  label.rng{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0}label.rng input{flex:1}
+  details.kitmore summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin:18px 0 8px}
+  .stage{background:repeating-conic-gradient(#26262b 0 25%,#1f1f23 0 50%) 0 0/16px 16px;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:18px;min-height:340px}
+  .stage canvas{max-width:100%;max-height:calc(100vh - 360px);box-shadow:0 10px 40px #0008;border-radius:4px}
+  .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .tpl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:center}
+  .tpl.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .tpl .th{height:96px;display:flex;align-items:center;justify-content:center}.tpl img{max-width:100%;max-height:96px;border-radius:3px}
+  .tpl .nm{font-size:12px;margin-top:6px}.tpl .sz{font-family:var(--mono);font-size:9px;color:var(--dim)}
+  .fld{margin:8px 0}.fld .muted{margin-bottom:3px}
+  .muted{color:var(--dim);font-size:12px;line-height:1.5}
+  .row{display:flex;gap:8px;align-items:center}
+  .logoprev{height:46px;background:#2a2a2f;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.logoprev img{max-height:38px;max-width:90%}
+  #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none}#toast.show{opacity:1}
+  @media(max-width:1350px){header .tag{display:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="case">
+  <header>
+    <div class="logo">UI <span>LAB</span></div>
+    <div class="tag">brand toolkit</div>
+    <nav class="packs" id="packs"></nav>
+    <div class="spacer"></div>
+    <a href="index.html" title="Back to the Reel Lab: reel, cover and story cards, caption, client pieces" style="font:inherit;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)">◂ Reel Lab</a>
+    <button id="expPack" class="primary">Export pack (zip)</button>
+  </header>
+  <main>
+    <aside class="l">
+      <h3>Brand kit</h3>
+      <div class="kits" id="kits"></div>
+      <div class="row" style="margin-top:8px"><button class="small" id="kitNew">+ New</button><button class="small" id="kitDup">Duplicate</button><button class="small" id="kitDel">Delete</button></div>
+      <h3>Name on designs</h3><input type="text" id="kWord" placeholder="wordmark, e.g. PT photos">
+      <h3>Tagline</h3><input type="text" id="kTag" placeholder="e.g. Perfectly Timed">
+      <h3>Website · handle</h3><div class="row"><input type="text" id="kWeb" placeholder="site"><input type="text" id="kHandle" placeholder="@handle"></div>
+      <h3>Logo</h3><div class="logoprev" id="logoPrev"><span class="muted">No logo yet: the name is used</span></div>
+      <div class="row"><label class="btn small">Upload logo<input type="file" id="logoUp" accept="image/*" hidden></label><button class="small" id="logoClear">Use name</button></div>
+      <h3>Colors</h3><div id="kColors"></div>
+      <details class="kitmore"><summary>Fonts &amp; shape</summary>
+        <div class="crow">Headline <select id="kDisp" style="width:150px"></select></div>
+        <div class="crow">Body <select id="kFont" style="width:150px"></select></div>
+        <h3>Style</h3><div class="seg" id="kStyle"><span data-v="clean">Clean</span><span data-v="pixel">Pixel</span></div>
+        <label class="rng">Corners <input type="range" id="kRad" min="0" max="40"></label>
+        <div class="row" style="margin-top:10px"><input type="text" id="kName" placeholder="kit name"></div>
+      </details>
+      <div class="row" style="margin-top:14px"><button class="small" id="kitExp">Save kit file</button><label class="btn small">Load kit<input type="file" id="kitImp" accept=".json" hidden></label></div>
+    </aside>
+    <section>
+      <div class="stage"><canvas id="big"></canvas></div>
+      <div class="strip" id="strip"></div>
+    </section>
+    <aside class="r">
+      <h3 id="tplName">Template</h3>
+      <div class="muted" id="tplInfo"></div>
+      <div id="fields"></div>
+      <div id="photoBox"><h3>Photo</h3><div class="row"><label class="btn small">Upload photo<input type="file" id="photoUp" accept="image/*" hidden></label><button class="small" id="photoClear">Remove</button></div><div class="muted" style="margin-top:6px">Photos stay in this browser tab only and are never uploaded.</div></div>
+      <h3>Export</h3>
+      <div class="row" style="flex-wrap:wrap"><button class="small primary" data-x="1">Save PNG</button><button class="small" data-x="2">PNG 2×</button><button class="small" id="resetTpl">Reset text</button></div>
+      <div class="muted" style="margin-top:8px" id="expNote"></div>
+    </aside>
+  </main>
+</div>
+<div id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)}
+let DL=null;(async()=>{try{DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
+async function download(blob,name){
+  if(DL){try{await DL.save({filename:name,data:blob});toast('Saved '+name)}catch(e){toast(e&&e.code==='declined'?'Save cancelled':'Could not save')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+const FONTS=['Inter Tight','Doto','JetBrains Mono','Anton','Bebas Neue','Playfair Display','Silkscreen','Press Start 2P'];
+const COLORS=[['primary','Main'],['accent','Accent'],['bg','Background'],['surface','Panel / card'],['text','Text'],['dark','Dark']];
+const DEFAULT_KITS=[
+  {id:'pt',name:'PT photos',word:'PT photos',tagline:'Perfectly Timed',web:'ptphotos.vegas',handle:'@ptphotos',style:'clean',disp:'Doto',font:'Inter Tight',rad:28,logo:null,
+   c:{primary:'#111111',accent:'#ff3b2f',bg:'#efede8',surface:'#ffffff',text:'#111111',dark:'#0a0a0a'}},
+  {id:'skapa',name:'SKAPA',word:'SKAPA',tagline:'Skate the world',web:'skapa.world',handle:'@skapa.world',style:'pixel',disp:'Press Start 2P',font:'Inter Tight',rad:6,logo:null,
+   c:{primary:'#ef4650',accent:'#ffb02e',bg:'#1b1726',surface:'#2a2538',text:'#ffffff',dark:'#0f0c16'}},
+  {id:'dhf',name:'DHF Customs',word:'DHF CUSTOMS',tagline:'Custom apparel · Las Vegas',web:'',handle:'@dhfcustoms',style:'clean',disp:'Anton',font:'Inter Tight',rad:4,logo:null,
+   c:{primary:'#c9a227',accent:'#ffffff',bg:'#111111',surface:'#1c1c1c',text:'#f2f2f2',dark:'#000000'}}];
+const PACKS=[['web','Website'],['social','Social'],['photo','Photo business'],['print','Print & tags']];
+
+/* ---------- helpers ---------- */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const[r,g,b]=rgb(h);return(r*.299+g*.587+b*.114)/255};
+const shade=(h,f)=>'#'+rgb(h).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)))).map(v=>v.toString(16).padStart(2,'0')).join('');
+const on=h=>lum(h)>.6?'#111111':'#ffffff';
+const alpha=(h,a)=>{const[r,g,b]=rgb(h);return`rgba(${r},${g},${b},${a})`};
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,h/2,w/2));c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function setF(c,K,size,weight=400,disp=false,italic=false){c.font=`${italic?'italic ':''}${weight} ${Math.round(size)}px "${disp?K.disp:K.font}"`}
+function fit(c,K,txt,maxW,size,weight=800,disp=true){let s=size;do{setF(c,K,s,weight,disp);s-=Math.max(1,s*.04)}while(c.measureText(txt).width>maxW&&s>6);return s}
+function wrap(c,txt,x,y,maxW,lh,maxLines=99){const out=[];for(const para of String(txt).split('\n')){let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line)}
+  out.slice(0,maxLines).forEach((l,i)=>c.fillText(l,x,y+i*lh));return Math.min(out.length,maxLines)*lh}
+function cover(c,img,x,y,w,h){const k=Math.max(w/img.width,h/img.height),iw=img.width*k,ih=img.height*k;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore()}
+function placeholder(c,K,x,y,w,h,label='your photo'){const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,shade(K.c.primary,lum(K.c.primary)>.5?-.3:.25));g.addColorStop(1,shade(K.c.accent,-.35));c.fillStyle=g;c.fillRect(x,y,w,h);
+  c.fillStyle='#ffffff22';for(let i=-h;i<w;i+=Math.max(18,w/24)){c.fillRect(x+i,y,Math.max(2,w/220),h)}
+  c.fillStyle='#ffffffaa';c.textAlign='center';c.textBaseline='middle';setF(c,K,Math.max(12,Math.min(w,h)*.05),600);c.fillText('▢  '+label,x+w/2,y+h/2)}
+function photo(c,K,f,x,y,w,h,label){if(f._img)cover(c,f._img,x,y,w,h);else placeholder(c,K,x,y,w,h,label)}
+function mark(c,K,x,y,maxW,maxH,color,align='left'){ // logo image if uploaded, else wordmark in headline font
+  if(K._logo){const im=K._logo,k=Math.min(maxW/im.width,maxH/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,align==='center'?x-w/2:align==='right'?x-w:x,y+(maxH-h)/2,w,h);return w}
+  c.textBaseline='middle';c.textAlign=align;const s=fit(c,K,K.word,maxW,maxH*.8,900,true);c.fillStyle=color;c.fillText(K.word,x,y+maxH/2);return c.measureText(K.word).width}
+function btn(c,K,x,y,w,h,label,v='primary'){const r=Math.min(K.rad*h/40,h/2);rr(c,x,y,w,h,r);
+  if(v==='primary'){c.fillStyle=K.c.primary;c.fill()}else if(v==='accent'){c.fillStyle=K.c.accent;c.fill()}else{c.lineWidth=Math.max(1.5,h/22);c.strokeStyle=K.c.primary;c.stroke()}
+  c.textAlign='center';c.textBaseline='middle';const s=fit(c,K,label,w*.8,h*.36,700,K.style==='pixel');c.fillStyle=v==='primary'?on(K.c.primary):v==='accent'?on(K.c.accent):K.c.primary;c.fillText(label,x+w/2,y+h/2+1)}
+const ink=K=>K.c.text, sub=K=>alpha(K.c.text,.62);
+
+/* ---------- templates: each draws on a W×H canvas from kit K and fields f ---------- */
+const T=[
+ // ---------------- WEBSITE
+ {id:'buttons',pack:'web',name:'Button set',w:900,h:200,note:'Primary, secondary and accent buttons for the site.',f:{a:'Book now',b:'View gallery',d:'Contact'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.bg;c.fillRect(0,0,W,H);const bw=260,bh=70,y=(H-bh)/2;btn(c,K,30,y,bw,bh,f.a,'primary');btn(c,K,320,y,bw,bh,f.b,'outline');btn(c,K,610,y,bw,bh,f.d,'accent')}},
+ {id:'nav',pack:'web',name:'Nav bar',w:1440,h:96,note:'Top bar for the website.',f:{links:'Weddings, Sports, Families, About',cta:'Book now'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.surface;c.fillRect(0,0,W,H);c.fillStyle=alpha(K.c.text,.1);c.fillRect(0,H-1,W,1);mark(c,K,48,H*.22,300,H*.56,ink(K));
+   const links=f.links.split(',').map(s=>s.trim()).filter(Boolean);setF(c,K,17,600);c.textAlign='left';c.textBaseline='middle';c.fillStyle=ink(K);let x=W-260-links.reduce((a,l)=>a+c.measureText(l).width+40,0);
+   for(const l of links){c.fillText(l,x,H/2);x+=c.measureText(l).width+40}btn(c,K,W-230,H/2-24,190,48,f.cta,'primary')}},
+ {id:'hero',pack:'web',name:'Hero banner',w:1440,h:640,photo:true,note:'Big top-of-page photo with headline and button.',f:{head:'Moments, perfectly timed.',sub:'Weddings · sports · families in Las Vegas',cta:'See packages'},
+  draw(c,K,f,W,H){photo(c,K,f,0,0,W,H,'hero photo');const g=c.createLinearGradient(0,0,W*.75,0);g.addColorStop(0,'#000000c0');g.addColorStop(1,'#00000000');c.fillStyle=g;c.fillRect(0,0,W,H);
+   mark(c,K,80,60,280,54,'#fff');c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#fff';const s=fit(c,K,f.head,W*.55,86,900,true);c.fillText(f.head,80,H*.58);
+   setF(c,K,24,400);c.fillStyle='#ffffffcc';c.fillText(f.sub,82,H*.58+48);btn(c,K,80,H*.58+86,250,64,f.cta,'accent')}},
+ {id:'pricing',pack:'web',name:'Package card',w:440,h:600,note:'One package for a pricing section. Fill in your own prices.',f:{name:'Package 1',price:'$___',per:'per session',items:'30 minutes\n1 location\n25 edited photos\nOnline gallery',cta:'Book this'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.bg;c.fillRect(0,0,W,H);rr(c,20,20,W-40,H-40,K.rad*.6);c.fillStyle=K.c.surface;c.fill();c.lineWidth=2;c.strokeStyle=alpha(K.c.text,.12);c.stroke();
+   c.fillStyle=K.c.accent;rr(c,20,20,W-40,10,K.rad*.6);c.fill();
+   c.textAlign='left';c.textBaseline='alphabetic';setF(c,K,22,700);c.fillStyle=sub(K);c.fillText(f.name.toUpperCase(),52,90);
+   c.fillStyle=ink(K);fit(c,K,f.price,W-110,72,900,true);c.fillText(f.price,50,175);setF(c,K,16,400);c.fillStyle=sub(K);c.fillText(f.per,52,205);
+   setF(c,K,19,400);c.fillStyle=ink(K);f.items.split('\n').filter(Boolean).slice(0,7).forEach((l,i)=>{c.fillStyle=K.c.accent;c.fillText('●',52,262+i*40);c.fillStyle=ink(K);c.fillText(l,80,262+i*40)});
+   btn(c,K,50,H-120,W-100,62,f.cta,'primary')}},
+ {id:'form',pack:'web',name:'Contact form',w:620,h:440,note:'Form look for booking or contact pages (design only).',f:{title:'Book your session',a:'Name',b:'Email',d:'Date & event',cta:'Send'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.surface;c.fillRect(0,0,W,H);c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=ink(K);fit(c,K,f.title,W-80,36,900,true);c.fillText(f.title,40,70);
+   [f.a,f.b,f.d].forEach((l,i)=>{const y=100+i*86;setF(c,K,14,600);c.fillStyle=sub(K);c.fillText(l.toUpperCase(),42,y+18);rr(c,40,y+28,W-80,46,Math.min(K.rad*.5,14));c.fillStyle=K.c.bg;c.fill();c.lineWidth=1.5;c.strokeStyle=alpha(K.c.text,.15);c.stroke()});
+   btn(c,K,40,H-82,200,54,f.cta,'primary')}},
+ // ---------------- SOCIAL
+ {id:'post',pack:'social',name:'Instagram post',w:1080,h:1080,photo:true,note:'Square post with photo and headline band.',f:{head:'Now booking 2027',sub:'Weddings · sports · families'},
+  draw(c,K,f,W,H){photo(c,K,f,0,0,W,H,'post photo');const bh=250;c.fillStyle=K.c.surface;c.fillRect(0,H-bh,W,bh);c.fillStyle=K.c.accent;c.fillRect(0,H-bh,W,10);
+   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=ink(K);fit(c,K,f.head,W-120,82,900,true);c.fillText(f.head,60,H-bh+110);setF(c,K,30,400);c.fillStyle=sub(K);c.fillText(f.sub,62,H-bh+160);
+   setF(c,K,24,600);c.fillStyle=sub(K);c.textAlign='right';c.fillText(K.handle||K.web,W-60,H-44);mark(c,K,60,H-78,260,46,ink(K))}},
+ {id:'story',pack:'social',name:'Instagram story',w:1080,h:1920,photo:true,note:'Full-screen story. Keeps text out of the top and bottom 250 px.',f:{head:'Season wrap-up',sub:'Photos are live in your gallery',cta:'Tap the link'},
+  draw(c,K,f,W,H){photo(c,K,f,0,0,W,H,'story photo');const g=c.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'#00000000');g.addColorStop(1,'#000000d0');c.fillStyle=g;c.fillRect(0,0,W,H);
+   mark(c,K,W/2,270,520,80,'#fff','center');c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#fff';fit(c,K,f.head,W-160,110,900,true);c.fillText(f.head,W/2,H-560);
+   setF(c,K,40,400);c.fillStyle='#ffffffd0';c.fillText(f.sub,W/2,H-490);btn(c,K,W/2-230,H-420,460,96,f.cta,'accent')}},
+ {id:'highlight',pack:'social',name:'Highlight cover',w:1080,h:1080,note:'Instagram highlight icon (circle-safe).',f:{label:'WEDDINGS',icon:'♥'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.primary;c.fillRect(0,0,W,H);c.beginPath();c.arc(W/2,H/2,W*.36,0,7);c.lineWidth=14;c.strokeStyle=K.c.accent;c.stroke();
+   c.textAlign='center';c.textBaseline='middle';c.fillStyle=on(K.c.primary);setF(c,K,260,800);c.fillText(f.icon,W/2,H/2-60);fit(c,K,f.label,W*.5,86,900,true);c.fillText(f.label,W/2,H/2+150)}},
+ {id:'drop',pack:'social',name:'Drop announcement',w:1080,h:1350,photo:true,note:'New product / merch drop post (4:5).',f:{kicker:'NEW DROP',head:'Flame Zeke tee',date:'Dec 20 · 10am',price:'$___'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.bg;c.fillRect(0,0,W,H);photo(c,K,f,60,180,W-120,820,'product photo');
+   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=K.c.accent;setF(c,K,42,800,true);c.fillText(f.kicker,60,120);mark(c,K,W-60,60,300,70,ink(K),'right');
+   c.fillStyle=ink(K);fit(c,K,f.head,W-120,92,900,true);c.fillText(f.head,60,1110);setF(c,K,40,600);c.fillStyle=sub(K);c.fillText(f.date,62,1180);
+   c.textAlign='right';c.fillStyle=ink(K);setF(c,K,64,900,true);c.fillText(f.price,W-60,1180);setF(c,K,26,600);c.fillStyle=sub(K);c.fillText(K.web||K.handle,W-60,H-50)}},
+ // ---------------- PHOTO BUSINESS
+ {id:'watermark',pack:'photo',name:'Watermark',w:1200,h:360,transparent:true,note:'Transparent PNG to drop on photos (Lightroom watermark, proofs).',f:{line:'Perfectly Timed',color:'White'},
+  draw(c,K,f,W,H){c.clearRect(0,0,W,H);const col=f.color==='Black'?'#111111':f.color==='Brand'?K.c.primary:'#ffffff';mark(c,K,W/2,40,W*.8,H*.5,col,'center');
+   c.textAlign='center';c.textBaseline='middle';setF(c,K,36,600);c.fillStyle=col;c.globalAlpha=.85;c.fillText(f.line.toUpperCase().split('').join(' '),W/2,H*.8);c.globalAlpha=1},
+  sel:{color:['White','Black','Brand']}},
+ {id:'proof',pack:'photo',name:'Proof overlay',w:1600,h:1067,photo:true,note:'Client proof with repeating watermark so it can’t be used as a final.',f:{client:'Client name',date:'Date',stamp:'PROOF'},
+  draw(c,K,f,W,H){photo(c,K,f,0,0,W,H,'proof photo');c.save();c.translate(W/2,H/2);c.rotate(-Math.PI/7);c.globalAlpha=.16;c.fillStyle='#fff';setF(c,K,64,900,true);c.textAlign='center';c.textBaseline='middle';
+   const t=(K.word+'  ·  '+f.stamp+'  ·  ').repeat(3);for(let y=-H;y<H;y+=150)c.fillText(t,(y/150%2)*200,y);c.restore();
+   c.fillStyle='#000000a0';c.fillRect(0,H-80,W,80);c.textAlign='left';c.textBaseline='middle';setF(c,K,26,600);c.fillStyle='#fff';c.fillText(`${f.client}  ·  ${f.date}`,36,H-40);mark(c,K,W-36,H-66,260,52,'#fff','right')}},
+ {id:'menu',pack:'photo',name:'Package menu',w:1080,h:1350,note:'Price list for weddings / sessions. Prices left blank for you to fill in.',f:{title:'Wedding packages',p1:'Pkg 1 | $___ | Ceremony coverage, online gallery',p2:'Pkg 2 | $___ | Ceremony + portraits, prints',p3:'Art District | $___ | Ceremony + Arts District photo walk',p4:'City Site | $___ | Ceremony + Las Vegas landmark stop',foot:'Book at ptphotos.vegas'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.bg;c.fillRect(0,0,W,H);mark(c,K,W/2,70,420,80,ink(K),'center');c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=ink(K);fit(c,K,f.title,W-160,72,900,true);c.fillText(f.title,W/2,250);
+   c.fillStyle=K.c.accent;c.fillRect(W/2-60,280,120,6);
+   [f.p1,f.p2,f.p3,f.p4].filter(Boolean).forEach((l,i)=>{const[n,p,d]=l.split('|').map(s=>(s||'').trim()),y=340+i*215;rr(c,70,y,W-140,185,K.rad*.5);c.fillStyle=K.c.surface;c.fill();
+     c.textAlign='left';setF(c,K,42,800,true);c.fillStyle=ink(K);c.fillText(n,110,y+72);c.textAlign='right';c.fillStyle=K.c.accent;setF(c,K,48,900,true);c.fillText(p||'',W-110,y+74);
+     c.textAlign='left';setF(c,K,26,400);c.fillStyle=sub(K);wrap(c,d||'',110,y+120,W-220,34,2)});
+   c.textAlign='center';setF(c,K,30,600);c.fillStyle=sub(K);c.fillText(f.foot,W/2,H-60)}},
+ {id:'gameday',pack:'photo',name:'Game day / team graphic',w:1080,h:1350,photo:true,note:'Sports graphic for teams like Thrive volleyball.',f:{team:'Team name',vs:'vs. Opponent',when:'Sat · 10:00 AM',where:'Venue',kicker:'GAME DAY'},
+  draw(c,K,f,W,H){photo(c,K,f,0,0,W,H,'action photo');const g=c.createLinearGradient(0,H*.35,0,H);g.addColorStop(0,'#00000000');g.addColorStop(1,'#000000e0');c.fillStyle=g;c.fillRect(0,0,W,H);
+   c.save();c.translate(60,110);c.rotate(-.04);rr(c,0,0,360,80,8);c.fillStyle=K.c.accent;c.fill();c.fillStyle=on(K.c.accent);c.textAlign='center';c.textBaseline='middle';fit(c,K,f.kicker,320,52,900,true);c.fillText(f.kicker,180,42);c.restore();
+   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#fff';fit(c,K,f.team.toUpperCase(),W-120,140,900,true);c.fillText(f.team.toUpperCase(),60,H-330);
+   setF(c,K,54,800,true);c.fillStyle=K.c.accent;c.fillText(f.vs,62,H-255);setF(c,K,36,600);c.fillStyle='#ffffffe0';c.fillText(`${f.when}  ·  ${f.where}`,62,H-190);
+   setF(c,K,24,600);c.fillStyle='#ffffffb0';c.fillText('Photos by',62,H-80);mark(c,K,200,H-112,300,52,'#fff')}},
+ // ---------------- PRINT
+ {id:'card',pack:'print',name:'Business card',w:1050,h:600,note:'3.5 × 2 in at 300 dpi. Add a 1/8 in bleed at the printer if they ask.',f:{name:'Paul',role:'Photographer',phone:'phone',email:'email'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.primary;c.fillRect(0,0,W*.42,H);c.fillStyle=K.c.surface;c.fillRect(W*.42,0,W*.58,H);mark(c,K,W*.21,H/2-60,W*.32,120,on(K.c.primary),'center');
+   c.textAlign='center';setF(c,K,22,600);c.fillStyle=alpha(on(K.c.primary),.8);c.textBaseline='middle';c.fillText((K.tagline||'').toUpperCase(),W*.21,H/2+60);
+   c.textAlign='left';c.textBaseline='alphabetic';const x=W*.42+60;c.fillStyle=ink(K);fit(c,K,f.name,W*.5,60,900,true);c.fillText(f.name,x,200);setF(c,K,28,400);c.fillStyle=K.c.accent;c.fillText(f.role,x,245);
+   setF(c,K,26,400);c.fillStyle=ink(K);[f.phone,f.email,K.web,K.handle].filter(Boolean).forEach((l,i)=>c.fillText(l,x,340+i*46))}},
+ {id:'hangtag',pack:'print',name:'Hang tag',w:600,h:1050,note:'2 × 3.5 in tag at 300 dpi, with punch hole.',f:{product:'Flame Zeke tee',size:'M',price:'$___',line:'Made in Las Vegas'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.bg;c.fillRect(0,0,W,H);c.beginPath();c.arc(W/2,80,26,0,7);c.fillStyle='#00000000';c.save();c.globalCompositeOperation='destination-out';c.fill();c.restore();
+   c.beginPath();c.arc(W/2,80,32,0,7);c.lineWidth=4;c.strokeStyle=alpha(K.c.text,.25);c.stroke();mark(c,K,W/2,190,W-100,140,ink(K),'center');
+   c.fillStyle=K.c.accent;c.fillRect(60,380,W-120,6);c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=ink(K);fit(c,K,f.product,W-100,56,900,true);c.fillText(f.product,W/2,480);
+   setF(c,K,30,600);c.fillStyle=sub(K);c.fillText('SIZE  '+f.size,W/2,560);c.fillStyle=ink(K);setF(c,K,92,900,true);c.fillText(f.price,W/2,720);setF(c,K,24,600);c.fillStyle=sub(K);c.fillText(f.line.toUpperCase(),W/2,H-120);c.fillText(K.web||K.handle,W/2,H-80)}},
+ {id:'price',pack:'print',name:'Price tag',w:700,h:320,note:'Shelf / table price card for events and pop-ups.',f:{item:'Custom embroidery',price:'$___',small:'per piece'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.surface;c.fillRect(0,0,W,H);c.fillStyle=K.c.primary;c.fillRect(0,0,22,H);c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=ink(K);fit(c,K,f.item,W-120,48,800,true);c.fillText(f.item,70,100);
+   setF(c,K,120,900,true);c.fillStyle=K.c.accent;c.fillText(f.price,66,240);setF(c,K,26,400);c.fillStyle=sub(K);c.fillText(f.small,70,285);mark(c,K,W-40,H-90,220,60,sub(K),'right')}},
+ {id:'sticker',pack:'print',name:'Sticker',w:900,h:900,transparent:true,note:'Round die-cut sticker with white border (transparent outside).',f:{top:'SKATE THE WORLD',bottom:'SKAPA.WORLD'},
+  draw(c,K,f,W,H){c.clearRect(0,0,W,H);c.beginPath();c.arc(W/2,H/2,W/2-6,0,7);c.fillStyle='#ffffff';c.fill();c.beginPath();c.arc(W/2,H/2,W/2-40,0,7);c.fillStyle=K.c.primary;c.fill();
+   c.beginPath();c.arc(W/2,H/2,W/2-130,0,7);c.fillStyle=K.c.bg;c.fill();mark(c,K,W/2,H/2-90,W*.5,180,on(K.c.bg),'center');
+   const arc=(txt,r,start,dir)=>{setF(c,K,46,800,true);c.fillStyle=on(K.c.primary);c.textAlign='center';c.textBaseline='middle';const chars=txt.split(''),step=dir*0.11;let a=start-step*(chars.length-1)/2;
+     for(const ch of chars){c.save();c.translate(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);c.rotate(a+dir*Math.PI/2);c.fillText(ch,0,0);c.restore();a+=step}};
+   arc(f.top,W/2-86,-Math.PI/2,1);arc(f.bottom,W/2-86,Math.PI/2,-1)}},
+ {id:'flyer',pack:'print',name:'Flyer',w:1275,h:1650,photo:true,note:'Letter size at 150 dpi (print 8.5 × 11 in). Use 2× for 300 dpi.',f:{head:'Holiday mini sessions',sub:'20-minute family portraits · edited gallery',when:'Saturdays in December',cta:'Book at ptphotos.vegas'},
+  draw(c,K,f,W,H){c.fillStyle=K.c.bg;c.fillRect(0,0,W,H);photo(c,K,f,0,0,W,H*.55,'flyer photo');mark(c,K,70,H*.55+60,420,90,ink(K));
+   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=ink(K);fit(c,K,f.head,W-140,110,900,true);c.fillText(f.head,70,H*.55+260);setF(c,K,40,400);c.fillStyle=sub(K);wrap(c,f.sub,72,H*.55+330,W-140,52,2);
+   rr(c,70,H-260,W-140,120,K.rad*.6);c.fillStyle=K.c.primary;c.fill();c.textAlign='center';c.textBaseline='middle';c.fillStyle=on(K.c.primary);setF(c,K,44,800,true);c.fillText(`${f.when}  ·  ${f.cta}`,W/2,H-200)}}
+];
+
+/* ---------- state ---------- */
+const U={kits:[],k:0,pack:'web',sel:'buttons',f:{},photos:{}};
+try{const s=JSON.parse(localStorage.getItem('uiLab2')||'null');if(s){U.kits=s.kits;U.k=s.k||0;U.f=s.f||{};U.pack=s.pack||'web';U.sel=s.sel||'buttons'}}catch(e){}
+if(!U.kits||!U.kits.length)U.kits=JSON.parse(JSON.stringify(DEFAULT_KITS));
+const save=()=>{try{localStorage.setItem('uiLab2',JSON.stringify({kits:U.kits.map(k=>({...k,_logo:undefined})),k:U.k,f:U.f,pack:U.pack,sel:U.sel}))}catch(e){toast('Logo too big to remember; it works until you close the page')}};
+const kit=()=>U.kits[U.k];
+const tpl=()=>T.find(t=>t.id===U.sel);
+const fields=t=>{const f=Object.assign({},t.f,(U.f[kit().id]||{})[t.id]||{});f._img=U.photos[t.id]||null;return f};
+async function loadLogo(K){if(K.logo&&!K._logo){await new Promise(r=>{const i=new Image();i.onload=()=>{K._logo=i;r()};i.onerror=r;i.src=K.logo})}}
+
+/* ---------- render ---------- */
+function render(t,scale=1){const c=document.createElement('canvas');c.width=t.w*scale;c.height=t.h*scale;const x=c.getContext('2d');x.scale(scale,scale);x.imageSmoothingQuality='high';
+  try{t.draw(x,kit(),fields(t),t.w,t.h)}catch(e){x.fillStyle='#300';x.fillRect(0,0,t.w,t.h);x.fillStyle='#fff';x.fillText('render error: '+e.message,20,30)}return c}
+function drawBig(){const t=tpl(),c=render(t,1),big=$('big');big.width=c.width;big.height=c.height;big.getContext('2d').drawImage(c,0,0);
+  big.style.aspectRatio=`${t.w}/${t.h}`;big.style.background=t.transparent?'transparent':''}
+let thumbT=0;function drawStrip(){const list=T.filter(t=>t.pack===U.pack);
+  $('strip').innerHTML=list.map(t=>`<div class="tpl ${t.id===U.sel?'on':''}" data-t="${t.id}"><div class="th"><img id="th-${t.id}" alt=""></div><div class="nm">${esc(t.name)}</div><div class="sz">${t.w}×${t.h}</div></div>`).join('');
+  clearTimeout(thumbT);thumbT=setTimeout(()=>list.forEach(t=>{const c=render(t,Math.min(1,300/Math.max(t.w,t.h)));const im=$('th-'+t.id);if(im)im.src=c.toDataURL()}),30)}
+function renderFields(){const t=tpl(),f=fields(t);$('tplName').textContent=t.name;$('tplInfo').textContent=t.note+`  ${t.w}×${t.h} px.`;
+  $('fields').innerHTML=Object.keys(t.f).map(k=>{const v=f[k];const lab={a:'Button 1',b:'Button 2',d:'Button 3',head:'Headline',sub:'Subline',cta:'Button',p1:'Line 1  (name | price | details)',p2:'Line 2',p3:'Line 3',p4:'Line 4'}[k]||k[0].toUpperCase()+k.slice(1);
+    if(t.sel&&t.sel[k])return`<div class="fld"><div class="muted">${lab}</div><select data-k="${k}">${t.sel[k].map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></div>`;
+    return String(v).includes('\n')||k==='items'?`<div class="fld"><div class="muted">${lab} (one per line)</div><textarea data-k="${k}">${esc(v)}</textarea></div>`:`<div class="fld"><div class="muted">${lab}</div><input type="text" data-k="${k}" value="${esc(v)}"></div>`}).join('');
+  $('photoBox').hidden=!t.photo;$('expNote').textContent=t.transparent?'Saves with a transparent background.':t.pack==='print'?'Print size at 300 dpi; 2× for extra-large prints.':'Save PNG is the right size for the web; 2× for retina.'}
+function renderKits(){
+  $('kits').innerHTML=U.kits.map((k,i)=>`<div class="kit ${i===U.k?'on':''}" data-k="${i}"><b>${esc(k.name)}</b><span class="sw">${['primary','accent','bg','surface'].map(n=>`<i style="background:${k.c[n]}"></i>`).join('')}</span></div>`).join('');
+  const K=kit();$('kWord').value=K.word||'';$('kTag').value=K.tagline||'';$('kWeb').value=K.web||'';$('kHandle').value=K.handle||'';$('kName').value=K.name;
+  $('logoPrev').innerHTML=K.logo?`<img src="${K.logo}" alt="logo">`:'<span class="muted">No logo yet: the name is used</span>';
+  $('kColors').innerHTML=COLORS.map(([k,n])=>`<div class="crow">${n}<input type="color" data-c="${k}" value="${K.c[k]}"></div>`).join('');
+  ['kDisp','kFont'].forEach(id=>$(id).innerHTML=FONTS.map(f=>`<option ${f===(id==='kDisp'?K.disp:K.font)?'selected':''}>${f}</option>`).join(''));
+  document.querySelectorAll('#kStyle span').forEach(s=>s.classList.toggle('on',s.dataset.v===K.style));$('kRad').value=K.rad;
+  document.documentElement.style.setProperty('--accent',lum(K.c.primary)<.12||lum(K.c.primary)>.9?K.c.accent:K.c.primary)}
+function renderPacks(){$('packs').innerHTML=PACKS.map(([id,n])=>`<button class="${id===U.pack?'on':''}" data-p="${id}">${n}</button>`).join('')}
+function all(){renderPacks();renderKits();renderFields();drawBig();drawStrip()}
+let rq=0;const redraw=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{drawBig();drawStrip()})};
+function fontsThen(fn){const K=kit();Promise.all([K.disp,K.font].flatMap(f=>['400','700','800','900'].map(w=>document.fonts.load(`${w} 30px "${f}"`)))).catch(()=>{}).finally(fn)}
+
+/* ---------- events ---------- */
+$('packs').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;U.pack=b.dataset.p;U.sel=T.find(t=>t.pack===U.pack).id;save();all()};
+$('strip').onclick=e=>{const el=e.target.closest('[data-t]');if(!el)return;U.sel=el.dataset.t;save();renderFields();drawBig();document.querySelectorAll('.tpl').forEach(x=>x.classList.toggle('on',x===el))};
+$('kits').onclick=async e=>{const k=e.target.closest('[data-k]');if(!k)return;U.k=+k.dataset.k;save();await loadLogo(kit());renderKits();renderFields();fontsThen(redraw)};
+const kf=(id,key)=>$(id).oninput=e=>{kit()[key]=e.target.value;save();if(key==='name')renderKits();redraw()};
+kf('kWord','word');kf('kTag','tagline');kf('kWeb','web');kf('kHandle','handle');
+$('kName').oninput=e=>{kit().name=e.target.value;save();renderKits()};
+$('kColors').oninput=e=>{const k=e.target.dataset.c;if(!k)return;kit().c[k]=e.target.value;save();redraw();document.querySelectorAll('#kits .kit.on .sw i').forEach((i,n)=>i.style.background=kit().c[['primary','accent','bg','surface'][n]])};
+$('kDisp').onchange=e=>{kit().disp=e.target.value;save();fontsThen(redraw)};$('kFont').onchange=e=>{kit().font=e.target.value;save();fontsThen(redraw)};
+$('kStyle').onclick=e=>{const s=e.target.closest('[data-v]');if(!s)return;kit().style=s.dataset.v;save();renderKits();redraw()};
+$('kRad').oninput=e=>{kit().rad=+e.target.value;save();redraw()};
+$('logoUp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{const K=kit();K.logo=r.result;K._logo=null;await loadLogo(K);save();renderKits();redraw()};r.readAsDataURL(f);e.target.value=''};
+$('logoClear').onclick=()=>{const K=kit();K.logo=null;K._logo=null;save();renderKits();redraw()};
+$('kitNew').onclick=()=>{const n=JSON.parse(JSON.stringify(DEFAULT_KITS[0]));Object.assign(n,{id:'k'+Date.now(),name:'New brand',word:'Your brand',tagline:'',web:'',handle:'',logo:null});U.kits.push(n);U.k=U.kits.length-1;save();all()};
+$('kitDup').onclick=()=>{const n=JSON.parse(JSON.stringify({...kit(),_logo:undefined}));n.id='k'+Date.now();n.name+=' copy';U.kits.push(n);U.k=U.kits.length-1;save();loadLogo(n).then(all)};
+$('kitDel').onclick=()=>{if(U.kits.length<2){toast('Keep at least one kit');return}const n=kit().name;U.kits.splice(U.k,1);U.k=0;save();all();toast(`Deleted "${n}"`)};
+$('kitExp').onclick=()=>download(new Blob([JSON.stringify({...kit(),_logo:undefined},null,2)],{type:'application/json'}),kit().name.replace(/\W+/g,'-')+'-brand-kit.json');
+$('kitImp').onchange=async e=>{try{const k=JSON.parse(await e.target.files[0].text());if(!k.c)throw 0;k.id='k'+Date.now();U.kits.push(k);U.k=U.kits.length-1;save();await loadLogo(k);fontsThen(all);toast('Kit loaded')}catch(err){toast('That file is not a UI Lab kit')}};
+$('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const kid=kit().id;U.f[kid]=U.f[kid]||{};U.f[kid][U.sel]=Object.assign({},U.f[kid][U.sel]||{},{[k]:e.target.value});save();redraw()});
+$('resetTpl').onclick=()=>{const kid=kit().id;if(U.f[kid])delete U.f[kid][U.sel];save();renderFields();redraw()};
+$('photoUp').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{U.photos[U.sel]=i;redraw()};i.src=URL.createObjectURL(f);e.target.value=''};
+$('photoClear').onclick=()=>{delete U.photos[U.sel];redraw()};
+const fname=t=>`${kit().name.replace(/\W+/g,'-')}-${t.id}`;
+document.querySelector('aside.r').addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;const t=tpl();render(t,+x).toBlob(b=>download(b,`${fname(t)}${x==='1'?'':'@'+x+'x'}.png`),'image/png')});
+$('expPack').onclick=async()=>{if(!window.JSZip){toast('Zip helper not loaded (offline?)');return}const z=new JSZip(),blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+  for(const t of T.filter(t=>t.pack===U.pack))z.file(`${fname(t)}.png`,await blob(render(t,1)));
+  z.file('brand-kit.json',JSON.stringify({...kit(),_logo:undefined},null,2));download(await z.generateAsync({type:'blob'}),`${kit().name.replace(/\W+/g,'-')}-${U.pack}-pack.zip`)};
+loadLogo(kit()).then(()=>{all();fontsThen(all)});document.fonts&&document.fonts.ready.then(redraw);
+}
+</script>
+</body>
+</html>
