@@ -33,18 +33,20 @@
   <label>Zoom <select id="zoom"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select>×</label>
   <label>Show <select id="show"><option value="both">Day and bonus night</option><option value="day">Day only</option><option value="night">Bonus night only</option></select></label>
   <button id="lights" class="on" aria-pressed="true">Lights on</button>
+  <button id="zeke" class="on" aria-pressed="true">Zeke on</button>
+  <label>Zeke line <input id="zy" type="range" min="200" max="366" step="1" value="316"><output id="zyv">316</output></label>
   <button id="pause" aria-pressed="false">Pause</button>
   <label>Light speed <input id="spd" type="range" min="0" max="3" step=".1" value="1"></label>
   <label>Brightness <input id="str" type="range" min="0" max="2" step=".05" value="1"></label>
 </header>
 <main>
-  <p class="note">Every panel is drawn at whole-number zoom with no smoothing, so each pixel stays a hard square. The bonus night panels play the same casino lights as the level: three groups of lit windows and signs chasing through pink, yellow, green, cyan, purple and orange.</p>
+  <p class="note">Zeke rides across every panel at the game's ground line and size, so you can check he never melts into the background; drag Zeke line to move him up or down. Every panel is drawn at whole-number zoom with no smoothing, so each pixel stays a hard square. The bonus night panels play the same casino lights as the level: three groups of lit windows and signs chasing through pink, yellow, green, cyan, purple and orange.</p>
   <div id="out"></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const imgs={};const load=s=>imgs[s]||(imgs[s]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}));
-let panels=[],paused=false,pauseT=0,lightsOn=true;
+let panels=[],paused=false,pauseT=0,lightsOn=true,zekeOn=true,zeke=null,zt=0;
 const LC=document.createElement('canvas'),LX=LC.getContext('2d');
 async function init(){
   const d=await (await fetch('levels/levels.json',{cache:'no-cache'})).json(),L=d.levels||d;
@@ -53,24 +55,31 @@ async function init(){
     panels.push({name:x.name+(x.src.length>1?' '+String.fromCharCode(65+j):''),day:s,night:nx&&nx.src[j],lights:nx&&nx.lights,j})}));
   $('pick').innerHTML='<option value="all">All panels</option>'+panels.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');
   for(const p of panels){p.di=await load(p.day);p.ni=p.night&&await load(p.night);p.mi=[];if(p.lights&&p.lights.src[p.j])p.mi=await Promise.all(p.lights.src[p.j].map(load))}
-  build();requestAnimationFrame(loop)}
+  zeke=await load('models/zeke/64-skating-no-shadow.png');build();requestAnimationFrame(loop)}
 function build(){const z=+$('zoom').value,sel=$('pick').value,show=$('show').value;let h='';
   panels.forEach((p,i)=>{if(sel!=='all'&&+sel!==i)return;h+=`<section><h2>${p.name}</h2><div class="row">`;
     if(show!=='night'&&p.di)h+=`<div><div class="cap">Day · ${p.di.width}×${p.di.height}</div><div class="scroll"><canvas class="day" data-k="d${i}" width="${p.di.width}" height="${p.di.height}" style="width:${p.di.width*z}px;height:${p.di.height*z}px"></canvas></div></div>`;
     if(show!=='day'&&p.ni)h+=`<div><div class="cap">Bonus night${p.mi.length?' · casino lights':''} · ${p.ni.width}×${p.ni.height}</div><div class="scroll"><canvas data-k="n${i}" width="${p.ni.width}" height="${p.ni.height}" style="width:${p.ni.width*z}px;height:${p.ni.height*z}px"></canvas></div></div>`;
     h+='</div></section>'});
-  $('out').innerHTML=h;document.querySelectorAll('canvas[data-k^=d]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(p.di,0,0)})}
+  $('out').innerHTML=h}
+/* Zeke rides across at the level's ground line, the same size the game draws him (0.8), so you can check he stands out */
+function drawZeke(x,w){if(!zekeOn||!zeke)return;const fw=zeke.width/6,k=.8,span=w+fw*k*2,px=Math.round((zt*70)%span-fw*k),fy=+$('zy').value,f=Math.floor(zt*10)%6;
+  x.imageSmoothingEnabled=false;x.drawImage(zeke,f*fw,0,fw,zeke.height,px,Math.round(fy-zeke.height*k),Math.round(fw*k),Math.round(zeke.height*k))}
 let clock=0,last=performance.now();
-function loop(t){const dt=(t-last)/1000;last=t;if(!paused)clock+=dt*(+$('spd').value);
+function loop(t){const dt=(t-last)/1000;last=t;if(!paused){clock+=dt*(+$('spd').value);zt+=dt}
+  document.querySelectorAll('canvas[data-k^=d]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(p.di,0,0);drawZeke(x,c.width)});
   document.querySelectorAll('canvas[data-k^=n]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(p.ni,0,0);
     if(!lightsOn||!p.lights)return;const cols=p.lights.colors,n=cols.length,k=+$('str').value;
     p.mi.forEach((m,g)=>{if(!m)return;const ci=(Math.floor(clock*p.lights.speed)+g*2+p.j)%n,a=Math.min(1,(p.lights.strength||.9)*k*(.55+.45*Math.sin(clock*5+g*2.1)));
       if(LC.width!==m.width||LC.height!==m.height){LC.width=m.width;LC.height=m.height}
       LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
       x.save();x.globalAlpha=Math.max(0,a);x.globalCompositeOperation='lighter';x.drawImage(LC,0,0);x.restore()})});
+  document.querySelectorAll('canvas[data-k^=n]').forEach(c=>drawZeke(c.getContext('2d'),c.width));
   requestAnimationFrame(loop)}
 ['zoom','pick','show'].forEach(id=>$(id).onchange=build);
 $('lights').onclick=e=>{lightsOn=!lightsOn;e.target.classList.toggle('on',lightsOn);e.target.setAttribute('aria-pressed',lightsOn);e.target.textContent=lightsOn?'Lights on':'Lights off'};
+$('zeke').onclick=e=>{zekeOn=!zekeOn;e.target.classList.toggle('on',zekeOn);e.target.setAttribute('aria-pressed',zekeOn);e.target.textContent=zekeOn?'Zeke on':'Zeke off'};
+$('zy').oninput=e=>$('zyv').value=e.target.value;
 $('pause').onclick=e=>{paused=!paused;e.target.classList.toggle('on',paused);e.target.setAttribute('aria-pressed',paused);e.target.textContent=paused?'Play':'Pause'};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;$('pause').textContent='Play';$('pause').classList.add('on')}
 init();
