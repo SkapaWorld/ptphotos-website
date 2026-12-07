@@ -1095,6 +1095,7 @@ const Levels=(()=>{
       const frames=x.fps?[x.src[Math.floor(t/1000*x.fps)%x.src.length]]:x.src,ims=frames.map(s=>L.imgs[s]&&L.imgs[s].__i).filter(Boolean);if(!ims.length)return;
       const sw=ims.reduce((a,i)=>a+i.width,0),off=((L.cam*x.speed)%sw+sw)%sw;let px=-off;
       while(px<W){for(let j=0;j<ims.length;j++){const i=ims[j];const y=x.anchor==='top'?x.y:x.y-i.height;if(px+i.width>0&&px<W){c.drawImage(i,Math.round(px),y);if(x.lights)drawLights(c,x,j,Math.round(px),y,t)}px+=i.width}}});
+    try{drawFlyers(c,t,W)}catch(e){}
     if(g.o){c.filter='none';c.globalCompositeOperation=g.m;c.fillStyle=g.o;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
     c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none');
     const sp=street().speed;worldW=worldW||W;
@@ -1176,6 +1177,22 @@ const Levels=(()=>{
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
   function intro(){try{renderSpots()}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces */
+  function drawFlyers(c,t,W){const fl=L.cur.flyers;if(!fl)return;const now=(t||performance.now())/1000;
+    for(const f of fl){const sh=sheetByPath(f.path),im=sh&&actorImg(f.path);if(!im)continue;const n=f.frames||sh.frames||1,fw=sh.w/n,k=f.scale||.6;
+      const cyc=((now+(f.offset||0))%f.period),fly=(W+fw*k*2)/f.speed;if(cyc>fly)continue;const p=cyc/fly;
+      const x=f.dir===1?-fw*k+p*(W+fw*k*2):W+fw*k-p*(W+fw*k*2),y=f.y+Math.sin(now*(f.bobSpeed||1.6))*(f.bob||10);
+      c.save();c.imageSmoothingEnabled=false;c.filter='none';if(f.glow){c.shadowColor=f.glow;c.shadowBlur=12}
+      c.drawImage(im,(Math.floor(now*(f.fps||10))%n)*fw,0,fw,sh.h,Math.round(x-fw*k/2),Math.round(y-sh.h*k/2),fw*k,sh.h*k);c.restore();
+      if(f.lightning)drawBolt(c,f.lightning,now,x,y+sh.h*k*.25,W)}}
+  /* lightning: a jagged bolt from the caster to the ground every few seconds, with a sky flash and sparks */
+  function drawBolt(c,o,now,x0,y0,W){const ev=o.every||3,i=Math.floor(now/ev),ph=now-i*ev,dur=o.dur||.38;if(ph>dur)return;let sd=i*9301+49297;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+    const gx=x0+(rnd()-.5)*(o.spread||260),gy=o.ground||300,pts=[[x0,y0]],seg=10;for(let k=1;k<seg;k++){const t=k/seg;pts.push([x0+(gx-x0)*t+(rnd()-.5)*28,y0+(gy-y0)*t])}pts.push([gx,gy]);
+    const a=1-ph/dur,flick=(Math.floor(ph*30)%2)?1:.55;c.save();c.filter='none';if(ph<.08){c.fillStyle='rgba(200,220,255,'+(.18*(1-ph/.08))+')';c.fillRect(0,0,W,c.canvas.height)}
+    const path=ps=>{c.beginPath();c.moveTo(ps[0][0],ps[0][1]);for(const q of ps)c.lineTo(q[0],q[1]);c.stroke()};c.lineJoin='miter';
+    c.globalAlpha=a*flick;c.shadowColor=o.color||'#7af7ff';c.shadowBlur=16;c.strokeStyle=o.color||'#7af7ff';c.lineWidth=4;path(pts);c.shadowBlur=0;c.strokeStyle='#ffffff';c.lineWidth=2;path(pts);
+    const b=3+Math.floor(rnd()*4),br=[pts[b]];for(let k=1;k<5;k++)br.push([pts[b][0]+(rnd()-.3)*18*k,pts[b][1]+k*9]);c.lineWidth=1;c.strokeStyle=o.color||'#7af7ff';path(br);
+    c.fillStyle='#fff';for(let k=0;k<10;k++){const ang=rnd()*Math.PI,rr=4+rnd()*16*(1-a+.3);c.fillRect(Math.round(gx+Math.cos(ang)*rr),Math.round(gy-Math.sin(ang)*rr),2,2)}c.restore()}
   /* casino lights: lit windows/signs in 3 chase groups, each cycling through the layer's colors and pulsing */
   const LC=document.createElement('canvas'),LX=LC.getContext('2d');
   function drawLights(c,x,j,px,y,t){const set=x.lights.src[j];if(!set)return;const now=(t||performance.now())/1000,cols=x.lights.colors,n=cols.length;

@@ -3129,6 +3129,28 @@
   "slotLand": {
    "x": 260,
    "ground": 316
-  }
+  },
+  "flyers": [
+   {
+    "path": "preloaded/models/druid/x331-druid-floating-1.png",
+    "frames": 16,
+    "fps": 10,
+    "scale": 0.85,
+    "y": 62,
+    "bob": 14,
+    "speed": 70,
+    "period": 24,
+    "offset": 4,
+    "dir": -1,
+    "glow": "#ffd60a",
+    "lightning": {
+     "every": 2.6,
+     "dur": 0.4,
+     "ground": 318,
+     "spread": 280,
+     "color": "#7af7ff"
+    }
+   }
+  ]
  }
 ]
