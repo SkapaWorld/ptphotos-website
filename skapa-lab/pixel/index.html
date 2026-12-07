@@ -1132,12 +1132,11 @@ const Levels=(()=>{
   function cutPut(c,path,n,fi,x,y,flip,alpha,from){const sh=sheetByPath(path),im=sh&&actorImg(path);if(!im)return;const fw=sh.w/n,f=((fi%n)+n)%n;c.save();c.imageSmoothingEnabled=false;if(alpha!=null)c.globalAlpha=Math.max(0,Math.min(1,alpha));
     if(flip){c.translate(Math.round(x),0);c.scale(-1,1);c.drawImage(im,f*fw,0,fw,sh.h,Math.round(-fw/2),Math.round(y-sh.h),fw,sh.h)}else c.drawImage(im,f*fw,0,fw,sh.h,Math.round(x-fw/2),Math.round(y-sh.h),fw,sh.h);c.restore()}
   /* the train with a window cut into the car, Zeke looking out of it, and the car door that slides open at the stop */
-  function cutTrain(open){const tr=fimg('levels/train-tracks/train/train.png');if(!tr)return null;const key=(open||0).toFixed(2)+'|'+JSON.stringify(lvOutfit('Zeke').swaps);
-    if(L.cutTr&&L.cutTr.k===key)return L.cutTr.c;const c=L.cutTr&&L.cutTr.c||document.createElement('canvas');c.width=tr.width;c.height=tr.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(tr,0,0);
-    const wx=398,wy=16,ww=34,wh=24;x.fillStyle='#2a2f3a';x.fillRect(wx-1,wy-1,ww+2,wh+2);x.fillStyle='#3d5f80';x.fillRect(wx,wy,ww,wh);
-    const z=actorImg(CZ+'x328-walk.png');if(z&&!open){x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();x.drawImage(z,0,0,64,64,wx+ww/2-31,wy-9,64,64);x.restore()}
-    x.fillStyle='rgba(255,255,255,.28)';for(let i=0;i<6;i++){x.fillRect(wx+3+i,wy+2+i,1,1);x.fillRect(wx+6+i,wy+2+i,1,1)}
-    if(open){const dx=298,dy=14,dw=26,dh=42,o=Math.round(dw*open);x.fillStyle='#14161c';x.fillRect(dx,dy,o,dh);x.fillStyle='#262b34';x.fillRect(dx+o,dy,1,dh)}
+  function cutTrain(open){const tr=fimg('levels/train-tracks/subway/subway-train.png');if(!tr)return null;const fi=Math.round((open||0)*5),fw=tr.width/6,key=fi+'|'+JSON.stringify(lvOutfit('Zeke').swaps);
+    if(L.cutTr&&L.cutTr.k===key)return L.cutTr.c;const c=L.cutTr&&L.cutTr.c||document.createElement('canvas');c.width=fw;c.height=tr.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(tr,fi*fw,0,fw,tr.height,0,0,fw,tr.height);
+    /* Zeke at the lead car's window until the doors open */
+    const wx=140,wy=16,ww=22,wh=22,z=actorImg(CZ+'x328-walk.png');if(z&&!fi){x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();x.drawImage(z,0,0,64,64,wx+ww/2-31,wy-7,64,64);x.restore();
+      x.fillStyle='rgba(127,166,200,.55)';for(let i=0;i<5;i++){x.fillRect(wx+2+i,wy+1+i,1,1);x.fillRect(wx+6+i,wy+1+i,1,1)}}
     L.cutTr={k:key,c};return c}
   function cutHud(show){let h=document.getElementById('cutHud');if(!h){h=document.createElement('div');h.id='cutHud';h.className='cuthud';$('sceneBox').appendChild(h)}
     if(show==='skip'){h.hidden=false;h.innerHTML='<button type="button" class="cutskip" id="cutSkip">Skip</button>';$('cutSkip').onclick=()=>cutChoose(null)}
@@ -1160,8 +1159,8 @@ const Levels=(()=>{
     const sx=u<3.5?W+10-(W-30)*ease(u/3.5):20,ty=214;
     const open=u<22.3?0:Math.min(1,(u-22.3)/.5);const tr=cutTrain(open);if(tr)c.drawImage(tr,Math.round(sx),ty-tr.height);
     /* Zia flies in to Zeke, rides beside the train, ducks out left, then loops back writing LOVE YOU in the sky like her points fly-by */
-    if(u>2.2&&u<6.5){const p=ease((u-2.2)/4.3);cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),W+50-(W+50-(sx+400))*p,96+Math.sin(u*2.2)*5,false)}
-    else if(u>=6.5&&u<9.6){const zx=(sx+400)-(u>9?Math.pow((u-9)/.6,2)*(sx+460):0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,96+Math.sin(u*2.2)*5,false)}
+    if(u>2.2&&u<6.5){const p=ease((u-2.2)/4.3);cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),W+50-(W+50-(sx+150))*p,92+Math.sin(u*2.2)*5,false)}
+    else if(u>=6.5&&u<9.6){const zx=(sx+150)-(u>9?Math.pow((u-9)/.6,2)*(sx+210):0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,92+Math.sin(u*2.2)*5,false)}
     const SW=[40,78,93,115,139,161,185,209,233,253,275,299,316,335,353,371,391,409,424,443,458,476,492,509,526,547,565,590,640,700,700,700,700,700],ox=-30,oy=-8;
     if(u>9.8&&u<15){const k=Math.min(33,Math.floor((u-9.8)*12)),txt=fimg('levels/train-tracks/zia/love-you-cloud.png'),tx=ox+200,ty=oy+60;
       if(txt){const rev=Math.max(0,Math.min(txt.width,ox+SW[k]-tx-6)),al=u<13.4?1:Math.max(0,1-(u-13.4)/1.6),drift=u>12.6?(u-12.6)*6:0;
@@ -1176,7 +1175,7 @@ const Levels=(()=>{
       else if(u>=16.25){src='models/druid/x335-druid-die.png';n=29;f=Math.min(28,Math.floor((u-16.25)*14))}
       const im=fimg(src);if(im){c.save();if(u<16.25){c.shadowColor='#ffd27a';c.shadowBlur=8}c.drawImage(im,f*128,0,128,128,Math.round(dx-64),Math.round(dy-64),128,128);c.restore()}}
     /* Zeke steps off */
-    if(u>22.8){const q=Math.min(1,(u-22.8)/1.5);cutPut(c,CZ+'x328-walk.png',8,q<1?Math.floor(u*10):0,sx+311,ty-28+30*q,false)}
+    if(u>22.8){const q=Math.min(1,(u-22.8)/1.5);cutPut(c,CZ+'x328-walk.png',8,q<1?Math.floor(u*10):0,sx+201,ty-22+30*q,false)}
     if(u<.6){c.fillStyle='rgba(0,0,0,'+(1-u/.6)+')';c.fillRect(0,0,W,H)}
     if(u>24.4&&!C.asked){C.asked=true;cutHud('choose')}
     c.restore()}
