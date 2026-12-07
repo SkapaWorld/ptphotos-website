@@ -667,7 +667,7 @@ function renderMenu(){
 }
 async function loadPreloaded(){
   try{
-    const list=await (await fetch('models/models.json')).json();
+    const list=await (await fetch('models/models.json',{cache:'no-cache'})).json();
     let done=0;const tick=()=>{done++;if(done%10===0)$('modelMenu').innerHTML=`<option>Loading models… ${done}/${list.length}</option>`};
     const getMask=async u=>{const mb=await createImageBitmap(await (await fetch(u)).blob());const c=new OffscreenCanvas(mb.width,mb.height),x=c.getContext('2d');x.drawImage(mb,0,0);
       const md=x.getImageData(0,0,mb.width,mb.height).data,mask=new Uint8Array(md.length/4);for(let k=0;k<mask.length;k++)mask[k]=md[k*4]>127?1:0;return mask};

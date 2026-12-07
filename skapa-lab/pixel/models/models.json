@@ -556,7 +556,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Gold shirt",
+  "name": "360 · Gold shirt",
   "file": "models/zeke/nft-00-gold-shirt.png",
   "w": 512,
   "h": 77,
@@ -565,7 +565,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Orange camo",
+  "name": "360 · Orange camo",
   "file": "models/zeke/nft-01-orange-camo.png",
   "w": 512,
   "h": 77,
@@ -574,7 +574,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 OG polo",
+  "name": "360 · OG polo",
   "file": "models/zeke/nft-02-og-polo-shirt.png",
   "w": 512,
   "h": 77,
@@ -583,7 +583,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Two color",
+  "name": "360 · Two color",
   "file": "models/zeke/nft-03-two-color.png",
   "w": 512,
   "h": 77,
@@ -592,7 +592,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue shirt",
+  "name": "360 · Blue shirt",
   "file": "models/zeke/nft-04-blue-shirt.png",
   "w": 512,
   "h": 77,
@@ -601,7 +601,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Camo",
+  "name": "360 · Camo",
   "file": "models/zeke/nft-05-camo.png",
   "w": 512,
   "h": 77,
@@ -610,7 +610,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Lavender checkered tee",
+  "name": "360 · Lavender checkered tee",
   "file": "models/zeke/nft-06-lavender-checkered-tee.png",
   "w": 512,
   "h": 77,
@@ -619,7 +619,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue purple hoodie",
+  "name": "360 · Blue purple hoodie",
   "file": "models/zeke/nft-07-blue-purple-hoodie.png",
   "w": 512,
   "h": 77,
@@ -628,7 +628,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Gold shirt, no logo",
+  "name": "360 · Gold shirt, no logo",
   "file": "models/zeke/nft-08-gold-shirt-no-designer.png",
   "w": 512,
   "h": 77,
@@ -637,7 +637,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Grey checkered tee",
+  "name": "360 · Grey checkered tee",
   "file": "models/zeke/nft-09-grey-checkered-tee.png",
   "w": 512,
   "h": 77,
@@ -646,7 +646,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue polo shirt",
+  "name": "360 · Blue polo shirt",
   "file": "models/zeke/nft-10-blue-polo-shirt.png",
   "w": 512,
   "h": 77,
@@ -655,7 +655,7 @@
  },
  {
   "char": "Zia",
-  "name": "NFT \u00b7 Red classic camera",
+  "name": "NFT · Red classic camera",
   "file": "models/zia/nft-11-zia-red-classic-camera.png",
   "w": 960,
   "h": 80,
@@ -664,7 +664,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue shirt, no backpack",
+  "name": "360 · Blue shirt, no backpack",
   "file": "models/zeke/nft-12-blue-shirt.png",
   "w": 512,
   "h": 77,
@@ -673,7 +673,7 @@
  },
  {
   "char": "Zia",
-  "name": "360 \u00b7 OG",
+  "name": "360 · OG",
   "file": "models/zia/nft-13-ziaog.png",
   "w": 640,
   "h": 80,
@@ -682,7 +682,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Freddy",
+  "name": "360 · Freddy",
   "file": "models/zeke/nft-14-freddy.png",
   "w": 512,
   "h": 77,
@@ -691,7 +691,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 OG 2",
+  "name": "360 · OG 2",
   "file": "models/zeke/nft-15-og.png",
   "w": 512,
   "h": 77,
@@ -700,7 +700,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Green purple grandaddy",
+  "name": "360 · Green purple grandaddy",
   "file": "models/zeke/nft-18-green-purple-grandaddy.png",
   "w": 512,
   "h": 77,
@@ -709,7 +709,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Teal tee",
+  "name": "360 · Teal tee",
   "file": "models/zeke/nft-19-teal-teal-tee.png",
   "w": 512,
   "h": 77,
@@ -718,7 +718,7 @@
  },
  {
   "char": "Zeke",
-  "name": "NFT \u00b7 Classic",
+  "name": "NFT · Classic",
   "file": "models/zeke/nft-20-og.png",
   "w": 616,
   "h": 77,
@@ -727,7 +727,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue green Freddy",
+  "name": "360 · Blue green Freddy",
   "file": "models/zeke/nft-21-blue-green-freedy.png",
   "w": 512,
   "h": 77,
@@ -736,7 +736,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Grey tee",
+  "name": "360 · Grey tee",
   "file": "models/zeke/nft-22-grey-tee.png",
   "w": 512,
   "h": 77,
@@ -745,7 +745,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Black and white stripe",
+  "name": "360 · Black and white stripe",
   "file": "models/zeke/nft-23-black-and-white-stripe.png",
   "w": 512,
   "h": 77,
@@ -754,7 +754,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue grey tee",
+  "name": "360 · Blue grey tee",
   "file": "models/zeke/nft-24-bluegrey-tee.png",
   "w": 512,
   "h": 77,
@@ -763,7 +763,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Green tee",
+  "name": "360 · Green tee",
   "file": "models/zeke/nft-25-green-tee.png",
   "w": 512,
   "h": 77,
@@ -772,7 +772,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Spray NFT \u00b7 Spray paint",
+  "name": "Spray NFT · Spray paint",
   "file": "models/zeke/nft-26-spray-paint.png",
   "w": 720,
   "h": 90,
@@ -781,7 +781,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Baby blue tee",
+  "name": "360 · Baby blue tee",
   "file": "models/zeke/nft-27-baby-blue-tee.png",
   "w": 512,
   "h": 77,
@@ -790,7 +790,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 OG black shorts",
+  "name": "360 · OG black shorts",
   "file": "models/zeke/nft-28-og-black-shorts.png",
   "w": 512,
   "h": 77,
@@ -799,7 +799,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Teal grey stripe tee",
+  "name": "360 · Teal grey stripe tee",
   "file": "models/zeke/nft-29-teal-grey-short-strip-sleve.png",
   "w": 512,
   "h": 77,
@@ -808,7 +808,7 @@
  },
  {
   "char": "Zeke",
-  "name": "NFT \u00b7 Purple chain wallet",
+  "name": "NFT · Purple chain wallet",
   "file": "models/zeke/nft-30-purple-chain-wallet.png",
   "w": 616,
   "h": 77,
@@ -817,7 +817,7 @@
  },
  {
   "char": "Zeke",
-  "name": "NFT \u00b7 Blue purple hoodie",
+  "name": "NFT · Blue purple hoodie",
   "file": "models/zeke/nft-31-blue-purple-hoodie.png",
   "w": 616,
   "h": 77,
@@ -826,7 +826,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 OG green, black shorts",
+  "name": "360 · OG green, black shorts",
   "file": "models/zeke/nft-32-og-green-black-shorts.png",
   "w": 512,
   "h": 77,
@@ -835,7 +835,7 @@
  },
  {
   "char": "Zeke",
-  "name": "NFT \u00b7 Red white stripe",
+  "name": "NFT · Red white stripe",
   "file": "models/zeke/nft-33-red-white-stripe.png",
   "w": 616,
   "h": 77,
@@ -844,7 +844,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Purple chain wallet",
+  "name": "360 · Purple chain wallet",
   "file": "models/zeke/nft-35-purple-chain-wallet.png",
   "w": 512,
   "h": 77,
@@ -853,7 +853,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Spray NFT \u00b7 Grape spray paint",
+  "name": "Spray NFT · Grape spray paint",
   "file": "models/zeke/nft-37-grape-spray-paint.png",
   "w": 720,
   "h": 90,
@@ -862,7 +862,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Red white stripe",
+  "name": "360 · Red white stripe",
   "file": "models/zeke/nft-38-red-white-stripe.png",
   "w": 512,
   "h": 77,
@@ -871,7 +871,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 OG 3",
+  "name": "360 · OG 3",
   "file": "models/zeke/nft-41-og.png",
   "w": 512,
   "h": 77,
@@ -880,7 +880,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Green teal tee",
+  "name": "360 · Green teal tee",
   "file": "models/zeke/nft-42-green-teal-tee.png",
   "w": 512,
   "h": 77,
@@ -889,7 +889,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Spray NFT \u00b7 Teal purple spray paint",
+  "name": "Spray NFT · Teal purple spray paint",
   "file": "models/zeke/nft-43-teal-purple-spray-paint.png",
   "w": 720,
   "h": 90,
@@ -898,7 +898,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Brown shirt checkered tee",
+  "name": "360 · Brown shirt checkered tee",
   "file": "models/zeke/nft-44-brown-shirt-checkered-tee.png",
   "w": 512,
   "h": 77,
@@ -907,7 +907,7 @@
  },
  {
   "char": "Zeke",
-  "name": "\u0420\u0443\u043a\u0430\u0432 2",
+  "name": "Рукав 2",
   "file": "models/zeke/x015-2.png",
   "w": 512,
   "h": 77,
@@ -915,13 +915,13 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 2",
+  "char": "Zeke",
+  "name": "Turn · green tee 1",
   "file": "models/effects/x016-2.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
@@ -933,17 +933,17 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 3",
+  "char": "Zeke",
+  "name": "Turn · green tee 2",
   "file": "models/effects/x019-3.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Effects",
-  "name": "\u041a\u0440\u0430\u0441\u043d\u044b\u0438\u0306",
+  "name": "Красный",
   "file": "models/effects/x020-sprite.png",
   "w": 960,
   "h": 30,
@@ -1014,31 +1014,31 @@
   "group": "Animations"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 4",
+  "char": "Zeke",
+  "name": "Turn · green tee 3",
   "file": "models/effects/x049-4.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 5",
+  "char": "Zeke",
+  "name": "Turn · green tee 4",
   "file": "models/effects/x053-5.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
-  "char": "Effects",
-  "name": "Animation (3)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 1",
   "file": "models/effects/x058-animation-3.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
@@ -1050,17 +1050,17 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 7",
+  "char": "Zeke",
+  "name": "Turn · green tee 6",
   "file": "models/effects/x065-7.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
-  "name": "\u0420\u0443\u043a\u0430\u0432\u04301",
+  "name": "Рукава1",
   "file": "models/zeke/x066-1.png",
   "w": 512,
   "h": 77,
@@ -1077,13 +1077,13 @@
   "group": "All"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 6",
+  "char": "Zeke",
+  "name": "Turn · green tee 5",
   "file": "models/effects/x069-6.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
@@ -1105,7 +1105,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u042510",
+  "name": "FX Х10",
   "file": "models/effects/x075-10.png",
   "w": 200,
   "h": 40,
@@ -1123,7 +1123,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04254",
+  "name": "FX Х4",
   "file": "models/effects/x082-4.png",
   "w": 200,
   "h": 40,
@@ -1132,7 +1132,7 @@
  },
  {
   "char": "Effects",
-  "name": "\u041f",
+  "name": "П",
   "file": "models/effects/x090-sprite.png",
   "w": 660,
   "h": 40,
@@ -1141,7 +1141,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04255",
+  "name": "FX Х5",
   "file": "models/effects/x092-5.png",
   "w": 200,
   "h": 40,
@@ -1158,13 +1158,13 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "Animation (8)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 6",
   "file": "models/effects/x095-animation-8.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
@@ -1186,7 +1186,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04257",
+  "name": "FX Х7",
   "file": "models/effects/x101-7.png",
   "w": 200,
   "h": 40,
@@ -1213,7 +1213,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04256",
+  "name": "FX Х6",
   "file": "models/effects/x109-6.png",
   "w": 200,
   "h": 40,
@@ -1239,22 +1239,22 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "Animation (4)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 2",
   "file": "models/effects/x115-animation-4.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
-  "char": "Effects",
-  "name": "Animation (5)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 3",
   "file": "models/effects/x118-animation-5.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zia",
@@ -1285,7 +1285,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04252",
+  "name": "FX Х2",
   "file": "models/effects/x127-2.png",
   "w": 200,
   "h": 40,
@@ -1303,7 +1303,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04253",
+  "name": "FX Х3",
   "file": "models/effects/x131-3.png",
   "w": 200,
   "h": 40,
@@ -1338,13 +1338,13 @@
   "group": "All"
  },
  {
-  "char": "Effects",
-  "name": "Animation (9)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 7",
   "file": "models/effects/x140-animation-9.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zia",
@@ -1402,7 +1402,7 @@
  },
  {
   "char": "Effects",
-  "name": "\u0422\u0440\u0438\u043e",
+  "name": "Трио",
   "file": "models/effects/x167-sprite.png",
   "w": 560,
   "h": 32,
@@ -1410,17 +1410,17 @@
   "group": "All"
  },
  {
-  "char": "Effects",
-  "name": "Animation (6)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 4",
   "file": "models/effects/x171-animation-6.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Effects",
-  "name": "\u042f\u0440\u043a\u0438\u0438\u0306",
+  "name": "Яркий",
   "file": "models/effects/x172-sprite.png",
   "w": 960,
   "h": 30,
@@ -1428,13 +1428,13 @@
   "group": "All"
  },
  {
-  "char": "Effects",
-  "name": "Animation (10)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 8",
   "file": "models/effects/x175-animation-10.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Effects",
@@ -1456,7 +1456,7 @@
  },
  {
   "char": "Zia",
-  "name": "\u0410\u043d\u0433",
+  "name": "Анг",
   "file": "models/zia/x185-sprite.png",
   "w": 960,
   "h": 80,
@@ -1473,13 +1473,13 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "Animation (11)",
+  "char": "Zeke",
+  "name": "Turn · green tee 8",
   "file": "models/effects/x192-animation-11.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zia",
@@ -1500,13 +1500,13 @@
   "group": "All"
  },
  {
-  "char": "Effects",
-  "name": "Animation (7)",
+  "char": "Zeke",
+  "name": "Turn · teal tee 5",
   "file": "models/effects/x195-animation-7.png",
   "w": 60,
   "h": 74,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
@@ -1519,7 +1519,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04258",
+  "name": "FX Х8",
   "file": "models/effects/x201-8.png",
   "w": 200,
   "h": 40,
@@ -1528,7 +1528,7 @@
  },
  {
   "char": "Effects",
-  "name": "FX \u04259",
+  "name": "FX Х9",
   "file": "models/effects/x207-9.png",
   "w": 200,
   "h": 40,
@@ -1582,7 +1582,7 @@
  },
  {
   "char": "Zeke",
-  "name": "\u0418\u0434 \u0438\u0441 1",
+  "name": "Ид ис 1",
   "file": "models/zeke/x220-1.png",
   "w": 512,
   "h": 77,
@@ -1590,13 +1590,13 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "FX 10-5",
+  "char": "Zeke",
+  "name": "Turn · galaxy hoodie, back",
   "file": "models/effects/x223-10-5.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zia",
@@ -1608,13 +1608,13 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "Animation",
+  "char": "Zeke",
+  "name": "Turn · red tee, front",
   "file": "models/effects/x228-animation.png",
   "w": 65,
   "h": 75,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Effects",
@@ -1644,17 +1644,17 @@
   "group": "Animations"
  },
  {
-  "char": "Effects",
-  "name": "\u0420\u0438\u0441 \u043f\u043e \u043b\u0435\u043a 8",
+  "char": "Zeke",
+  "name": "Turn · green tee 7",
   "file": "models/effects/x234-8.png",
   "w": 64,
   "h": 77,
   "frames": 1,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
-  "name": "\u0413\u0438\u0444 2",
+  "name": "Гиф 2",
   "file": "models/zeke/x236-2.png",
   "w": 512,
   "h": 77,
@@ -1708,7 +1708,7 @@
  },
  {
   "char": "Effects",
-  "name": "\u041d\u043e\u0432",
+  "name": "Нов",
   "file": "models/effects/x255-sprite.png",
   "w": 960,
   "h": 30,
@@ -1743,13 +1743,13 @@
   "group": "360 spins"
  },
  {
-  "char": "Effects",
-  "name": "PickedMedia1",
+  "char": "Zeke",
+  "name": "Turn · teal tee, blink",
   "file": "models/effects/x267-pickedmedia1.png",
   "w": 480,
   "h": 74,
   "frames": 8,
-  "group": "All"
+  "group": "Turnarounds"
  },
  {
   "char": "Zeke",
@@ -2095,7 +2095,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Ollie",
+  "name": "Big ramp · Ollie",
   "file": "models/zeke/r00-big-ramp-ollie.png",
   "w": 450,
   "h": 90,
@@ -2103,7 +2103,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 IdlePosition",
+  "name": "Big ramp · IdlePosition",
   "file": "models/zeke/r01-big-ramp-idleposition.png",
   "w": 270,
   "h": 90,
@@ -2111,7 +2111,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Landing",
+  "name": "Big ramp · Landing",
   "file": "models/zeke/r02-big-ramp-landing.png",
   "w": 360,
   "h": 90,
@@ -2119,7 +2119,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 360",
+  "name": "Big ramp · 360",
   "file": "models/zeke/r03-big-ramp-360.png",
   "w": 810,
   "h": 90,
@@ -2127,7 +2127,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 360Christ",
+  "name": "Big ramp · 360Christ",
   "file": "models/zeke/r04-big-ramp-360christ.png",
   "w": 1170,
   "h": 90,
@@ -2135,7 +2135,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 BackFlip",
+  "name": "Big ramp · BackFlip",
   "file": "models/zeke/r05-big-ramp-backflip.png",
   "w": 810,
   "h": 90,
@@ -2143,7 +2143,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Benihana",
+  "name": "Big ramp · Benihana",
   "file": "models/zeke/r06-big-ramp-benihana.png",
   "w": 810,
   "h": 90,
@@ -2151,7 +2151,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Christ",
+  "name": "Big ramp · Christ",
   "file": "models/zeke/r07-big-ramp-christ.png",
   "w": 1170,
   "h": 90,
@@ -2159,7 +2159,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 End",
+  "name": "Big ramp · End",
   "file": "models/zeke/r08-big-ramp-end.png",
   "w": 180,
   "h": 90,
@@ -2167,7 +2167,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Hello",
+  "name": "Big ramp · Hello",
   "file": "models/zeke/r09-big-ramp-hello.png",
   "w": 360,
   "h": 90,
@@ -2175,7 +2175,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Impossible",
+  "name": "Big ramp · Impossible",
   "file": "models/zeke/r10-big-ramp-impossible.png",
   "w": 720,
   "h": 90,
@@ -2183,7 +2183,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Method",
+  "name": "Big ramp · Method",
   "file": "models/zeke/r11-big-ramp-method.png",
   "w": 900,
   "h": 90,
@@ -2191,7 +2191,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 NollieFlip",
+  "name": "Big ramp · NollieFlip",
   "file": "models/zeke/r12-big-ramp-nollieflip.png",
   "w": 720,
   "h": 90,
@@ -2199,7 +2199,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 OllieFlip",
+  "name": "Big ramp · OllieFlip",
   "file": "models/zeke/r13-big-ramp-ollieflip.png",
   "w": 450,
   "h": 90,
@@ -2207,7 +2207,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Big ramp \u00b7 Start",
+  "name": "Big ramp · Start",
   "file": "models/zeke/r14-big-ramp-start.png",
   "w": 1350,
   "h": 90,
@@ -2215,7 +2215,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Crash \u00b7 Skate Rotation Fail",
+  "name": "Crash · Skate Rotation Fail",
   "file": "models/zeke/r15-crash-skate-rotation-fail.png",
   "w": 1710,
   "h": 90,
@@ -2223,7 +2223,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Crash \u00b7 Crash On Ramp",
+  "name": "Crash · Crash On Ramp",
   "file": "models/zeke/r16-crash-crash-on-ramp.png",
   "w": 1440,
   "h": 90,
@@ -2231,7 +2231,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Crash \u00b7 Crash Over Ramp",
+  "name": "Crash · Crash Over Ramp",
   "file": "models/zeke/r17-crash-crash-over-ramp.png",
   "w": 1260,
   "h": 90,
@@ -2239,7 +2239,7 @@
  },
  {
   "char": "Zeke",
-  "name": "Crash \u00b7 Fail",
+  "name": "Crash · Fail",
   "file": "models/zeke/r18-crash-fail.png",
   "w": 180,
   "h": 90,
@@ -2319,7 +2319,7 @@
  },
  {
   "char": "Zeke",
-  "name": "360 \u00b7 Blue chain wallet",
+  "name": "360 · Blue chain wallet",
   "file": "models/zeke/g00-blue-chain-wallet.png",
   "w": 616,
   "h": 77,
