@@ -1022,7 +1022,8 @@
      48
     ],
     "orig": "levels/school/skapa-wall-original.png",
-    "fixed": true
+    "fixed": true,
+    "paintFeet": 219
    },
    {
     "name": "SKAPA billboard",
@@ -2765,6 +2766,23 @@
      2,
      1
     ]
+   },
+   {
+    "name": "Station wall",
+    "src": "levels/train-tracks/station-wall-blank.png",
+    "w": 161,
+    "h": 48,
+    "kind": "sign",
+    "wall": true,
+    "fixed": true,
+    "face": [
+     0,
+     0,
+     161,
+     48
+    ],
+    "orig": "levels/train-tracks/skapa-graffiti.png",
+    "paintFeet": 205
    }
   ],
   "placed": [
@@ -2773,6 +2791,13 @@
     "x": 120,
     "y": 130,
     "s": 1
+   },
+   {
+    "p": "Station wall",
+    "x": 136,
+    "y": 118,
+    "s": 1,
+    "blank": true
    }
   ],
   "animGround": 206,
@@ -2782,7 +2807,16 @@
    "y": 196,
    "ex": 398,
    "ey": 173
-  }
+  },
+  "ensure": [
+   {
+    "p": "Station wall",
+    "x": 136,
+    "y": 118,
+    "s": 1,
+    "blank": true
+   }
+  ]
  },
  {
   "id": "wall",

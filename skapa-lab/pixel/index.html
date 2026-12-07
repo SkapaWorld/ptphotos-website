@@ -1125,7 +1125,7 @@ const Levels=(()=>{
       if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}};
     if(!(L.cut&&L.cut.hide))(L.cur.placed||[]).forEach((pl,j)=>{const pc=piece(pl);if(!pc||!pc.auto)return;if(L.run&&L.run.state==='spin'&&pc.name==='Slot machine (run)'&&pl.x===L.run.cfg.machines[2])return;one(pl,-2)});
     if(!L.cut)try{drawIntroActor(c,t,W)}catch(e){}
-    if(!(L.cut&&L.cut.hide))st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;one(pl,i)});
+    if(!(L.cut&&L.cut.hide))st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;if(L.cut&&L.cut.skip&&L.cut.skip.includes(pl.p))return;one(pl,i)});
     try{drawRun(c,t,W)}catch(e){console.warn(e)}
     try{drawCut(c,W,H)}catch(e){console.warn(e)}
     c.restore();
@@ -1139,10 +1139,10 @@ const Levels=(()=>{
   function cutPut(c,path,n,fi,x,y,flip,alpha,from){const sh=sheetByPath(path),im=sh&&actorImg(path);if(!im)return;const fw=sh.w/n,f=((fi%n)+n)%n;c.save();c.imageSmoothingEnabled=false;if(alpha!=null)c.globalAlpha=Math.max(0,Math.min(1,alpha));
     if(flip){c.translate(Math.round(x),0);c.scale(-1,1);c.drawImage(im,f*fw,0,fw,sh.h,Math.round(-fw/2),Math.round(y-sh.h),fw,sh.h)}else c.drawImage(im,f*fw,0,fw,sh.h,Math.round(x-fw/2),Math.round(y-sh.h),fw,sh.h);c.restore()}
   /* the train with a window cut into the car, Zeke looking out of it, and the car door that slides open at the stop */
-  function cutTrain(open){const tr=fimg('levels/train-tracks/subway/subway-train.png');if(!tr)return null;const fi=Math.round((open||0)*5),fw=tr.width/6,key=fi+'|'+JSON.stringify(lvOutfit('Zeke').swaps);
+  function cutTrain(open,off){const tr=fimg('levels/train-tracks/subway/subway-train.png');if(!tr)return null;const fi=Math.round((open||0)*5),fw=tr.width/6,key=fi+'|'+(off?1:0)+'|'+JSON.stringify(lvOutfit('Zeke').swaps);
     if(L.cutTr&&L.cutTr.k===key)return L.cutTr.c;const c=L.cutTr&&L.cutTr.c||document.createElement('canvas');c.width=fw;c.height=tr.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(tr,fi*fw,0,fw,tr.height,0,0,fw,tr.height);
     /* Zeke at the lead car's window until the doors open */
-    const wx=140,wy=16,ww=22,wh=22,z=actorImg(CZ+'x328-walk.png');if(z&&!fi){x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();x.drawImage(z,0,0,64,64,wx+ww/2-31,wy-7,64,64);x.restore();
+    const wx=140,wy=16,ww=22,wh=22,z=actorImg(CZ+'x328-walk.png');if(z&&!fi&&!off){x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();x.drawImage(z,0,0,64,64,wx+ww/2-31,wy-7,64,64);x.restore();
       x.fillStyle='rgba(127,166,200,.55)';for(let i=0;i<5;i++){x.fillRect(wx+2+i,wy+1+i,1,1);x.fillRect(wx+6+i,wy+1+i,1,1)}}
     L.cutTr={k:key,c};return c}
   function cutHud(show){let h=document.getElementById('cutHud');if(!h){h=document.createElement('div');h.id='cutHud';h.className='cuthud';$('sceneBox').appendChild(h)}
@@ -1155,6 +1155,10 @@ const Levels=(()=>{
     const S2=L.story;if(!S2){h.hidden=true;return}h.hidden=false;h.innerHTML=`<span class="c">● ${S2.coins} / ${S2.goal}</span>${S2.msg?`<span class="m">${esc(S2.msg)}</span>`:''}`}
   function playStory(){if(L.run)endRun();L.cut=null;cutHud(false);L.story={lv:'school',coins:0,goal:(L.list.find(l=>l.id==='school').story||{}).goal||40,got:new Set(),msg:''};
     pick('school').then(()=>{$('lvPlay').checked=true;const sp=$('lvSpeed');if(+sp.value<3)sp.value=3;storyHud()})}
+  function storyTrainStop(C){setTimeout(()=>{if(L.cut!==C)return;const pl=st().placed.find(q=>q.p==='Station wall');if(!pl){L.cut=null;cutHud(false);return}
+      pl.art=null;pl.baked=null;pl.blank=true;L.cam=0;
+      L.cut={t0:performance.now(),stage:'paint',cam:0,pl,zx0:-30,skip:['Train'],fadeIn:true,next:zx=>{alleyWalk(zx+20,()=>{const S2=L.story;if(!S2)return;S2.lv='las-vegas';S2.msg='Las Vegas';storyHud();pick('las-vegas').then(()=>{L.cut=null;cutHud(false);$('lvPlay').checked=true;setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2200)})})}};
+      cutHud('skip')},4800)}
   function storyGoal(){const S2=L.story;S2.msg=S2.goal+' coins · next stop Las Vegas';storyHud();setTimeout(()=>{if(L.story!==S2)return;S2.msg='';storyHud();subwayRide()},1600)}
   /* depth walk: Zeke walks along the tracks to the alley between the buildings, turns and walks up it into the distance,
      getting smaller step by step (whole pixel steps, nearest-pixel scaling) as he heads toward the road and the Stratosphere */
@@ -1164,14 +1168,14 @@ const Levels=(()=>{
     for(let f=0;f<n;f++)for(let y=0;y<th;y++)for(let xx=0;xx<tw;xx++){const sx=Math.min(fw-1,Math.floor((xx+.5)/k)),sy=Math.min(sh.h-1,Math.floor((y+.5)/k)),si=(sy*src.width+f*fw+sx)*4,oi=(y*c.width+f*tw+xx)*4;o[oi]=sd[si];o[oi+1]=sd[si+1];o[oi+2]=sd[si+2];o[oi+3]=sd[si+3]}
     x.putImageData(od,0,0);return SC[key]={c,tw,th,n}}
   function alleyWalk(x0){if(L.run)endRun();if(L.cur.id!=='train-tracks'){pick('train-tracks').then(()=>alleyWalk(x0));return}
-    $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'alley',hide:true,x0:x0==null?110:x0};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
+    $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'alley',skip:['Train'],x0:x0==null?110:x0,next:arguments[1]};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
   function drawAlley(c,W,H,C){const A=L.cur.alley||{x:392,y:196,ex:398,ey:173},t=(performance.now()-C.t0)/1000;L.cam=0;
     const d1=Math.max(.5,(A.x-C.x0)/62);
     if(t<d1){const x=C.x0+(A.x-C.x0)*(t/d1);cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),x,A.y,false);return}
     const u=t-d1,dur=6,p=Math.min(1,u/dur),steps=[1,.75,.5,.375],k=steps[Math.min(3,Math.floor(p*4))];
     const x=A.x+(A.ex-A.x)*p,y=A.y+(A.ey-A.y)*(1-Math.pow(1-p,1.4)),sa=scaledActor(CZ+'x332-back-walk.png',k);
     if(sa){const f=p<1?Math.floor(u*10*Math.max(.6,k))%sa.n:0;c.drawImage(sa.c,f*sa.tw,0,sa.tw,sa.th,Math.round(x-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th)}
-    if(u>dur+1.2&&!C.done){C.done=true;setTimeout(()=>{if(L.cut===C){L.cut=null;cutHud(false);draw()}},1800)}
+    if(u>dur+1.2&&!C.done){C.done=true;setTimeout(()=>{if(L.cut!==C)return;if(C.next)C.next();else{L.cut=null;cutHud(false);draw()}},1800)}
     if(u>dur+1.2){c.fillStyle='rgba(0,0,0,'+Math.min(1,(u-dur-1.2)/1.6)+')';c.fillRect(0,0,W,H)}}
   /* Zeke paints the SKAPA wall: the wall starts blank, he walks up, turns to it and sprays, and the graffiti appears as he goes */
   const SPR=[1,2,3,4,5,6,7,8].map(i=>CZ+(25+i)+'-spray-0'+i+'.png');
@@ -1182,16 +1186,18 @@ const Levels=(()=>{
   const SPC={};function sprayTinted(path){const src=actorImg(path),sh=sheetByPath(path);if(!src)return null;const key=path+'|'+src.width;if(SPC[key])return SPC[key];
     const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);const id=x.getImageData(0,0,c.width,c.height),d=id.data;
     for(let i=0;i<d.length;i+=4){if(d[i+3]&&d[i+1]>180&&d[i]<60&&d[i+2]<60){const alt=((i>>2)*7)%3===0;d[i]=alt?143:157;d[i+1]=alt?144:163;d[i+2]=alt?101:78}}x.putImageData(id,0,0);return SPC[key]={c,n:sh.frames||8,fw:sh.w/(sh.frames||8),h:sh.h}}
-  function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);L.cam=C.cam;const t=(performance.now()-C.t0)/1000,wx=Math.round(pl.x-L.cam*(street().speed||1)),fy=219;
-    const segs=[[45,[0,1,2]],[100,[3,4,5]],[155,[6,7]]],walk0=2.2,step=.7,clip=.8;
+  function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);L.cam=C.cam;const t=(performance.now()-C.t0)/1000,fy=pc.paintFeet||219,pw=pc.w;
+    let wx=Math.round(pl.x-L.cam*(street().speed||1));const ww=Math.max(worldW||W,W);wx=((wx%ww)+ww)%ww;if(wx>W)wx-=ww;
+    const sp3=[.22,.5,.77].map(k=>Math.round(pw*k)),segs=[[sp3[0],[0,1,2]],[sp3[1],[3,4,5]],[sp3[2],[6,7]]],step=.7,clip=.8,from=C.zx0!=null?C.zx0:wx-110,walk0=Math.max(.8,Math.abs(wx+sp3[0]-from)/70);
     /* timeline: walk in, then for each spot: (walk there) spray its clips */
     let tt=t,zx=wx-110,shown=null,reveal=0;const Z=[];
-    if(tt<walk0){zx=wx-110+(155)*(tt/walk0);Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false))}
-    else{tt-=walk0;let px=wx+45,done=0,tot=8;
+    if(tt<walk0){zx=from+(wx+sp3[0]-from)*(tt/walk0);const back=wx+sp3[0]<from;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,back))}
+    else{tt-=walk0;let px=wx+sp3[0],done=0,tot=8;
       for(let si=0;si<segs.length&&shown==null;si++){const [ox,cl]=segs[si],tx=wx+ox;
         if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false));shown=1;break}tt-=step}
         px=tx;const len=cl.length*clip;if(tt<len){const ci=cl[Math.floor(tt/clip)],f=Math.floor((tt%clip)*10);Z.push(()=>(()=>{const sp=sprayTinted(SPR[ci]);if(sp)c.drawImage(sp.c,f*sp.fw,0,sp.fw,sp.h,Math.round(tx-sp.fw/2),Math.round(fy-sp.h),sp.fw,sp.h)})());reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
-      if(shown==null){reveal=1;const out=tt;if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
+      if(shown==null){reveal=1;const out=tt;if(C.next&&!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();C.next(px)})}
+        if(C.next){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,0,px,fy-15,false))}else if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
         else if(!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();L.cut=null;cutHud(false);draw()})}}}
     /* the graffiti so far: solid behind him, and a dusty edge where the can is working, its pixels flickering on and off like spray mist */
     const og=fimg(pc.orig);if(og&&reveal>0){const f=pc.face,rx=f[0]+Math.round(f[2]*Math.min(1,reveal)),band=reveal<1?22:0,solid=Math.max(0,rx-band);
@@ -1207,7 +1213,7 @@ const Levels=(()=>{
           let r=D[j],g=D[j+1],b2=D[j+2];if(!D[j+3]||Math.abs(r-wall[0])+Math.abs(g-wall[1])+Math.abs(b2-wall[2])<30){if((h>>9)%3)continue;r=157;g=163;b2=78}
           c.fillStyle=`rgba(${r},${g},${b2},${.55+((h>>13)%40)/100})`;c.fillRect(wx+lx+((h>>17)%5)-1,pl.y+ly,1,1)}
         c.restore()}}
-    for(const z of Z)z()}
+    for(const z of Z)z();if(C.fadeIn&&t<.6){c.fillStyle='rgba(0,0,0,'+(1-t/.6)+')';c.fillRect(0,0,W,H)}}
   function subwayRide(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(subwayRide);return}
     $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
   function drawCut(c,W,H){const C=L.cut;if(!C)return;const t=(performance.now()-C.t0)/1000;c.save();c.filter='none';c.imageSmoothingEnabled=false;
@@ -1223,8 +1229,8 @@ const Levels=(()=>{
     /* train stage */
     const u=(performance.now()-C.t1)/1000,dt=Math.min(.1,u-(C.last||0));C.last=u;
     const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
-    const sx=u<3.5?W+10-(W-30)*ease(u/3.5):20,ty=214;
-    const open=u<22.3?0:Math.min(1,(u-22.3)/.5);const tr=cutTrain(open);if(tr)c.drawImage(tr,Math.round(sx),ty-tr.height);
+    const sx=(u<3.5?W+10-(W-30)*ease(u/3.5):20)-(L.story&&u>25.4?Math.pow(u-25.4,2)*55:0),ty=214;
+    const open=u<22.3?0:L.story&&u>24.6?Math.max(0,1-(u-24.6)/.5):Math.min(1,(u-22.3)/.5);const tr=cutTrain(open,u>22.5);if(tr)c.drawImage(tr,Math.round(sx),ty-tr.height);
     /* Zia flies in to Zeke, rides beside the train, ducks out left, then loops back writing LOVE YOU in the sky like her points fly-by */
     if(u>2.2&&u<6.5){const p=ease((u-2.2)/4.3);cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),W+50-(W+50-(sx+150))*p,92+Math.sin(u*2.2)*5,false)}
     else if(u>=6.5&&u<9.6){const zx=(sx+150)-(u>9?Math.pow((u-9)/.6,2)*(sx+210):0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,92+Math.sin(u*2.2)*5,false)}
@@ -1242,9 +1248,10 @@ const Levels=(()=>{
       else if(u>=16.25){src='models/druid/x335-druid-die.png';n=29;f=Math.min(28,Math.floor((u-16.25)*14))}
       const im=fimg(src);if(im){c.save();if(u<16.25){c.shadowColor='#ffd27a';c.shadowBlur=8}c.drawImage(im,f*128,0,128,128,Math.round(dx-64),Math.round(dy-64),128,128);c.restore()}}
     /* Zeke steps off */
-    if(u>22.8){const q=Math.min(1,(u-22.8)/1.5);cutPut(c,CZ+'x328-walk.png',8,q<1?Math.floor(u*10):0,sx+201,ty-22+30*q,false)}
+    if(u>22.8){const q=Math.min(1,(u-22.8)/1.5),zx=L.story?221:sx+201;cutPut(c,CZ+'x328-walk.png',8,q<1?Math.floor(u*10):0,zx,ty-22+30*q,false)}
+    if(L.story&&u>28.6){c.fillStyle='rgba(0,0,0,'+Math.min(1,(u-28.6)/.5)+')';c.fillRect(0,0,W,H)}
     if(u<.6){c.fillStyle='rgba(0,0,0,'+(1-u/.6)+')';c.fillRect(0,0,W,H)}
-    if(u>24.4&&!C.asked){C.asked=true;cutHud('choose')}
+    if(u>24.4&&!C.asked){C.asked=true;if(L.story)storyTrainStop(C);else cutHud('choose')}
     c.restore()}
   /* slot bonus run (from the 2024 plan): Zeke jumps two slot machines, the third asks "Do you want to spin?",
      it sucks him in, the screen goes black with red lines, and he falls from the sky into a line of coins. 100 coins = extra life. A spin can also cost a life. */
