@@ -1093,7 +1093,7 @@ const Levels=(()=>{
     c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none');
     const sp=street().speed;worldW=worldW||W;
     st().placed.forEach((pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i);if(!im)return;
-      const sc=pl.s||1,w=im.width*sc,h=im.height*sc,ww=Math.max(worldW,W+w);let x=((pl.x-L.cam*sp)%ww+ww)%ww;if(x>W)x-=ww;
+      const sc=pl.s||1,w=im.width*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,0,0,w,h)}else c.drawImage(im,x,pl.y,w,h);c.restore();
       pl._sx=x;pl._w=w;pl._h=h;
       if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}});
@@ -1158,7 +1158,7 @@ const Levels=(()=>{
   $('lvList').onclick=e=>{const b=e.target.closest('[data-l]');if(b)pick(b.dataset.l)};
   $('lvLayers').onchange=e=>{const i=+e.target.dataset.ly,h=st().hidden;e.target.checked?h.splice(h.indexOf(i),1):h.push(i);save();draw()};
   $('lvPieces').onclick=e=>{const el=e.target.closest('[data-p]');if(!el)return;const pc=L.cur.pieces[+el.dataset.p];
-    const sp=street().speed,x=(L.cam*sp+L.cur.w/2-pc.w/2),y=Math.max(0,L.cur.h*0.78-pc.h);st().placed.push({p:pc.name,x,y,s:1});L.sel=st().placed.length-1;save();renderSel();draw()};
+    const sp=street().speed,x=(L.cam*sp+L.cur.w/2-pc.w/2),y=pc.y!=null?pc.y:Math.max(0,L.cur.h*0.78-pc.h);st().placed.push({p:pc.name,x,y,s:1});L.sel=st().placed.length-1;save();renderSel();draw()};
   $('lvGrade').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;L.grade=st().grade=c.dataset.g;markGrade();save();draw()};
   $('lvReset').onclick=()=>{delete L.state[L.cur.id];save();pick(L.cur.id)};
   let drag=null;const cv=$('sceneCv');
