@@ -1991,13 +1991,13 @@
   "id": "vegas-bonus",
   "name": "Vegas bonus",
   "w": 1184,
-  "h": 361,
-  "bg": "#06020f",
+  "h": 366,
+  "bg": "#08041a",
   "layers": [
    {
     "name": "Sky",
     "src": [
-     "levels/vegas-bonus/sky.png"
+     "levels/vegas-bonus/night/sky.png"
     ],
     "y": 0,
     "anchor": "top",
@@ -2005,49 +2005,58 @@
     "fps": 0
    },
    {
-    "name": "Far mountains",
+    "name": "Mountains",
     "src": [
-     "levels/vegas-bonus/depth-mountains.png"
+     "levels/vegas-bonus/night/mountains.png"
     ],
-    "y": 236,
+    "y": 175,
     "anchor": "bottom",
-    "speed": 0.1,
+    "speed": 0.15,
     "fps": 0
    },
    {
-    "name": "City silhouettes",
+    "name": "City skyline",
     "src": [
-     "levels/vegas-bonus/depth-city.png"
+     "levels/vegas-bonus/night/city.png"
     ],
-    "y": 250,
+    "y": 240,
     "anchor": "bottom",
-    "speed": 0.2,
-    "fps": 0
-   },
-   {
-    "name": "Neon skyline",
-    "src": [
-     "levels/vegas-bonus/skyline-1.png",
-     "levels/vegas-bonus/skyline-2.png",
-     "levels/vegas-bonus/skyline-3.png",
-     "levels/vegas-bonus/skyline-4.png"
-    ],
-    "y": 0,
-    "anchor": "top",
     "speed": 0.3,
     "fps": 0
    },
    {
-    "name": "Neon floor",
+    "name": "Street",
     "src": [
-     "levels/vegas-bonus/floor-1.png",
-     "levels/vegas-bonus/floor-2.png",
-     "levels/vegas-bonus/floor-3.png",
-     "levels/vegas-bonus/floor-4.png"
+     "levels/vegas-bonus/night/base-a.png",
+     "levels/vegas-bonus/night/base-b.png",
+     "levels/vegas-bonus/night/base-c.png",
+     "levels/vegas-bonus/night/base-d.png",
+     "levels/vegas-bonus/night/base-e.png",
+     "levels/vegas-bonus/night/base-f.png"
     ],
-    "y": 0,
-    "anchor": "top",
+    "y": 366,
+    "anchor": "bottom",
     "speed": 1.0,
+    "fps": 0
+   },
+   {
+    "name": "Fence",
+    "src": [
+     "levels/vegas-bonus/night/fence.png"
+    ],
+    "y": 366,
+    "anchor": "bottom",
+    "speed": 1.2,
+    "fps": 0
+   },
+   {
+    "name": "Front cars",
+    "src": [
+     "levels/vegas-bonus/night/front.png"
+    ],
+    "y": 366,
+    "anchor": "bottom",
+    "speed": 1.4,
     "fps": 0
    }
   ],
@@ -2062,854 +2071,957 @@
     "fps": 14
    },
    {
-    "name": "Neon platform",
-    "src": "levels/vegas-bonus/platform-wide.png",
-    "w": 220,
-    "h": 22,
-    "kind": "prop"
-   },
-   {
-    "name": "Neon step",
-    "src": "levels/vegas-bonus/platform-small.png",
-    "w": 110,
-    "h": 22,
-    "kind": "prop"
-   },
-   {
-    "name": "Neon ramp",
-    "src": "levels/vegas-bonus/ramp.png",
-    "w": 120,
-    "h": 70,
-    "kind": "prop"
-   },
-   {
-    "name": "Neon ramp (down)",
-    "src": "levels/vegas-bonus/ramp-left.png",
-    "w": 120,
-    "h": 70,
-    "kind": "prop"
-   },
-   {
-    "name": "Neon barrier",
-    "src": "levels/vegas-bonus/barrier.png",
-    "w": 20,
-    "h": 60,
-    "kind": "prop"
-   },
-   {
     "name": "Exit portal",
     "src": "levels/vegas-bonus/portal.png",
     "w": 88,
     "h": 88,
     "kind": "prop",
     "frames": 1
+   },
+   {
+    "name": "Box",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-box.png",
+    "w": 100,
+    "h": 77,
+    "kind": "prop"
+   },
+   {
+    "name": "Car",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-car.png",
+    "w": 190,
+    "h": 75,
+    "kind": "prop"
+   },
+   {
+    "name": "ContainerShip A",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-containership-a.png",
+    "w": 335,
+    "h": 137,
+    "kind": "prop"
+   },
+   {
+    "name": "ContainerShip B",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-containership-b.png",
+    "w": 335,
+    "h": 137,
+    "kind": "prop"
+   },
+   {
+    "name": "ContainerTrash A",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-containertrash-a.png",
+    "w": 93,
+    "h": 69,
+    "kind": "prop"
+   },
+   {
+    "name": "SchoolBUS",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-schoolbus.png",
+    "w": 271,
+    "h": 121,
+    "kind": "prop"
+   },
+   {
+    "name": "ShopingCar",
+    "src": "levels/vegas-bonus/night/prop-level1-lasvegas-shopingcar.png",
+    "w": 48,
+    "h": 70,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 1",
+    "src": "levels/vegas-bonus/night/prop-level1-prop-1.png",
+    "w": 55,
+    "h": 66,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 2",
+    "src": "levels/vegas-bonus/night/prop-level1-prop-2.png",
+    "w": 148,
+    "h": 24,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 3",
+    "src": "levels/vegas-bonus/night/prop-level1-prop-3-1.png",
+    "w": 69,
+    "h": 52,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 4",
+    "src": "levels/vegas-bonus/night/prop-level1-prop-4.png",
+    "w": 163,
+    "h": 103,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 5",
+    "src": "levels/vegas-bonus/night/prop-level1-prop-5.png",
+    "w": 135,
+    "h": 43,
+    "kind": "prop"
    }
   ],
   "placed": [
    {
     "p": "Coin",
-    "x": 380,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 410,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 440,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 470,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 500,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 530,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 560,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 590,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Neon ramp",
-    "x": 700,
-    "y": 238,
+    "x": 420,
+    "y": 284,
     "s": 1
    },
    {
     "p": "Coin",
-    "x": 830,
-    "y": 240,
-    "s": 1,
-    "phase": 0
+    "x": 450,
+    "y": 284,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 860,
-    "y": 197,
-    "s": 1,
-    "phase": 0
+    "x": 480,
+    "y": 284,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 890,
-    "y": 162,
-    "s": 1,
-    "phase": 0
+    "x": 510,
+    "y": 284,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 920,
-    "y": 138,
-    "s": 1,
-    "phase": 0
+    "x": 540,
+    "y": 284,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 950,
-    "y": 130,
-    "s": 1,
-    "phase": 0
+    "x": 570,
+    "y": 284,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 980,
-    "y": 138,
-    "s": 1,
-    "phase": 0
+    "x": 600,
+    "y": 284,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 1010,
-    "y": 162,
-    "s": 1,
-    "phase": 0
+    "x": 630,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Box",
+    "x": 900,
+    "y": 239,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 1040,
-    "y": 197,
-    "s": 1,
-    "phase": 0
+    "x": 840,
+    "y": 272,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 1070,
-    "y": 240,
-    "s": 1,
-    "phase": 0
+    "x": 870,
+    "y": 224,
+    "s": 1
    },
    {
-    "p": "Neon platform",
+    "p": "Coin",
+    "x": 900,
+    "y": 189,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 930,
+    "y": 177,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 960,
+    "y": 189,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 990,
+    "y": 224,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1020,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1150,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
     "x": 1180,
-    "y": 210,
+    "y": 284,
     "s": 1
    },
    {
     "p": "Coin",
-    "x": 1195,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1225,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1255,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1285,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1315,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1345,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1375,
-    "y": 180,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Neon barrier",
-    "x": 1520,
-    "y": 248,
+    "x": 1210,
+    "y": 284,
     "s": 1
    },
    {
     "p": "Coin",
-    "x": 1470,
-    "y": 260,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1500,
-    "y": 210,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1530,
-    "y": 190,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1560,
-    "y": 210,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1590,
-    "y": 260,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Neon step",
-    "x": 1760,
-    "y": 240,
+    "x": 1240,
+    "y": 284,
     "s": 1
    },
    {
-    "p": "Neon step",
-    "x": 1930,
-    "y": 190,
+    "p": "Coin",
+    "x": 1270,
+    "y": 284,
     "s": 1
    },
    {
-    "p": "Neon step",
+    "p": "Coin",
+    "x": 1300,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1330,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1360,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1390,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1420,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "ShopingCar",
+    "x": 1600,
+    "y": 246,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1540,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1570,
+    "y": 219,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1600,
+    "y": 186,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1630,
+    "y": 186,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1660,
+    "y": 219,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1690,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Car",
     "x": 2100,
-    "y": 140,
+    "y": 241,
     "s": 1
    },
    {
     "p": "Coin",
-    "x": 1775,
-    "y": 210,
-    "s": 1,
-    "phase": 0
+    "x": 2040,
+    "y": 262,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 1805,
-    "y": 210,
-    "s": 1,
-    "phase": 0
+    "x": 2070,
+    "y": 216,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 1835,
-    "y": 210,
-    "s": 1,
-    "phase": 0
+    "x": 2100,
+    "y": 177,
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 1945,
-    "y": 160,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 1975,
-    "y": 160,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2005,
-    "y": 160,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2115,
-    "y": 110,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2145,
-    "y": 110,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2175,
-    "y": 110,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2260,
-    "y": 240,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2290,
-    "y": 209,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2320,
-    "y": 182,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2350,
-    "y": 162,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2380,
+    "x": 2130,
     "y": 151,
-    "s": 1,
-    "phase": 0
+    "s": 1
    },
    {
     "p": "Coin",
-    "x": 2410,
+    "x": 2160,
+    "y": 142,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2190,
     "y": 151,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2440,
-    "y": 162,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2470,
-    "y": 182,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2500,
-    "y": 209,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2530,
-    "y": 240,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Neon ramp",
-    "x": 2650,
-    "y": 238,
-    "s": 1
-   },
-   {
-    "p": "Neon platform",
-    "x": 2800,
-    "y": 180,
-    "s": 1
-   },
-   {
-    "p": "Neon ramp (down)",
-    "x": 3050,
-    "y": 238,
     "s": 1
    },
    {
     "p": "Coin",
-    "x": 2815,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2845,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2875,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2905,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2935,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2965,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 2995,
-    "y": 150,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3250,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3280,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3310,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3340,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3370,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3400,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3430,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3460,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3490,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3520,
-    "y": 270,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3250,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3280,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3310,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3340,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3370,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3400,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3430,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3460,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3490,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3520,
-    "y": 242,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3250,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3280,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3310,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3340,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3370,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3400,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3430,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3460,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3490,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3520,
-    "y": 214,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3620,
-    "y": 250,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3650,
-    "y": 204,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3680,
-    "y": 165,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3710,
-    "y": 139,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3740,
-    "y": 130,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3770,
-    "y": 139,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3800,
-    "y": 165,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3830,
-    "y": 204,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Coin",
-    "x": 3860,
-    "y": 249,
-    "s": 1,
-    "phase": 0
-   },
-   {
-    "p": "Exit portal",
-    "x": 4560,
-    "y": 218,
+    "x": 2220,
+    "y": 177,
     "s": 1
    },
    {
     "p": "Coin",
-    "x": 4300,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "x": 2250,
+    "y": 216,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2280,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2450,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2480,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2510,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2540,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2570,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2600,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2630,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2660,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "ContainerTrash A",
+    "x": 2950,
+    "y": 247,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2890,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2920,
+    "y": 222,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2950,
+    "y": 185,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2980,
+    "y": 172,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3010,
+    "y": 185,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3040,
+    "y": 222,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3070,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3300,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3330,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3360,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3390,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3420,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3450,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3480,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3510,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3300,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3330,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3360,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3390,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3420,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3450,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3480,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3510,
+    "y": 258,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3300,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3330,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3360,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3390,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3420,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3450,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3480,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3510,
+    "y": 232,
+    "s": 1
+   },
+   {
+    "p": "Prop 3",
+    "x": 3900,
+    "y": 264,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3840,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3870,
+    "y": 219,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3900,
+    "y": 186,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3930,
+    "y": 186,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3960,
+    "y": 219,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3990,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "SchoolBUS",
+    "x": 4400,
+    "y": 195,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4330,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 252,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4360,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 209,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4390,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 170,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4420,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 138,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4450,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 115,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4480,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 103,
+    "s": 1
    },
    {
     "p": "Coin",
     "x": 4510,
-    "y": 270,
-    "s": 1,
-    "phase": 0
+    "y": 103,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4540,
+    "y": 115,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4570,
+    "y": 138,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4600,
+    "y": 170,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4630,
+    "y": 209,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4660,
+    "y": 251,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4900,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4930,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4960,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 4990,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5020,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5050,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5080,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5110,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5140,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5170,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Prop 1",
+    "x": 5500,
+    "y": 250,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5440,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5470,
+    "y": 216,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5500,
+    "y": 181,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5530,
+    "y": 181,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5560,
+    "y": 216,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5590,
+    "y": 272,
+    "s": 1
+   },
+   {
+    "p": "Box",
+    "x": 6000,
+    "y": 239,
+    "s": 1
+   },
+   {
+    "p": "Box",
+    "x": 6100,
+    "y": 239,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5940,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 5970,
+    "y": 219,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6000,
+    "y": 184,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6030,
+    "y": 160,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6060,
+    "y": 152,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6090,
+    "y": 160,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6120,
+    "y": 184,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6150,
+    "y": 219,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6180,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6400,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6430,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6460,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6490,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6520,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 6550,
+    "y": 284,
+    "s": 1
+   },
+   {
+    "p": "Exit portal",
+    "x": 6820,
+    "y": 230,
+    "s": 1
    }
   ],
   "spots": [
    {
     "name": "Start",
-    "x": 500,
+    "x": 600,
+    "y": 260,
+    "zoom": 1.6
+   },
+   {
+    "name": "Car jump",
+    "x": 2150,
     "y": 250,
-    "zoom": 1.6
-   },
-   {
-    "name": "Big jump",
-    "x": 900,
-    "y": 220,
     "zoom": 1.8
-   },
-   {
-    "name": "Stairs",
-    "x": 1950,
-    "y": 200,
-    "zoom": 1.6
    },
    {
     "name": "Coin wall",
-    "x": 3380,
-    "y": 240,
+    "x": 3400,
+    "y": 260,
     "zoom": 1.8
    },
    {
+    "name": "Bus jump",
+    "x": 4500,
+    "y": 240,
+    "zoom": 1.6
+   },
+   {
     "name": "Exit portal",
-    "x": 4600,
-    "y": 250,
+    "x": 6860,
+    "y": 260,
     "zoom": 2
    }
   ],
@@ -2918,7 +3030,7 @@
    "hold": 1.2,
    "actor": {
     "x": 300,
-    "y": 302,
+    "y": 316,
     "scale": 0.8,
     "start": 0.2,
     "steps": [
@@ -2934,7 +3046,7 @@
   },
   "slotLand": {
    "x": 260,
-   "ground": 302
+   "ground": 316
   }
  }
 ]
