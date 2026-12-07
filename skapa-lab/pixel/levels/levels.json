@@ -1641,41 +1641,18 @@
       ]
      },
      {
-      "path": "preloaded/models/zeke/x330-side-walk.png",
+      "path": "preloaded/models/zeke/x328-walk.png",
       "frames": 8,
-      "fps": 16,
-      "dur": 0.9,
-      "vx": 62
-     },
-     {
-      "path": "preloaded/models/zeke/r14-big-ramp-start.png",
-      "frames": 15,
-      "from": 1,
-      "to": 14,
-      "once": true,
-      "fps": 10,
-      "dur": 1.4,
-      "dx": 8
-     },
-     {
-      "path": "preloaded/models/zeke/64-skating-no-shadow.png",
-      "frames": 6,
-      "fps": 10,
-      "dur": 999,
-      "ride": true,
-      "dx": 6
+      "free": true,
+      "dur": 9999,
+      "area": [
+       4640,
+       5240,
+       236,
+       322
+      ]
      }
-    ],
-    "prop": {
-     "step": 2,
-     "frame": 0,
-     "crop": [
-      58,
-      76,
-      32,
-      14
-     ]
-    }
+    ]
    },
    "zoom": {
     "z": 2,

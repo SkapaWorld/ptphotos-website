@@ -371,7 +371,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small primary" id="lvStory" title="Play the story from School: collect coins to ride the subway">Play story</button><button class="small" id="lvPaint" hidden title="Zeke paints the SKAPA wall">Paint the wall</button><button class="small" id="lvAlley" hidden title="Zeke walks up the alley toward the Stratosphere">Walk the alley</button><button class="small" id="lvSubway" hidden title="Zeke takes the subway from School to the Train Tracks">Ride the subway</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
+          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small primary" id="lvSkate" hidden title="Kick up the board and start the level (or double-tap the scene, or press space)">Skate</button><span id="lvFreeHelp" hidden class="muted" style="font-size:12px">Walk with the arrows · double-tap or Skate to ride</span><button class="small primary" id="lvStory" title="Play the story from School: collect coins to ride the subway">Play story</button><button class="small" id="lvPaint" hidden title="Zeke paints the SKAPA wall">Paint the wall</button><button class="small" id="lvAlley" hidden title="Zeke walks up the alley toward the Stratosphere">Walk the alley</button><button class="small" id="lvSubway" hidden title="Zeke takes the subway from School to the Train Tracks">Ride the subway</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1302,10 +1302,21 @@ const Levels=(()=>{
     if(R.pops){R.pops=R.pops.filter(p=>now-p.t<450);for(const p of R.pops){const a=(now-p.t)/450,px=p.x-(L.cam-p.cam)*sp;c.globalAlpha=1-a;c.strokeStyle='#ffd60a';c.lineWidth=2;c.beginPath();c.arc(px,p.y,4+a*14,0,Math.PI*2);c.stroke();c.fillStyle='#ffd60a';c.font='bold 11px monospace';c.fillText('+1',px+6,p.y-6-a*16);c.globalAlpha=1}}
     c.restore()}
   /* intro character: a scripted walk-out, e.g. Zeke leaves the SKOOL doors, steps on his board and rides with the camera */
+  /* free walk: at the start of a level you steer Zeke around on foot (arrows or the ◀ ▶ buttons, ↑ ↓ on a keyboard);
+     double-tap the scene, press Skate or the space bar and he kicks up his board and the level starts rolling */
+  function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
+    if(F.riding){cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor(now/100),F.rx,F.y,false);return}
+    if(F.kick!=null){const f=Math.min(14,3+Math.floor((now-F.kick)/100));cutPut(c,CZ+'r14-big-ramp-start.png',15,f,F.x-L.cam*sp+8,F.y,false);
+      if(f>=14&&now-F.kick>1300){F.riding=true;F.rx=Math.round(F.x-L.cam*sp+8);L.rideX=F.rx;$('lvSkate').hidden=true;$('lvFreeHelp').hidden=true;L.holdUntil=0;$('lvPlay').checked=true;try{introZoomEnd()}catch(e){}}return}
+    const hx=L.hold||0,vy=L.vhold||0,v=58;F.x=Math.max(A[0],Math.min(A[1],F.x+hx*v*dt));F.y=Math.max(A[2],Math.min(A[3],F.y+vy*v*.7*dt));
+    if(hx)F.dir=hx<0?'left':'right';else if(vy)F.dir=vy<0?'up':'down';const moving=hx||vy,fr=moving?Math.floor(now/90):0;
+    const path=F.dir==='up'?'x332-back-walk.png':F.dir==='down'?'x328-walk.png':'x330-side-walk.png';cutPut(c,CZ+path,8,fr,F.x-L.cam*sp,F.y,F.dir==='left')}
+  function freeSkate(){const F=L.free;if(!F||F.kick!=null||F.riding)return;F.kick=performance.now()}
   function drawIntroActor(c,t,W){if(L.run)return;const it=L.cur.intro,sc=it&&it.actor;if(!sc||!L.t0)return;const now=t||performance.now(),e=(now-L.t0)/1000-(sc.start||0),k=sc.scale||.7,sp=street().speed||1;
     let x=sc.x,y=sc.y,st=0,step=null,ride=false;
     for(const s of sc.steps){if(e<st+s.dur||s.ride){step=s;break}x+=(s.vx||0)*s.dur;y+=(s.vy||0)*s.dur;st+=s.dur}
     if(!step||e<0)return;const le=Math.max(0,e-st);
+    if(step.free||L.free){if(!L.free){L.free={x,y,dir:'down',last:now,area:step.area};$('lvSkate').hidden=false;$('lvFreeHelp').hidden=false}drawFree(c,now,W,sp);return}
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
     let fi=Math.floor(le*(step.fps||10));fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
     let sx;if(step.ride){if(L.rideX==null){L.rideX=x-L.cam*sp;setTimeout(introZoomEnd,600)}sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
@@ -1328,7 +1339,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;$('lvSubway').hidden=!(L.cur&&L.cur.id==='school');$('lvAlley').hidden=!(L.cur&&L.cur.alley);$('lvPaint').hidden=!(L.cur&&L.cur.id==='school');if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;L.free=null;L.vhold=0;try{$('lvSkate').hidden=true;$('lvFreeHelp').hidden=true}catch(e){}const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;$('lvSubway').hidden=!(L.cur&&L.cur.id==='school');$('lvAlley').hidden=!(L.cur&&L.cur.alley);$('lvPaint').hidden=!(L.cur&&L.cur.id==='school');if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
@@ -1357,7 +1368,7 @@ const Levels=(()=>{
       LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
       c.save();c.filter='none';c.globalAlpha=Math.max(0,a);c.globalCompositeOperation='lighter';c.drawImage(LC,px,y);c.restore()}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
-    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold)L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
+    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
   const _img=img;
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
@@ -1430,6 +1441,7 @@ const Levels=(()=>{
   $('lvAlley').onclick=()=>alleyWalk();
   $('lvPaint').onclick=()=>paintWall();
   $('lvStory').onclick=()=>playStory();
+  $('lvSkate').onclick=()=>freeSkate();
   $('lvRun').onclick=()=>startRun();
   /* key spots: jump straight to a place in the level, optionally as a tight close-up scene */
   /* first tap on a piece asks before it can move, so big pieces (billboards) don't slide when you only meant to pause or drag the scene */
@@ -1490,10 +1502,11 @@ const Levels=(()=>{
   const hold=(id,d)=>{const b=$(id),go=e=>{e.preventDefault();L.hold=d;try{b.setPointerCapture(e.pointerId)}catch(_){}},stop=()=>{if(L.hold===d)L.hold=0};b.addEventListener('pointerdown',go);for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,stop)};
   hold('lvLeft',-1);hold('lvRight',1);
   $('lvDir').onclick=()=>{L.dir=(L.dir||1)*-1;$('lvDir').textContent=L.dir<0?'◂ Scroll':'Scroll ▸'};
-  addEventListener('keydown',e=>{if(!L.open||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){L.hold=e.key==='ArrowLeft'?-1:1;e.preventDefault()}});
-  addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')L.hold=0});
+  addEventListener('keydown',e=>{if(!L.open||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){L.hold=e.key==='ArrowLeft'?-1:1;e.preventDefault()}if(L.free&&!L.free.riding){if(e.key==='ArrowUp'||e.key==='ArrowDown'){L.vhold=e.key==='ArrowUp'?-1:1;e.preventDefault()}if(e.key===' '){e.preventDefault();freeSkate()}}});
+  addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')L.hold=0;if(e.key==='ArrowUp'||e.key==='ArrowDown')L.vhold=0});
   let drag=null,pan=null;const cv=$('sceneCv');
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.addEventListener('pointerdown',e=>{if(!L.free||L.free.riding||L.free.kick!=null)return;const n=performance.now();if(L.free.tap&&n-L.free.tap<320){freeSkate();L.free.tap=0}else L.free.tap=n},true);
   cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if((piece(p)||{}).auto)continue;if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
     L.sel=hit;renderSel();if(hit>=0&&L.unlock===hit&&!(piece(pl[hit])||{}).fixed){hideAsk(true);drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}else{if(hit>=0&&!(piece(pl[hit])||{}).fixed){L.unlock=-1;askFor(hit)}else{L.unlock=-1;hideAsk()}pan={x0:x,cam0:L.cam,moved:false,cy0:e.clientY,st0:$('sceneBox').scrollTop,piece:hit>=0};try{cv.setPointerCapture(e.pointerId)}catch(_){}}draw()};
   cv.onpointermove=e=>{const[x,y]=pt(e);if(pan){if(Math.abs(x-pan.x0)>3)pan.moved=true;if(pan.moved){if(pan.piece&&!$('lvAsk').hidden)hideAsk();L.cam=pan.cam0-(x-pan.x0)/(street().speed||1);if(L.px)$('sceneBox').scrollTop=pan.st0-(e.clientY-pan.cy0);cv.style.cursor='grabbing';draw()}return}if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
