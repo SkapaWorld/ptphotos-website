@@ -366,7 +366,7 @@
       <section>
         <div class="scene" id="sceneBox"><canvas id="sceneCv"></canvas></div>
         <div class="lvctl">
-          <label><input type="checkbox" id="lvPlay" checked> Scroll</label>
+          <span class="lvnav"><button class="small" id="lvLeft" title="Hold to move left (← key)">◂</button><button class="small" id="lvDir" title="Which way it scrolls">Scroll ▸</button><button class="small" id="lvRight" title="Hold to move right (→ key)">▸</button></span><label><input type="checkbox" id="lvPlay" checked> Scroll</label>
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
@@ -1102,9 +1102,9 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);if(it&&it.sound){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
-    if($('lvPlay').checked&&!drag)L.cam+=dt/16*(+$('lvSpeed').value)*0.6;draw(t)}
+    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!L.hold)L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold)L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
   const _img=img;
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
@@ -1166,6 +1166,12 @@ const Levels=(()=>{
   $('lvGrade').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;L.grade=st().grade=c.dataset.g;markGrade();save();draw()};
   $('lvReset').onclick=()=>{delete L.state[L.cur.id];save();pick(L.cur.id)};
   $('lvIntro').onclick=()=>intro();
+  /* left / right: hold the arrows (or the arrow keys) to move; the middle button flips the auto-scroll direction */
+  const hold=(id,d)=>{const b=$(id),go=e=>{e.preventDefault();L.hold=d;try{b.setPointerCapture(e.pointerId)}catch(_){}},stop=()=>{if(L.hold===d)L.hold=0};b.addEventListener('pointerdown',go);for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,stop)};
+  hold('lvLeft',-1);hold('lvRight',1);
+  $('lvDir').onclick=()=>{L.dir=(L.dir||1)*-1;$('lvDir').textContent=L.dir<0?'◂ Scroll':'Scroll ▸'};
+  addEventListener('keydown',e=>{if(!L.open||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){L.hold=e.key==='ArrowLeft'?-1:1;e.preventDefault()}});
+  addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')L.hold=0});
   let drag=null;const cv=$('sceneCv');
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
   cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
@@ -1728,6 +1734,8 @@ window.Draw=(()=>{
   #pocket .save{padding-top:10px;background:linear-gradient(transparent,var(--bg) 12px)}
   /* desktop: one header row; tab numbers dropped since the tabs are not steps */
   @media(min-width:701px){nav.tabs button .n{display:none}header{gap:12px}#fsBtn span{display:none}}
+  #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
+  .lvnav{display:inline-flex;gap:4px;margin-right:8px}.lvnav button{min-width:34px;touch-action:none;user-select:none}
 </style>
 <div id="pocket">
   <div class="pkhead"><img src="models/brand/b17-skapa-tag.png" alt=""><b>PIXEL <span>LAB</span></b><button class="sm" id="pkFull">Full lab</button></div>
@@ -1743,6 +1751,7 @@ window.Draw=(()=>{
   </div>
   <div class="pkbody" id="pkWall" hidden>
     <div id="pkSceneSlot"></div>
+    <div class="pkrow pknav"><button id="pkLeft" aria-label="Move left">◂</button><span class="pkchip on" id="pkScroll">Scrolling</span><button id="pkRight" aria-label="Move right">▸</button></div>
     <h4>Place</h4><div class="pkscroll" id="pkLevels"></div>
     <h4>Your art</h4>
     <div class="pkrow"><label class="pkbtn go" style="flex:1">Add a photo or drawing<input type="file" id="pkArtFile" accept="image/*" hidden></label><button id="pkArtClear">Clear</button></div>
@@ -1750,7 +1759,6 @@ window.Draw=(()=>{
     <div class="note" id="pkWallNote"></div>
     <h4>Character in the picture</h4><div class="pkscroll" id="pkChar"><span class="pkchip" data-ch="on">Character in the picture</span><span class="pkchip" data-ch="big">Bigger</span><span class="pkchip" data-ch="small">Smaller</span><span class="pkchip" data-ch="flip">Flip</span></div><div class="note">Drag the character to place it. Change the pose and colors in “Dress a character”.</div>
     <h4>Time of day</h4><div class="pkscroll" id="pkLook"></div>
-    <div class="pkrow" style="margin-top:10px"><span class="pkchip on" id="pkScroll">Scrolling</span></div>
     <div class="save"><button class="go" id="pkSaveScene">Save picture</button><button id="pkWallReset">Start over</button></div>
   </div>
 </div>
@@ -1851,6 +1859,7 @@ window.Draw=(()=>{
     else if(t.id==='pkSaveScene'){a.L.sel=-1;a.draw(performance.now());const cv=q('sceneCv'),z=Math.max(1,Math.round(1920/cv.width)),k=document.createElement('canvas');k.width=cv.width*z;k.height=cv.height*z;const x=k.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(cv,0,0,k.width,k.height);x.scale(z,z);paintChar(x,P.frame);
       k.toBlob(b=>download(b,`${a.L.cur.id}-${a.L.grade.toLowerCase()}.png`),'image/png')}
   });
+  for(const[id,d]of[['pkLeft',-1],['pkRight',1]]){const b=q(id);b.addEventListener('pointerdown',e=>{e.preventDefault();A().L.hold=d;try{b.setPointerCapture(e.pointerId)}catch(_){}});for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>{if(A().L.hold===d)A().L.hold=0})}
   q('pkArtFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=new Image();i.onload=()=>{const m=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*m);c.height=Math.round(i.height*m);c.getContext('2d').drawImage(i,0,0,c.width,c.height);art({kind:'upload',canvas:c,bg:'#111111'})};i.onerror=()=>toast('Could not read that picture');i.src=URL.createObjectURL(f)});
 
   /* ----- mode and tabs ----- */
