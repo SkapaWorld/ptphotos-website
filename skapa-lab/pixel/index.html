@@ -371,7 +371,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
+          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvSubway" hidden title="Zeke takes the subway from School to the Train Tracks">Ride the subway</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1116,12 +1116,66 @@ const Levels=(()=>{
       if(pc.led)drawLed(c,pc,x,pl.y,sc,t);
       pl._sx=x;pl._w=w;pl._h=h;
       if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}};
-    (L.cur.placed||[]).forEach((pl,j)=>{const pc=piece(pl);if(!pc||!pc.auto)return;if(L.run&&L.run.state==='spin'&&pc.name==='Slot machine (run)'&&pl.x===L.run.cfg.machines[2])return;one(pl,-2)});
-    try{drawIntroActor(c,t,W)}catch(e){}
-    st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;one(pl,i)});
+    if(!(L.cut&&L.cut.hide))(L.cur.placed||[]).forEach((pl,j)=>{const pc=piece(pl);if(!pc||!pc.auto)return;if(L.run&&L.run.state==='spin'&&pc.name==='Slot machine (run)'&&pl.x===L.run.cfg.machines[2])return;one(pl,-2)});
+    if(!L.cut)try{drawIntroActor(c,t,W)}catch(e){}
+    if(!(L.cut&&L.cut.hide))st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;one(pl,i)});
     try{drawRun(c,t,W)}catch(e){console.warn(e)}
+    try{drawCut(c,W,H)}catch(e){console.warn(e)}
     c.restore();
   }
+  /* subway ride cutscene (Paul's script): Zeke skates to the subway at the end of School, walks in and is gone, black;
+     the train comes into the Train Tracks scene with Zia flying beside it and Zeke at a window; Zia flies off, the sky darkens,
+     the Druid comes up behind the train, flicks the dark with one strike and leaves; it gets light, the train stops,
+     the doors open, Zeke steps off, and you choose: stay at the Train Tracks or go on to Las Vegas */
+  const CZ='preloaded/models/zeke/',CI='preloaded/models/zia/';
+  const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3),ramp=(t,a,b)=>t<=a?0:t>=b?1:(t-a)/(b-a);
+  function cutPut(c,path,n,fi,x,y,flip,alpha,from){const sh=sheetByPath(path),im=sh&&actorImg(path);if(!im)return;const fw=sh.w/n,f=((fi%n)+n)%n;c.save();c.imageSmoothingEnabled=false;if(alpha!=null)c.globalAlpha=Math.max(0,Math.min(1,alpha));
+    if(flip){c.translate(Math.round(x),0);c.scale(-1,1);c.drawImage(im,f*fw,0,fw,sh.h,Math.round(-fw/2),Math.round(y-sh.h),fw,sh.h)}else c.drawImage(im,f*fw,0,fw,sh.h,Math.round(x-fw/2),Math.round(y-sh.h),fw,sh.h);c.restore()}
+  /* the train with a window cut into the car, Zeke looking out of it, and the car door that slides open at the stop */
+  function cutTrain(open){const tr=fimg('levels/train-tracks/train/train.png');if(!tr)return null;const key=(open||0).toFixed(2)+'|'+JSON.stringify(lvOutfit('Zeke').swaps);
+    if(L.cutTr&&L.cutTr.k===key)return L.cutTr.c;const c=L.cutTr&&L.cutTr.c||document.createElement('canvas');c.width=tr.width;c.height=tr.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(tr,0,0);
+    const wx=398,wy=16,ww=34,wh=24;x.fillStyle='#2a2f3a';x.fillRect(wx-1,wy-1,ww+2,wh+2);x.fillStyle='#3d5f80';x.fillRect(wx,wy,ww,wh);
+    const z=actorImg(CZ+'x328-walk.png');if(z&&!open){x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();x.drawImage(z,0,0,64,64,wx+ww/2-31,wy-9,64,64);x.restore()}
+    x.fillStyle='rgba(255,255,255,.28)';for(let i=0;i<6;i++){x.fillRect(wx+3+i,wy+2+i,1,1);x.fillRect(wx+6+i,wy+2+i,1,1)}
+    if(open){const dx=298,dy=14,dw=26,dh=42,o=Math.round(dw*open);x.fillStyle='#14161c';x.fillRect(dx,dy,o,dh);x.fillStyle='#262b34';x.fillRect(dx+o,dy,1,dh)}
+    L.cutTr={k:key,c};return c}
+  function cutHud(show){let h=document.getElementById('cutHud');if(!h){h=document.createElement('div');h.id='cutHud';h.className='cuthud';$('sceneBox').appendChild(h)}
+    if(show==='skip'){h.hidden=false;h.innerHTML='<button type="button" class="cutskip" id="cutSkip">Skip</button>';$('cutSkip').onclick=()=>cutChoose(null)}
+    else if(show==='choose'){h.hidden=false;h.innerHTML='<div class="cutask"><b>Where to?</b><button type="button" id="cutStay">Stay at the Train Tracks</button><button type="button" id="cutVegas">Go to Las Vegas</button></div>';$('cutStay').onclick=()=>cutChoose('train-tracks');$('cutVegas').onclick=()=>cutChoose('las-vegas')}
+    else h.hidden=true}
+  async function cutChoose(to){const C=L.cut;L.cut=null;L.cutTr=null;cutHud(false);if(!C)return;if(!to)to=C.stage==='train'?'train-tracks':'school';if(to!==L.cur.id||to==='train-tracks')await pick(to);draw()}
+  function subwayRide(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(subwayRide);return}
+    $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
+  function drawCut(c,W,H){const C=L.cut;if(!C)return;const t=(performance.now()-C.t0)/1000;c.save();c.filter='none';c.imageSmoothingEnabled=false;
+    if(C.stage==='school'){L.cam=0;
+      if(t<2.4){const p=ease(t/2.4);cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor(t*10),620-370*p,300,true)}
+      else if(t<3.4)cutPut(c,CZ+'r14-big-ramp-start.png',15,14-Math.min(9,Math.floor((t-2.4)*10)),250,300,true);
+      else if(t<7.2){const q=Math.min(1,(t-3.4)/3);cutPut(c,CZ+'x332-back-walk.png',8,Math.floor(t*10),250-87*q,300-95*q-(t>6.4?(t-6.4)*8:0),false,t>6.4?1-(t-6.4)/.8:1)}
+      if(t>7.2){c.fillStyle='rgba(0,0,0,'+Math.min(1,(t-7.2)/.8)+')';c.fillRect(0,0,W,H)}
+      if(t>8.0&&!C.switching){C.switching=true;pick('train-tracks').then(()=>{if(L.cut!==C)return;C.stage='train';C.t1=performance.now();C.cam=0;C.last=0;L.cam=0;$('lvPlay').checked=false})}
+      c.restore();return}
+    /* train stage */
+    const u=(performance.now()-C.t1)/1000,dt=Math.min(.1,u-(C.last||0));C.last=u;
+    const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
+    const sx=u<3.5?W+10-(W-30)*ease(u/3.5):20,ty=214;
+    const open=u<22.3?0:Math.min(1,(u-22.3)/.5);const tr=cutTrain(open);if(tr)c.drawImage(tr,Math.round(sx),ty-tr.height);
+    /* Zia beside the train, then away */
+    if(u>2.2&&u<12){const zx=u<6.5?W+50-(W+50-(sx+400))*ease((u-2.2)/4.3):(sx+400)+(u>9?Math.pow(u-9,2)*40:0),zy=96+Math.sin(u*2.2)*5-(u>9?Math.pow(u-9,2)*22:0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,zy,false)}
+    /* dusk */
+    const dk=.62*(ramp(u,10,13)-ramp(u,18,20.5));if(dk>0){c.globalCompositeOperation='multiply';c.fillStyle='rgba(40,34,96,'+dk+')';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.fillStyle='rgba(8,6,24,'+dk*.45+')';c.fillRect(0,0,W,H)}
+    /* the Druid comes up behind the train, one strike at the dark, gone */
+    if(u>12.6&&u<18){const fl=fimg('levels/vegas-bonus/druid/float-redgrey.png'),at=fimg('levels/vegas-bonus/druid/lightning-ice.png');
+      const dx=u<14.4?W+70-(W+70-(sx+560))*ease((u-12.6)/1.8):(sx+560)+(u>15.8?Math.pow(u-15.8,2)*60:0),dy=70+Math.sin(u*1.7)*6-(u>15.8?Math.pow(u-15.8,2)*30:0);
+      c.save();c.shadowColor='#7fe3ff';c.shadowBlur=10;
+      if(u>=14.4&&u<15.8&&at){const f=Math.min(15,Math.floor((u-14.4)*12));if(f>=6&&f<=7){c.fillStyle='rgba(170,235,255,.16)';c.fillRect(0,0,W,H)}
+        c.translate(Math.round(dx),0);c.scale(-1,1);c.drawImage(at,f*250,0,250,250,Math.round(-128.5*.85),Math.round(dy+5*.85-130*.85),250*.85,250*.85)}
+      else if(fl){c.drawImage(fl,(Math.floor(u*10)%16)*128,0,128,128,Math.round(dx-64*.85),Math.round(dy-64*.85),128*.85,128*.85)}
+      c.restore()}
+    /* Zeke steps off */
+    if(u>22.8){const q=Math.min(1,(u-22.8)/1.5);cutPut(c,CZ+'x328-walk.png',8,q<1?Math.floor(u*10):0,sx+311,ty-28+30*q,false)}
+    if(u<.6){c.fillStyle='rgba(0,0,0,'+(1-u/.6)+')';c.fillRect(0,0,W,H)}
+    if(u>24.4&&!C.asked){C.asked=true;cutHud('choose')}
+    c.restore()}
   /* slot bonus run (from the 2024 plan): Zeke jumps two slot machines, the third asks "Do you want to spin?",
      it sucks him in, the screen goes black with red lines, and he falls from the sky into a line of coins. 100 coins = extra life. A spin can also cost a life. */
   const ZP='preloaded/models/zeke/',SP='preloaded/models/props/';
@@ -1189,7 +1243,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;$('lvSubway').hidden=!(L.cur&&L.cur.id==='school');if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
@@ -1285,6 +1339,7 @@ const Levels=(()=>{
   $('lvGrade').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;L.grade=st().grade=c.dataset.g;markGrade();save();draw()};
   $('lvReset').onclick=()=>{delete L.state[L.cur.id];save();pick(L.cur.id)};
   $('lvIntro').onclick=()=>intro();
+  $('lvSubway').onclick=()=>subwayRide();
   $('lvRun').onclick=()=>startRun();
   /* key spots: jump straight to a place in the level, optionally as a tight close-up scene */
   /* first tap on a piece asks before it can move, so big pieces (billboards) don't slide when you only meant to pause or drag the scene */
@@ -1937,6 +1992,9 @@ window.Draw=(()=>{
   .lvask{position:absolute;z-index:7;max-width:260px;background:rgba(14,14,18,.95);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#eee;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px #0009}
   .lvask .lvaskb{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.lvask button{font:600 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#222228;color:#eee;cursor:pointer;min-height:0}
   .lvask button:hover{background:#2c2c33}.lvask button#lvAskYes{border-color:var(--accent);color:var(--accent)}.lvask button.del{color:#ff6b6b;border-color:#5a2a2e}.lvask button:focus-visible{outline:2px solid var(--accent)}
+  .cuthud{position:absolute;inset:0;pointer-events:none;z-index:5}.cuthud .cutskip{position:absolute;right:10px;top:10px;pointer-events:auto;font:600 12px/1 system-ui,sans-serif;padding:7px 11px;border-radius:8px;border:1px solid #444;background:#0b0b0ccc;color:#eee;cursor:pointer}
+  .cuthud .cutask{position:absolute;left:50%;top:22%;transform:translateX(-50%);pointer-events:auto;background:#0b0b0ccc;border:2px solid #2fd651;border-radius:12px;padding:12px 16px;text-align:center;display:flex;flex-direction:column;gap:8px;font:600 13px/1.2 system-ui,sans-serif;color:#fff}
+  .cuthud .cutask b{color:#ffd60a;font-size:15px}.cuthud .cutask button{font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:8px;border:1px solid #2fd651;background:#13161a;color:#2fd651;cursor:pointer}.cuthud button:focus-visible{outline:2px solid #fff}
   .stagewrap{position:relative}.zoomctl{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;align-items:center;gap:2px;background:rgba(10,10,14,.82);border:1px solid var(--line);border-radius:10px;padding:3px;font:600 12px/1 system-ui,sans-serif;color:#eee}
   .zoomctl button{width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:inherit;font:600 18px/1 system-ui,sans-serif;cursor:pointer;padding:0;min-height:0}.zoomctl button:hover{background:#26262b}.zoomctl button:focus-visible{outline:2px solid var(--accent)}
   .zoomctl span{min-width:30px;text-align:center}
