@@ -1327,7 +1327,7 @@ const Levels=(()=>{
     const pc=piece(pl),base=await ensure(pc.src);if(!pl.art||!pc.face){pl.baked=null;return}
     const c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(base,0,0);
     if(pl.art.kind==='img'&&pl.art.full){const o=await ensure(pl.art.src).catch(()=>null);if(o)x.drawImage(o,0,0);pl.baked=c;return}
-    if(pc.wall&&pc.orig&&!pl.blank){const o=await ensure(pc.orig).catch(()=>null);if(o)x.drawImage(o,0,0)}   // walls: new art goes on top of the original graffiti
+    /* walls: the SKAPA graffiti is just the art the wall starts with; new art replaces it on the blank wall, it never paints over someone's piece */
     if(pc.wall){ // walls: the art goes straight on top, the wall shows through wherever the art is see-through
       const [bx,by,bw,bh]=pc.face;x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();
       if(pl.art.kind==='text'){let size=Math.floor(bh*0.7);x.font=`900 ${size}px Doto, 'JetBrains Mono', monospace`;x.textAlign='center';x.textBaseline='middle';
