@@ -2433,5 +2433,23 @@
   "h": 73,
   "frames": 1,
   "group": "Animations"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid Knights alt · floating",
+  "file": "levels/vegas-bonus/druid/float-redgrey.png",
+  "w": 2048,
+  "h": 128,
+  "frames": 16,
+  "group": "Knights alt"
+ },
+ {
+  "char": "Druid",
+  "name": "Druid Knights alt · lightning attack",
+  "file": "levels/vegas-bonus/druid/lightning-ice.png",
+  "w": 4000,
+  "h": 250,
+  "frames": 16,
+  "group": "Knights alt"
  }
 ]
