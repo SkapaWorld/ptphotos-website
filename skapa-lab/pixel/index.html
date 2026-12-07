@@ -1194,7 +1194,7 @@ const Levels=(()=>{
       c.save();c.imageSmoothingEnabled=false;c.filter='none';
       const ai=af>=0&&fimg(A.src);
       if(ai){const afw=A.fw||ai.height,flip=f.dir!==1,bx=(A.body||[121.5,130])[0],by=(A.body||[121.5,130])[1],cx=x+((f.body||[65.5,69])[0]-fw/2)*k,cy=y+((f.body||[65.5,69])[1]-fh/2)*k;
-        if(A.flash&&(A.flash.indexOf?A.flash.indexOf(af)>=0:false)){c.fillStyle='rgba(190,255,200,.13)';c.fillRect(0,0,W,c.canvas.height)}
+        if(A.flash&&(A.flash.indexOf?A.flash.indexOf(af)>=0:false)){c.fillStyle='rgba(170,235,255,.14)';c.fillRect(0,0,W,c.canvas.height)}
         if(f.glow){c.shadowColor=f.glow;c.shadowBlur=10}
         if(flip){c.translate(Math.round(cx),0);c.scale(-1,1);c.drawImage(ai,af*afw,0,afw,ai.height,Math.round(-bx*k),Math.round(cy-by*k),afw*k,ai.height*k)}
         else c.drawImage(ai,af*afw,0,afw,ai.height,Math.round(cx-bx*k),Math.round(cy-by*k),afw*k,ai.height*k)}
