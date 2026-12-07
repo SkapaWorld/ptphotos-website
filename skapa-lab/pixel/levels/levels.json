@@ -2398,7 +2398,66 @@
     ]
    }
   ],
-  "placed": []
+  "placed": [],
+  "intro": {
+   "cam": 0,
+   "hold": 3,
+   "zoom": {
+    "z": 2,
+    "x": 340,
+    "y": 255
+   },
+   "actor": {
+    "x": 330,
+    "y": 300,
+    "scale": 1,
+    "start": 0.3,
+    "steps": [
+     {
+      "path": "preloaded/models/zeke/r16-crash-crash-on-ramp.png",
+      "frames": 16,
+      "seq": [
+       11
+      ],
+      "dur": 2.2,
+      "oy": 18
+     },
+     {
+      "path": "preloaded/models/zeke/r16-crash-crash-on-ramp.png",
+      "frames": 16,
+      "fps": 8,
+      "seq": [
+       11,
+       10,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1,
+       0
+      ],
+      "dur": 1.7,
+      "oy": 18
+     },
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "free": true,
+      "dur": 9999,
+      "area": [
+       120,
+       640,
+       250,
+       318
+      ]
+     }
+    ]
+   }
+  }
  },
  {
   "id": "big-ramp",

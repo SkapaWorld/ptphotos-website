@@ -1160,6 +1160,25 @@ const Levels=(()=>{
     const ag=document.getElementById('storyAgain');if(ag)ag.onclick=()=>playStory()}
   function playStory(){if(L.run)endRun();L.cut=null;cutHud(false);L.story={lv:'school',coins:0,goal:(L.list.find(l=>l.id==='school').story||{}).goal||40,got:new Set(),gotT:new Set(),tokens:0,need:0,msg:''};
     pick('school').then(()=>{$('lvPlay').checked=true;const sp=$('lvSpeed');if(+sp.value<3)sp.value=3;storyHud()})}
+  /* the party: Zeke walks off into the lit-up Vegas night (getting smaller), the screen goes black and the club strobes,
+     then it's the next morning and he wakes up on a street in Krasnodar */
+  function drawParty(c,W,H,C){if(!C.done)L.cam=C.cam;const t=(performance.now()-C.t0)/1000;
+    /* 1 · Zeke walks off into the night, getting smaller (whole pixel steps) */
+    if(t<3.4){const p=Math.min(1,t/3),S=[1,.75,.5,.375],k=S[Math.min(3,Math.floor(p*4))],sa=scaledActor(CZ+'x332-back-walk.png',k);
+      if(sa){const y=C.y-(C.y-236)*(1-Math.pow(1-p,1.3)),f=Math.floor(t*10*Math.max(.6,k))%sa.n;c.drawImage(sa.c,f*sa.tw,0,sa.tw,sa.th,Math.round(C.x+18*p-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th)}}
+    const black=a=>{if(a>0){c.fillStyle='rgba(0,0,0,'+Math.min(1,a)+')';c.fillRect(0,0,W,H)}};
+    /* 2 · black, then the club: solid colour bars hard-cutting on black */
+    if(t>=2.8&&t<5.2)black((t-2.8)/.6);
+    if(t>3.4&&t<5.0){const fr=Math.floor(t*8),cols=['#ff2a6d','#ffd60a','#2fd651','#2de2e6','#9b5cff','#ff8a1f'];
+      for(let i=0;i<5;i++){const h=((i*2654435761)^(fr*40503))>>>0;if(h%3===0)continue;c.fillStyle=cols[(h>>4)%cols.length];c.fillRect(Math.round((h>>3)%W),0,8+(h>>12)%40,H)}}
+    /* 3 · back over the Strip at night: the SKAPA plane climbs out across the sky */
+    if(t>=5.2&&t<10.6){black(1-(t-5.2)/.5);const pl=fimg('levels/las-vegas/plane/skapa-plane.png');
+      if(pl){const fw=pl.width/4,q=Math.min(1,Math.max(0,(t-5.4)/4.6)),x=Math.round(-fw-6+(W+fw+12)*q),y=Math.round(H*.42-H*.3*q),f=Math.floor(t*8)%4;
+        c.drawImage(pl,f*fw,0,fw,pl.height,x,y,fw,pl.height)}
+      if(t>9.8)black((t-9.8)/.8)}
+    /* 4 · next morning */
+    if(t>=10.6){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#e8e6ff';c.font='16px monospace';c.textAlign='center';c.globalAlpha=Math.min(1,(t-10.8)/.6);c.fillText('next morning · Krasnodar',W/2,Math.round(H/2));c.globalAlpha=1}
+    if(t>12.6&&!C.done){C.done=true;const S2=L.story;pick('krasnodar').then(()=>{L.cut=null;cutHud(false);if(S2){S2.lv='krasnodar';S2.msg='Krasnodar';storyHud();setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2500)}})}}
   function storyTrainStop(C){setTimeout(()=>{if(L.cut!==C)return;const pl=st().placed.find(q=>q.p==='Station wall');if(!pl){L.cut=null;cutHud(false);return}
       pl.art=null;pl.baked=null;pl.blank=true;L.cam=0;
       L.cut={t0:performance.now(),stage:'paint',cam:0,pl,zx0:-30,skip:['Train'],fadeIn:true,next:zx=>{alleyWalk(zx+20,()=>{const S2=L.story;if(!S2)return;S2.lv='las-vegas';S2.need=(L.list.find(l=>l.id==='las-vegas').story||{}).tokens||3;S2.tokens=0;S2.gotT=new Set();S2.msg='Las Vegas · grab 3 tokens';storyHud();pick('las-vegas').then(()=>{L.cut=null;cutHud(false);$('lvPlay').checked=true;setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2200)})})}};
@@ -1232,6 +1251,7 @@ const Levels=(()=>{
       c.restore();return}
     if(C.stage==='alley'){drawAlley(c,W,H,C);c.restore();return}
     if(C.stage==='paint'){drawPaint(c,W,H,C);c.restore();return}
+    if(C.stage==='party'){drawParty(c,W,H,C);c.restore();return}
     /* train stage */
     const u=(performance.now()-C.t1)/1000,dt=Math.min(.1,u-(C.last||0));C.last=u;
     const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
@@ -1265,7 +1285,7 @@ const Levels=(()=>{
   function coinSound(){try{const A=L.ac||(L.ac=new (window.AudioContext||window.webkitAudioContext)()),t=A.currentTime;[[988,0],[1319,.06]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.045,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.09);o.connect(g).connect(A.destination);o.start(t+d);o.stop(t+d+.1)})}catch(e){}}
   function runHud(){let h=document.getElementById('runHud');if(!h){h=document.createElement('div');h.id='runHud';$('sceneBox').appendChild(h)}return h}
   function hudSet(){const R=L.run,h=runHud();if(!R){h.hidden=true;return}h.hidden=false;h.innerHTML=`<span class="c">● ${R.coins}${R.collect?' / 100':''}</span><span class="l">${'♥'.repeat(Math.max(0,R.lives))}</span>`+(R.msg?`<div class="msg">${R.msg}</div>`:'')+(R.state==='done'?`<div class="ask res"><b>BONUS COMPLETE</b><div class="rl">Coins ${R.coins} / ${R.total}</div><div class="rl">Lives ${'♥'.repeat(Math.max(0,R.lives))}</div><div>${L.story?'<button id="runStory">Continue the story</button>':'<button id="runBack">Back to Las Vegas</button><button id="runAgain">Play again</button>'}</div></div>`:'')+(R.state==='ask'?`<div class="ask"><b>DO YOU WANT TO SPIN?</b><div><button id="spinYes">Spin</button><button id="spinNo">Skip</button></div></div>`:'');
-    if(R.state==='done'&&L.story){document.getElementById('runStory').onclick=()=>{const S2=L.story;S2.coins+=R.coins;endRun();S2.lv='end';S2.need=0;S2.end=true;storyHud()};return}
+    if(R.state==='done'&&L.story){document.getElementById('runStory').onclick=()=>{const S2=L.story;S2.coins+=R.coins;const B=R.cfgB||{x:260,ground:316};endRun();S2.lv='party';S2.need=0;storyHud();$('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'party',x:B.x,y:B.ground,cam:L.cam,skip:['Exit portal','Coin']};cutHud('skip')};return}
     if(R.state==='done'){document.getElementById('runBack').onclick=()=>{endRun();pick('las-vegas')};document.getElementById('runAgain').onclick=()=>{endRun();pick('las-vegas').then(()=>startRun())}}
     if(R.state==='ask'){document.getElementById('spinYes').onclick=()=>runSpin(true);document.getElementById('spinNo').onclick=()=>runSpin(false)}}
   function endRun(){L.run=null;hudSet();const S2=L.story;if(S2&&S2.lv==='las-vegas'&&!S2.end){S2.slot=false;S2.tokens=0;S2.gotT=new Set();try{storyHud()}catch(e){}}}
@@ -1320,7 +1340,7 @@ const Levels=(()=>{
     if(!step||e<0)return;const le=Math.max(0,e-st);
     if(step.free||L.free){if(!L.free){L.free={x,y,dir:'down',last:now,area:step.area};$('lvSkate').hidden=false;$('lvFreeHelp').hidden=false}drawFree(c,now,W,sp);return}
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
-    let fi=Math.floor(le*(step.fps||10));fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
+    let fi=Math.floor(le*(step.fps||10));if(step.seq){fi=step.seq[Math.min(step.seq.length-1,fi)]}else fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
     let sx;if(step.ride){if(L.rideX==null){L.rideX=x-L.cam*sp;setTimeout(introZoomEnd,600)}sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
     /* depth: the step walks toward (or away from) the camera, and Zeke grows (or shrinks) in whole steps, like getting on or off a ride */
     if(step.depth){const p=Math.min(1,le/step.dur),a=step.depth[0],b=step.depth[1],raw=a+(b-a)*p,S=[.375,.5,.75,1],kk=S.reduce((m,v)=>Math.abs(v-raw)<Math.abs(m-raw)?v:m,S[0]);
@@ -1330,7 +1350,7 @@ const Levels=(()=>{
     const pr=sc.prop;if(pr){let px=sc.x,py=sc.y,ps=0,pi=0;for(const s of sc.steps){if(pi===pr.step)break;px+=(s.vx||0)*s.dur;py+=(s.vy||0)*s.dur;ps+=s.dur;pi++}
       const ps2=sc.steps[pr.step],psh=ps2&&sheetByPath(ps2.path),pim=ps2&&actorImg(ps2.path);
       if(e<ps&&psh&&pim){const pfw=psh.w/(ps2.frames||psh.frames||1),q=pr.crop,ox=px-L.cam*sp+(ps2.dx||0)*k-pfw*k/2;c.drawImage(pim,(pr.frame||0)*pfw+q[0],q[1],q[2],q[3],Math.round(ox+q[0]*k),Math.round(py-psh.h*k+q[1]*k),q[2]*k,q[3]*k)}}
-    c.drawImage(im,fi*fw,0,fw,sh.h,Math.round(sx+dx-w/2),Math.round(y-h),w,h);c.restore()}
+    c.drawImage(im,fi*fw,0,fw,sh.h,Math.round(sx+dx-w/2),Math.round(y-h+(step.oy||0)*k),w,h);c.restore()}
   /* LED sign: any text in a 5x7 pixel font, scrolling right to left across the board */
   const LEDF={"A":"01110|10001|10001|11111|10001|10001|10001","B":"11110|10001|10001|11110|10001|10001|11110","C":"01110|10001|10000|10000|10000|10001|01110","D":"11110|10001|10001|10001|10001|10001|11110","E":"11111|10000|10000|11110|10000|10000|11111","F":"11111|10000|10000|11110|10000|10000|10000","G":"01110|10001|10000|10111|10001|10001|01111","H":"10001|10001|10001|11111|10001|10001|10001","I":"111|010|010|010|010|010|111","J":"00111|00010|00010|00010|00010|10010|01100","K":"10001|10010|10100|11000|10100|10010|10001","L":"10000|10000|10000|10000|10000|10000|11111","M":"10001|11011|10101|10101|10001|10001|10001","N":"10001|11001|10101|10011|10001|10001|10001","O":"01110|10001|10001|10001|10001|10001|01110","P":"11110|10001|10001|11110|10000|10000|10000","Q":"01110|10001|10001|10001|10101|10010|01101","R":"11110|10001|10001|11110|10100|10010|10001","S":"01111|10000|10000|01110|00001|00001|11110","T":"11111|00100|00100|00100|00100|00100|00100","U":"10001|10001|10001|10001|10001|10001|01110","V":"10001|10001|10001|10001|10001|01010|00100","W":"10001|10001|10001|10101|10101|10101|01010","X":"10001|10001|01010|00100|01010|10001|10001","Y":"10001|10001|01010|00100|00100|00100|00100","Z":"11111|00001|00010|00100|01000|10000|11111","0":"01110|10001|10011|10101|11001|10001|01110","1":"010|110|010|010|010|010|111","2":"01110|10001|00001|00010|00100|01000|11111","3":"11110|00001|00001|01110|00001|00001|11110","4":"00010|00110|01010|10010|11111|00010|00010","5":"11111|10000|11110|00001|00001|10001|01110","6":"00110|01000|10000|11110|10001|10001|01110","7":"11111|00001|00010|00100|01000|01000|01000","8":"01110|10001|10001|01110|10001|10001|01110","9":"01110|10001|10001|01111|00001|00010|01100"," ":"00|00|00|00|00|00|00",".":"0|0|0|0|0|0|1",",":"00|00|00|00|00|01|10","!":"1|1|1|1|1|0|1","?":"01110|10001|00001|00010|00100|00000|00100","-":"000|000|000|111|000|000|000",":":"0|0|1|0|1|0|0","'":"1|1|0|0|0|0|0","$":"00100|01111|10100|01110|00101|11110|00100","&":"01100|10010|10100|01000|10101|10010|01101","#":"01010|01010|11111|01010|11111|01010|01010","/":"00001|00010|00010|00100|01000|01000|10000","@":"01110|10001|10111|10101|10111|10000|01111","*":"000|101|010|101|000|000|000"};
   function ledText(pc){const s=st();return ((s.ledText!=null?s.ledText:pc.led.text)||'').toUpperCase()}
@@ -1345,7 +1365,7 @@ const Levels=(()=>{
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
-  function drawFlyers(c,t,W){const fl=L.cur.flyers;if(!fl)return;const now=(t||performance.now())/1000;
+  function drawFlyers(c,t,W){const fl=L.cur.flyers;if(!fl||(L.cut&&L.cut.stage==='party'))return;const now=(t||performance.now())/1000;
     for(const f of fl){const sh=f.img?null:sheetByPath(f.path),im=f.img?fimg(f.img):(sh&&actorImg(f.path));if(!im)continue;
       const n=f.frames||(sh&&sh.frames)||1,fw=(f.fw||(sh?sh.w:im.width)/n),fh=f.fh||(sh?sh.h:im.height),k=f.scale||.6,span=W+fw*k*2,fly=span/f.speed;
       const A=f.attack,ev=A?A.every||3:1e9,ad=A?A.frames/(A.fps||12):0,cyc=((now+(f.offset||0))%f.period);
