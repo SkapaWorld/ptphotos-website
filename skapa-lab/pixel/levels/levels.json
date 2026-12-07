@@ -1007,6 +1007,37 @@
      "fps": 14,
      "gap": 28
     }
+   },
+   {
+    "name": "SKAPA wall",
+    "src": "levels/school/skapa-wall.png",
+    "w": 201,
+    "h": 66,
+    "kind": "sign",
+    "wall": true,
+    "face": [
+     6,
+     10,
+     188,
+     48
+    ],
+    "orig": "levels/school/skapa-wall-original.png",
+    "fixed": true
+   },
+   {
+    "name": "SKAPA billboard",
+    "src": "levels/school/skapa-billboard.png",
+    "w": 87,
+    "h": 130,
+    "kind": "sign",
+    "face": [
+     6,
+     5,
+     75,
+     120
+    ],
+    "orig": "levels/school/skapa-billboard-original.png",
+    "fixed": true
    }
   ],
   "placed": [
@@ -1074,6 +1105,18 @@
     "p": "Subway LED",
     "x": 134,
     "y": 134,
+    "s": 1
+   },
+   {
+    "p": "SKAPA wall",
+    "x": 1689,
+    "y": 130,
+    "s": 1
+   },
+   {
+    "p": "SKAPA billboard",
+    "x": 4905,
+    "y": 84,
     "s": 1
    }
   ],
@@ -1185,6 +1228,20 @@
     "x": 6578,
     "y": 160,
     "zoom": 2
+   }
+  ],
+  "ensure": [
+   {
+    "p": "SKAPA wall",
+    "x": 1689,
+    "y": 130,
+    "s": 1
+   },
+   {
+    "p": "SKAPA billboard",
+    "x": 4905,
+    "y": 84,
+    "s": 1
    }
   ]
  },
