@@ -1118,8 +1118,8 @@ const Levels=(()=>{
       if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Coin'&&i>=0){if(L.run.collected.has(i))return;if(x<L.run.rx+4&&x>L.run.rx-40){L.run.collected.add(i);L.run.coins++;coinSound();(L.run.pops=L.run.pops||[]).push({x:x+w/2,y:pl.y+h/2,cam:L.cam,t:performance.now()});if(L.run.coins===100){L.run.lives++;L.run.msg='100 COINS · +1 LIFE';setTimeout(()=>{if(L.run){L.run.msg='';hudSet()}},2500)}hudSet();return}}
       /* coins stay hidden until Zeke is on his board */
       if((pc.name==='Coin'||pc.token)&&i>=0&&L.cur.intro&&L.cur.intro.actor&&L.cur.intro.actor.steps.some(q=>q.free)&&!(L.free&&L.free.riding))return;
-      if(L.story&&L.story.lv===L.cur.id&&pc.token&&i>=0){if(L.story.gotT.has(i))return;if(L.rideX!=null&&!L.cut&&!L.run&&x<L.rideX+4&&x>L.rideX-40){L.story.gotT.add(i);L.story.tokens++;coinSound();storyHud();if(L.story.tokens>=L.story.need&&!L.story.slot){L.story.slot=true;storySlot()}return}}
-      if(L.story&&L.story.lv===L.cur.id&&pc.name==='Coin'&&i>=0){if(L.story.got.has(i))return;if(L.rideX!=null&&!L.cut&&x<L.rideX+4&&x>L.rideX-40){L.story.got.add(i);L.story.coins++;coinSound();storyHud();if(L.story.coins>=L.story.goal&&!L.story.done){L.story.done=true;storyGoal()}return}}
+      if(L.story&&L.story.lv===L.cur.id&&pc.token&&i>=0){if(L.story.gotT.has(i))return;if(L.rideX!=null&&!L.cut&&!L.run&&x<L.rideX+4&&x>L.rideX-40){L.story.gotT.add(i);L.story.tokens++;coinSound();storyHud();if(L.story.tokens>=L.story.need&&!L.story.slot){L.story.slot=true;(L.cur.id==='krasnodar'?storyHeli:storySlot)()}return}}
+      if(L.story&&L.story.lv===L.cur.id&&pc.name==='Coin'&&i>=0){if(L.story.got.has(i))return;if(L.rideX!=null&&!L.cut&&x<L.rideX+4&&x>L.rideX-40){L.story.got.add(i);L.story.coins++;coinSound();storyHud();if(L.cur.id==='school'&&L.story.coins>=L.story.goal&&!L.story.done){L.story.done=true;storyGoal()}return}}
       if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Exit portal'&&!L.run.done&&x<L.run.rx-10&&x>L.run.rx-140){L.run.done=true;L.run.state='done';L.run.msg='';$('lvPlay').checked=false;L.run.total=st().placed.filter(q=>q.p==='Coin').length;hudSet()}
       let fi2=fi;if(pc.once&&nf>1){const pass=cm=>Math.floor((cm*psp-pl.x+W)/ww);if(pass(L.cam)!==pass(L.introCam!=null?L.introCam:L.cam))fi2=(pc.seq||[0])[0]}
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi2*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi2*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
@@ -1178,7 +1178,25 @@ const Levels=(()=>{
       if(t>9.8)black((t-9.8)/.8)}
     /* 4 · next morning */
     if(t>=10.6){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#e8e6ff';c.font='16px monospace';c.textAlign='center';c.globalAlpha=Math.min(1,(t-10.8)/.6);c.fillText('next morning · Krasnodar',W/2,Math.round(H/2));c.globalAlpha=1}
-    if(t>12.6&&!C.done){C.done=true;const S2=L.story;pick('krasnodar').then(()=>{L.cut=null;cutHud(false);if(S2){S2.lv='krasnodar';S2.msg='Krasnodar';storyHud();setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2500)}})}}
+    if(t>12.6&&!C.done){C.done=true;const S2=L.story;pick('krasnodar').then(()=>{L.cut=null;cutHud(false);if(S2){S2.lv='krasnodar';S2.need=(L.list.find(l=>l.id==='krasnodar').story||{}).tokens||3;S2.tokens=0;S2.gotT=new Set();S2.slot=false;S2.msg='Krasnodar · grab '+S2.need+' tokens';storyHud();setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2500)}})}}
+  /* Krasnodar exit: Zeke steps off his board and walks to the front, the CKAPA helicopter flies in, drops the rope,
+     he grabs on and gets carried off to the Big Ramp. Heli sheet: 24 frames of 564x334, rope hangs at x 151, Zeke's feet at the frame bottom */
+  const HELI='models/props/u00-helicopter.png';
+  function storyHeli(){const S2=L.story;fimg(HELI);S2.msg=S2.need+' tokens · helicopter incoming';storyHud();const F=L.free,zx=L.rideX!=null?L.rideX:300,zy=F?F.y:300;
+    setTimeout(()=>{if(L.story!==S2)return;$('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'heli',zx,zy,ty:Math.max(zy,320),cam:L.cam,skip:['Coin','SKAPA token']};cutHud('skip');S2.msg='';storyHud()},900)}
+  function drawHeli(c,W,H,C){if(!C.done)L.cam=C.cam;const t=(performance.now()-C.t0)/1000,hx=Math.round(C.zx-8),walk=Math.max(.01,(C.ty-C.zy)/40);
+    /* Zeke: off the board, then a few steps toward the camera, then waits looking up */
+    if(t<4.0){if(t<.9)cutPut(c,CZ+'r14-big-ramp-start.png',15,Math.max(3,14-Math.floor(t*13)),C.zx,C.zy,false);
+      else if(t<.9+walk)cutPut(c,CZ+'x328-walk.png',8,Math.floor(t*10),hx,C.zy+(C.ty-C.zy)*((t-.9)/walk),false);
+      else cutPut(c,CZ+'x328-walk.png',8,0,hx,C.ty,false)}
+    const im=fimg(HELI);if(im){const fw=564,fh=334,put=(f,x,y)=>c.drawImage(im,f*fw,0,fw,fh,Math.round(x),Math.round(y),fw,fh),X=hx-151,Y=C.ty-fh,rot=Math.floor(t*12)%2;
+      if(t>=.4&&t<3.0){const q=ease(Math.min(1,(t-.4)/2.4));put(20+rot,X+(W+60-X)*(1-q),Y-30*(1-q))}
+      else if(t>=3.0&&t<4.0)put(8+Math.min(5,Math.floor((t-3.0)*6)),X,Y);
+      else if(t>=4.0&&t<4.8)put(14+rot,X,Y);
+      else if(t>=4.8){const u=t-4.8;put(Math.floor(t*12)%8,X+120*Math.pow(u,1.6),Y-20*Math.pow(u,1.4))}}
+    if(t>7.2){c.fillStyle='rgba(0,0,0,'+Math.min(1,(t-7.2)/.8)+')';c.fillRect(0,0,W,H)}
+    if(t>8.0){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#e8e6ff';c.font='16px monospace';c.textAlign='center';c.globalAlpha=Math.min(1,(t-8.2)/.6);c.fillText('Big Ramp',W/2,Math.round(H/2));c.globalAlpha=1}
+    if(t>10.0&&!C.done){C.done=true;const S2=L.story;pick('big-ramp').then(()=>{L.cut=null;cutHud(false);if(S2){S2.lv='big-ramp';S2.need=0;S2.msg='Big Ramp · the finale is next';storyHud()}})}}
   function storyTrainStop(C){setTimeout(()=>{if(L.cut!==C)return;const pl=st().placed.find(q=>q.p==='Station wall');if(!pl){L.cut=null;cutHud(false);return}
       pl.art=null;pl.baked=null;pl.blank=true;L.cam=0;
       L.cut={t0:performance.now(),stage:'paint',cam:0,pl,zx0:-30,skip:['Train'],fadeIn:true,next:zx=>{alleyWalk(zx+20,()=>{const S2=L.story;if(!S2)return;S2.lv='las-vegas';S2.need=(L.list.find(l=>l.id==='las-vegas').story||{}).tokens||3;S2.tokens=0;S2.gotT=new Set();S2.msg='Las Vegas · grab 3 tokens';storyHud();pick('las-vegas').then(()=>{L.cut=null;cutHud(false);$('lvPlay').checked=true;setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2200)})})}};
@@ -1252,6 +1270,7 @@ const Levels=(()=>{
     if(C.stage==='alley'){drawAlley(c,W,H,C);c.restore();return}
     if(C.stage==='paint'){drawPaint(c,W,H,C);c.restore();return}
     if(C.stage==='party'){drawParty(c,W,H,C);c.restore();return}
+    if(C.stage==='heli'){drawHeli(c,W,H,C);c.restore();return}
     /* train stage */
     const u=(performance.now()-C.t1)/1000,dt=Math.min(.1,u-(C.last||0));C.last=u;
     const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
