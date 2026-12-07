@@ -1159,15 +1159,21 @@ const Levels=(()=>{
     const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
     const sx=u<3.5?W+10-(W-30)*ease(u/3.5):20,ty=214;
     const open=u<22.3?0:Math.min(1,(u-22.3)/.5);const tr=cutTrain(open);if(tr)c.drawImage(tr,Math.round(sx),ty-tr.height);
-    /* Zia beside the train, then away */
-    if(u>2.2&&u<12){const zx=u<6.5?W+50-(W+50-(sx+400))*ease((u-2.2)/4.3):(sx+400)+(u>9?Math.pow(u-9,2)*40:0),zy=96+Math.sin(u*2.2)*5-(u>9?Math.pow(u-9,2)*22:0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,zy,false)}
+    /* Zia flies in to Zeke, rides beside the train, ducks out left, then loops back writing LOVE YOU in the sky like her points fly-by */
+    if(u>2.2&&u<6.5){const p=ease((u-2.2)/4.3);cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),W+50-(W+50-(sx+400))*p,96+Math.sin(u*2.2)*5,false)}
+    else if(u>=6.5&&u<9.6){const zx=(sx+400)-(u>9?Math.pow((u-9)/.6,2)*(sx+460):0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,96+Math.sin(u*2.2)*5,false)}
+    const SW=[40,78,93,115,139,161,185,209,233,253,275,299,316,335,353,371,391,409,424,443,458,476,492,509,526,547,565,590,640,700,700,700,700,700],ox=-30,oy=-8;
+    if(u>9.8&&u<15){const k=Math.min(33,Math.floor((u-9.8)*12)),txt=fimg('levels/train-tracks/zia/love-you-cloud.png'),tx=ox+200,ty=oy+60;
+      if(txt){const rev=Math.max(0,Math.min(txt.width,ox+SW[k]-tx-6)),al=u<13.4?1:Math.max(0,1-(u-13.4)/1.6),drift=u>12.6?(u-12.6)*6:0;
+        if(rev>0){c.save();c.globalAlpha=al;c.drawImage(txt,0,0,rev,txt.height,Math.round(tx+drift),ty,rev,txt.height);c.restore()}}
+      const zs=fimg('levels/train-tracks/zia/zia-skywrite.png');if(zs&&u<9.8+34/12)c.drawImage(zs,k*676,0,676,164,ox,oy,676,164)}
     /* dusk */
     const dk=.62*(ramp(u,10,13)-ramp(u,18,20.5));if(dk>0){c.globalCompositeOperation='multiply';c.fillStyle='rgba(40,34,96,'+dk+')';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';c.fillStyle='rgba(8,6,24,'+dk*.45+')';c.fillRect(0,0,W,H)}
     /* the Druid comes up behind the train, one strike at the dark, gone */
-    if(u>12.6&&u<18){const fl=fimg('levels/vegas-bonus/druid/float-redgrey.png'),at=fimg('levels/vegas-bonus/druid/lightning-ice.png');
+    if(u>12.6&&u<18){const fl=fimg('models/druid/x331-druid-floating-1.png'),at=fimg('levels/vegas-bonus/druid/lightning-original.png');
       const dx=u<14.4?W+70-(W+70-(sx+560))*ease((u-12.6)/1.8):(sx+560)+(u>15.8?Math.pow(u-15.8,2)*60:0),dy=70+Math.sin(u*1.7)*6-(u>15.8?Math.pow(u-15.8,2)*30:0);
-      c.save();c.shadowColor='#7fe3ff';c.shadowBlur=10;
-      if(u>=14.4&&u<15.8&&at){const f=Math.min(15,Math.floor((u-14.4)*12));if(f>=6&&f<=7){c.fillStyle='rgba(170,235,255,.16)';c.fillRect(0,0,W,H)}
+      c.save();c.shadowColor='#ffd27a';c.shadowBlur=8;
+      if(u>=14.4&&u<15.8&&at){const f=Math.min(15,Math.floor((u-14.4)*12));if(f>=6&&f<=7){c.fillStyle='rgba(190,255,200,.15)';c.fillRect(0,0,W,H)}
         c.translate(Math.round(dx),0);c.scale(-1,1);c.drawImage(at,f*250,0,250,250,Math.round(-128.5*.85),Math.round(dy+5*.85-130*.85),250*.85,250*.85)}
       else if(fl){c.drawImage(fl,(Math.floor(u*10)%16)*128,0,128,128,Math.round(dx-64*.85),Math.round(dy-64*.85),128*.85,128*.85)}
       c.restore()}
