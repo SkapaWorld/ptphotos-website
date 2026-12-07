@@ -1899,7 +1899,13 @@
    }
   ],
   "animGround": 206,
-  "animSpot": 40
+  "animSpot": 40,
+  "alley": {
+   "x": 392,
+   "y": 196,
+   "ex": 398,
+   "ey": 173
+  }
  },
  {
   "id": "wall",
