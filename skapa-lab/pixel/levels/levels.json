@@ -1073,7 +1073,7 @@
   "intro": {
    "sound": "levels/school/anim/bell.mp3",
    "cam": 4204,
-   "hold": 6.6,
+   "hold": 7.0,
    "actor": {
     "x": 4796,
     "y": 212,
@@ -1084,8 +1084,8 @@
       "path": "preloaded/models/zeke/x328-walk.png",
       "frames": 8,
       "fps": 10,
-      "dur": 2.1,
-      "vy": 22
+      "dur": 2.6,
+      "vy": 34
      },
      {
       "path": "preloaded/models/zeke/x330-side-walk.png",
@@ -1123,6 +1123,11 @@
       14
      ]
     }
+   },
+   "zoom": {
+    "z": 2,
+    "x": 4840,
+    "y": 250
    }
   },
   "spots": [

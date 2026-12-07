@@ -1095,7 +1095,7 @@ const Levels=(()=>{
   const street=()=>L.cur.layers.find(x=>x.speed===1)||L.cur.layers[L.cur.layers.length-1];
   async function stripW(x){let w=0;for(const s of x.fps?[x.src[0]]:x.src){const i=await L.imgs[s];w+=i?i.width:0}return w||L.cur.w}
   let worldW=0;
-  function draw(t=0){
+  function draw(t=0){if(L.switching)return;
     if(!L.cur)return;const cv=$('sceneCv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,g=GRADES[L.grade],hid=st().hidden;
     c.save();c.imageSmoothingEnabled=false;c.fillStyle=L.cur.bg;c.fillRect(0,0,W,H);c.filter=g.f||'none';
     L.cur.layers.forEach((x,li)=>{if(hid.includes(li))return;
@@ -1171,7 +1171,7 @@ const Levels=(()=>{
     if(!step||e<0)return;const le=Math.max(0,e-st);
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
     let fi=Math.floor(le*(step.fps||10));fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
-    let sx;if(step.ride){if(L.rideX==null)L.rideX=x-L.cam*sp;sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
+    let sx;if(step.ride){if(L.rideX==null){L.rideX=x-L.cam*sp;setTimeout(introZoomEnd,600)}sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
     const w=fw*k,h=sh.h*k,dx=(step.dx||0)*k;c.save();c.imageSmoothingEnabled=false;c.filter='none';
     /* prop: a piece of a later step's art (the skateboard waiting on the ground) drawn where that step will start, until it does */
     const pr=sc.prop;if(pr){let px=sc.x,py=sc.y,ps=0,pi=0;for(const s of sc.steps){if(pi===pr.step)break;px+=(s.vx||0)*s.dur;py+=(s.vy||0)*s.dur;ps+=s.dur;pi++}
@@ -1188,7 +1188,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
@@ -1223,7 +1223,12 @@ const Levels=(()=>{
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
   // patch pick to fill __i
   const _pick=pick;
-  pick=async id=>{L.cur=L.list.find(l=>l.id===id);for(const s of [...L.cur.layers.flatMap(x=>x.src),...L.cur.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...L.cur.pieces.map(p=>p.src)])await ensure(s).catch(()=>{});worldW=await stripW(street());const out=await _pick(id);intro();return out};
+  /* switching levels: load everything first (in parallel), keep showing the old level meanwhile, then swap in one go and start the intro,
+     so there is no flash of half-loaded art or of the level's left edge before the intro camera lands */
+  pick=async id=>{const nx=L.list.find(l=>l.id===id);if(!nx)return;L.want=id;
+    const srcs=[...nx.layers.flatMap(x=>x.src),...nx.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...nx.pieces.map(p=>p.src),...(nx.flyers||[]).flatMap(f=>[f.img,f.attack&&f.attack.src].filter(Boolean))];
+    await Promise.all(srcs.map(s=>ensure(s).catch(()=>{})));if(L.want!==id)return;
+    L.switching=true;try{L.cur=nx;worldW=await stripW(street());const out=await _pick(id);intro();return out}finally{L.switching=false;draw()}};
   // ---- sign art
   function faceMask(pc,im){ // pixels on the board face: colors close to the board's main color, inside the face box
     const [fx,fy,fw,fh]=pc.face,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
@@ -1298,16 +1303,21 @@ const Levels=(()=>{
   $('lvAskDel').onclick=()=>{L.sel=+$('lvAsk').dataset.i;delSel()};
   document.addEventListener('keydown',e=>{if((e.key!=='Delete'&&e.key!=='Backspace')||L.sel==null||L.sel<0)return;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
     const lv=document.getElementById('lvSel');if(!lv||!lv.offsetParent)return;e.preventDefault();delSel()});
+  /* intro close-up: the stage zooms in on the action (level.intro.zoom = {z, x, y} in level pixels) and eases back out when Zeke starts to ride */
+  function introZoom(it){if(L.izPrev!=null){setPx(L.izPrev,true);L.izPrev=null}const zz=it&&it.zoom;if(!zz||(L.px||0)>=zz.z)return;L.izPrev=L.px||0;setPx(zz.z,true);
+    const box=$('sceneBox'),cv=$('sceneCv'),sp=street().speed||1,k=cv.getBoundingClientRect().width/cv.width,sx=zz.x-L.cam*sp;
+    box.scrollLeft=sx*k-box.clientWidth/2;box.scrollTop=zz.y*k-box.clientHeight/2}
+  function introZoomEnd(){if(L.izPrev==null)return;const z=L.izPrev;L.izPrev=null;setPx(z,true)}
   /* true pixels: show the scene at a whole-number scale so nothing is squeezed or smeared */
-  function setPx(z){const box=$('sceneBox'),cv=$('sceneCv');z=+z||0;box.classList.toggle('px',!!z);cv.style.width=z?cv.width*z+'px':'';cv.style.height=z?cv.height*z+'px':'';L.px=z;
-    $('lvPx').value=String(z);$('lvZLbl').textContent=z?z+'×':'Fit';try{localStorage.setItem('skapaLvPx',z)}catch(e){}}
+  function setPx(z,temp){const box=$('sceneBox'),cv=$('sceneCv');z=+z||0;box.classList.toggle('px',!!z);cv.style.width=z?cv.width*z+'px':'';cv.style.height=z?cv.height*z+'px':'';L.px=z;
+    $('lvPx').value=String(z);$('lvZLbl').textContent=z?z+'×':'Fit';if(!temp)try{localStorage.setItem('skapaLvPx',z)}catch(e){}}
   /* zoom the map in place: buttons, trackpad pinch or ctrl + scroll, two-finger pinch on touch. The point under the cursor stays put */
   const ZS=[0,1,2,3,4,6];
   function zoomBy(dir,cx,cy){const box=$('sceneBox'),cv=$('sceneCv'),cur=L.px||0;let i=ZS.indexOf(cur);if(i<0)i=0;const ni=Math.max(0,Math.min(ZS.length-1,i+dir));if(ni===i)return;
     const br=box.getBoundingClientRect(),r=cv.getBoundingClientRect();if(cx==null){cx=br.left+br.width/2;cy=br.top+br.height/2}
     const fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height;setPx(ZS[ni]);
     if(ZS[ni]){const nr=cv.getBoundingClientRect();box.scrollLeft=fx*nr.width-(cx-br.left);box.scrollTop=fy*nr.height-(cy-br.top)}}
-  $('lvZIn').onclick=()=>zoomBy(1);$('lvZOut').onclick=()=>zoomBy(-1);
+  $('lvZIn').onclick=()=>{L.izPrev=null;zoomBy(1)};$('lvZOut').onclick=()=>{L.izPrev=null;zoomBy(-1)};
   {let acc=0;$('sceneBox').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>30){zoomBy(acc<0?1:-1,e.clientX,e.clientY);acc=0}},{passive:false})}
   {const tp=new Map();let d0=0;const box=$('sceneBox');
     box.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;tp.set(e.pointerId,[e.clientX,e.clientY]);if(tp.size===2){const[a,b]=[...tp.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}},true);
