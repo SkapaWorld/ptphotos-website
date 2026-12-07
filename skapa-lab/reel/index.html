@@ -320,13 +320,13 @@ const place=()=>S.kind==='skapa'?'':'Las Vegas';
 function pf(c,p,x,y,w,h,fy){if(p){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();cover(c,pic(p),x,y,w,h,fy);c.restore()}else{c.fillStyle='#2a2a2f';c.fillRect(x,y,w,h);c.fillStyle='#ffffff55';c.textAlign='center';setF(c,34,600);c.fillText('pick photos first',x+w/2,y+h/2)}}
 const CARDS=[
  {id:'cover',tab:'post',name:'Reel cover',w:1080,h:1920,ph:0,f:()=>({head:who()||KICK[S.kind],sub:[$('date').value.trim(),place()].filter(Boolean).join(' · ')}),
-  draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.5,.98,.86);mark(c,W/2,330,460,80,'#fff','center');c.textAlign='center';c.fillStyle='#fff';fit(c,f.head,W-170,150,900,true);c.fillText(f.head,W/2,1400);
+  draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.5,.98,.86);mark(c,W/2,1562,300,56,'#ffffffcc','center');c.textAlign='center';c.fillStyle='#fff';fit(c,f.head,W-170,150,900,true);c.fillText(f.head,W/2,1400);
    c.fillStyle=k.c.accent;c.fillRect(W/2-60,1445,120,8);setF(c,44,600);c.fillStyle='#ffffffdd';c.fillText(f.sub,W/2,1530)}},
  {id:'story1',tab:'post',name:'Story · announce',w:1080,h:1920,ph:1,f:()=>({kicker:KICK[S.kind],head:who()||'',sub:[$('date').value.trim(),$('tag').value.trim()].filter(Boolean).join(' · ')}),
   draw(c,W,H,f,P){const k=K();c.fillStyle=k.c.bg;c.fillRect(0,0,W,H);pf(c,P(0),70,300,W-140,1080);c.textAlign='center';c.fillStyle=k.c.accent;setF(c,46,800,true);c.fillText(f.kicker,W/2,235);
    c.fillStyle=k.c.text;fit(c,f.head||K().word,W-180,120,900,true);c.fillText(f.head||K().word,W/2,1530);setF(c,40,400);c.fillStyle=alpha(k.c.text,.65);c.fillText(f.sub,W/2,1600);mark(c,W/2,1650,320,60,alpha(k.c.text,.8),'center')}},
  {id:'story2',tab:'post',name:'Story · gallery is live',w:1080,h:1920,ph:2,f:()=>({head:S.kind==='volleyball'?'Photos are live':'Your gallery is live',sub:S.kind==='volleyball'?'Find your player in the gallery':'Every photo, ready to download',cta:'Tap the link'}),
-  draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.42,1,.9);mark(c,W/2,280,460,76,'#fff','center');c.textAlign='center';c.fillStyle='#fff';fit(c,f.head,W-160,112,900,true);c.fillText(f.head,W/2,1340);
+  draw(c,W,H,f,P){const k=K();pf(c,P(0),0,0,W,H);shade(c,W,H,.42,1,.9);mark(c,W/2,1610,320,60,'#ffffffcc','center');c.textAlign='center';c.fillStyle='#fff';fit(c,f.head,W-160,112,900,true);c.fillText(f.head,W/2,1340);
    setF(c,42,400);c.fillStyle='#ffffffd0';c.fillText(f.sub,W/2,1415);pill(c,W/2-230,1470,460,100,f.cta,k.c.accent,onc(k.c.accent))}},
  {id:'carousel',tab:'post',name:'Carousel first slide',w:1080,h:1350,ph:0,f:()=>({head:who()||KICK[S.kind],sub:[$('date').value.trim(),place()].filter(Boolean).join(' · '),swipe:'Swipe for more  →'}),
   draw(c,W,H,f,P){const k=K(),bh=270;pf(c,P(0),0,0,W,H-bh);c.fillStyle=k.c.surface;c.fillRect(0,H-bh,W,bh);c.fillStyle=k.c.accent;c.fillRect(0,H-bh,W,10);c.textAlign='left';c.fillStyle=k.c.text;fit(c,f.head,W-120,88,900,true);c.fillText(f.head,60,H-bh+118);
