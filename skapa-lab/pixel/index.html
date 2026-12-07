@@ -1156,7 +1156,7 @@ const Levels=(()=>{
   async function cutChoose(to){const C=L.cut;if(!to&&C&&C.skipTo!=null){if((performance.now()-C.t0)/1000<C.skipTo)C.t0=performance.now()-C.skipTo*1000;return}L.cut=null;L.cutTr=null;cutHud(false);if(!C)return;if(!to)to=C.stage==='train'?'train-tracks':'school';if(to!==L.cur.id||to==='train-tracks')await pick(to);draw()}
   /* story mode: School is level one. Ride and collect coins; at the goal the subway ride starts and takes Zeke on toward Las Vegas */
   function storyHud(){let h=document.getElementById('storyHud');if(!h){h=document.createElement('div');h.id='storyHud';h.className='storyhud';$('sceneBox').parentNode.appendChild(h)}
-    const S2=L.story;if(!S2){h.hidden=true;return}h.hidden=false;h.innerHTML=`<span class="c">● ${S2.coins}${S2.lv==='school'?' / '+S2.goal:''}${S2.need?` <span class="t">◆ ${S2.tokens} / ${S2.need}</span>`:''}</span>${S2.msg?`<span class="m">${esc(S2.msg)}</span>`:''}${S2.end?`<div class="end">${S2.win?`<b>You win!</b><div>SKAPA Games · Big Ramp landed</div><div class="soon">● ${S2.coins} coins</div>`:`<b>Las Vegas complete</b><div>Next stop: you wake up in Krasnodar</div><div class="soon">coming soon</div>`}<button type="button" id="storyAgain">Play the story again</button></div>`:''}`;
+    const S2=L.story;if(!S2){h.hidden=true;return}h.hidden=false;h.innerHTML=`<span class="c">● ${S2.coins}${S2.lv==='school'?' / '+S2.goal:''}${S2.need?` <span class="t">◆ ${S2.tokens} / ${S2.need}</span>`:''}</span>${S2.msg?`<span class="m">${esc(S2.msg)}</span>`:''}${S2.end?`<div class="end">${S2.win?`<b>To be continued…</b><div>You won the SKAPA Games. Then the Druid took Zeke.</div><div class="soon">● ${S2.coins} coins · chapter 2 coming soon</div>`:`<b>Las Vegas complete</b><div>Next stop: you wake up in Krasnodar</div><div class="soon">coming soon</div>`}<button type="button" id="storyAgain">${S2.win?"Back to the start":"Play the story again"}</button></div>`:''}`;
     const ag=document.getElementById('storyAgain');if(ag)ag.onclick=()=>playStory()}
   function playStory(){if(L.run)endRun();L.cut=null;cutHud(false);L.story={lv:'school',coins:0,goal:(L.list.find(l=>l.id==='school').story||{}).goal||40,got:new Set(),gotT:new Set(),tokens:0,need:0,msg:''};
     pick('school').then(()=>{$('lvPlay').checked=true;const sp=$('lvSpeed');if(+sp.value<3)sp.value=3;storyHud()})}
@@ -1204,13 +1204,18 @@ const Levels=(()=>{
   function along(P,q){let tot=0;const seg=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);tot+=d}
     let d=Math.max(0,Math.min(1,q))*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const k=seg[i]?Math.min(1,d/seg[i]):0;return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=seg[i]}return P[P.length-1]}
   function rampFinale(){if(L.run)endRun();if(L.cur.id!=='big-ramp'){pick('big-ramp').then(rampFinale);return}
-    fimg(HELI);fimg('models/props/u02-dope-pop-up.png');$('lvPlay').checked=false;L.cam=0;L.sel=-1;renderSel();L.cut={t0:performance.now(),stage:'ramp',skipTo:13.4};if((L.px||0)<2){if(L.izPrev==null)L.izPrev=L.px||0;setPx(2,true)}cutHud('skip');draw()}
+    fimg(HELI);fimg('models/props/u02-dope-pop-up.png');$('lvPlay').checked=false;L.cam=0;L.sel=-1;renderSel();L.cut={t0:performance.now(),stage:'ramp',skipTo:25.4};if((L.px||0)<2){if(L.izPrev==null)L.izPrev=L.px||0;setPx(2,true)}cutHud('skip');draw()}
   function drawRamp(c,W,H,C){L.cam=0;const t=(performance.now()-C.t0)/1000,im=fimg(HELI);let fx=150,fy=120;const Z=(path,n,fi,x,y)=>{fx=x;fy=y-40;cutPut(c,CZ+path,n,fi,x,y,false)};
     /* helicopter: frame 17 holds two copies with Zeke in the door, frame 16 the same two empty (rotor blur alternates) */
     const heli=(f,x,y)=>{if(im)c.drawImage(im,f*564+(Math.floor(t*12)%2?282:0),80,282,125,Math.round(x),Math.round(y+80),282,125)},HX=-24,HY=-51;
     if(t<3){const q=ease(t/3);heli(17,HX-300*(1-q),HY-70*(1-q))}
     else if(t<3.9)heli(17,HX,HY+Math.round(Math.sin(t*6)));
     else if(t<7){const u=t-3.9;heli(16,HX-40*Math.pow(u,1.8),HY-34*Math.pow(u,1.6))}
+    if(t>=18.2){
+      /* portal: opens in whole steps during the summon, snaps shut after Zeke goes in */
+      const po=fimg('levels/vegas-bonus/portal.png'),pk=t<18.2?0:t<19.2?[.25,.5,.75,1][Math.min(3,Math.floor((t-18.2)*4))]:t<20.7?1:t<21.5?[1,.75,.5,.25][Math.min(3,Math.floor((t-20.7)*5))]:0;
+      if(po&&pk){const w=Math.round(88*pk);c.save();c.shadowColor='#9b5cff';c.shadowBlur=10;c.drawImage(po,1322-w/2,432-w/2,w,w);c.restore()}
+    }
     /* Zeke */
     if(t>=3.9&&t<5.5)Z('r09-big-ramp-hello.png',4,Math.floor(t*6),112,146);
     else if(t>=5.5&&t<6.9)Z('r14-big-ramp-start.png',15,Math.min(14,Math.floor((t-5.5)*10.5)),100+16*((t-5.5)/1.4),146);
@@ -1218,17 +1223,34 @@ const Levels=(()=>{
     else if(t>=8.7&&t<10.7){const q=(t-8.7)/2,x=446+(1076-446)*q,y=292+(390-292)*q-4*200*q*(1-q);Z('r05-big-ramp-backflip.png',9,Math.min(17,Math.floor(q*18))%9,x,y+(q>.08&&q<.92?20:0))}
     else if(t>=10.7&&t<12.6){const q=(t-10.7)/1.9,[x,y]=along(RAMP_B,1-Math.pow(1-q,2.2));
       if(t<11.1)Z('r02-big-ramp-landing.png',4,Math.floor((t-10.7)*10),x,y);else Z('r01-big-ramp-idleposition.png',3,Math.floor(t*8),x,y)}
-    else if(t>=12.6)Z('r08-big-ramp-end.png',2,Math.floor(t*5),1290,473);
+    else if(t>=12.6&&t<15.6)Z('r08-big-ramp-end.png',2,Math.floor(t*5),1290,473);
+    else if(t>=15.6&&t<19.9)Z('r01-big-ramp-idleposition.png',3,Math.floor(t*4),1290,473);
+    else if(t>=19.9&&t<20.6){const q=(t-19.9)/.7,k=[1,.75,.5,.375][Math.min(3,Math.floor(q*4))],zi=actorImg(CZ+'r18-crash-fail.png');fx=1290;fy=433;
+      if(zi){const x=1290+34*q,y=473-30*q,w=Math.round(90*k);c.drawImage(zi,(Math.floor(t*12)%2)*90,0,90,90,Math.round(x-w/2),Math.round(y-w),w,w)}}
     /* DOPE! over the stadium while he is upside down */
     if(t>=9.2&&t<10.7){const dp=fimg('models/props/u02-dope-pop-up.png');if(dp)c.drawImage(dp,Math.min(14,Math.floor((t-9.2)*10))*400,0,400,400,Math.round(W/2-200),8,400,400)}
     /* confetti in SKAPA colours once he has landed it */
-    if(t>=12.6){const cols=['#2fd651','#ef4650','#ffc531','#ffffff','#2de2e6','#ff3e96'],u=t-12.6;
+    if(t>=12.6&&t<15.6){const cols=['#2fd651','#ef4650','#ffc531','#ffffff','#2de2e6','#ff3e96'],u=t-12.6;
       for(let i=0;i<140;i++){const h=(i*2654435761)>>>0,x=(h%W),sp=40+(h>>8)%60,y=((h>>4)%H+u*sp)%(H+20)-20,sw=Math.round(Math.sin(u*3+i)*6);c.fillStyle=cols[i%cols.length];c.fillRect(Math.round(x+sw),Math.round(y),3,(i%3)?3:5)}}
+    /* the cliffhanger: the sky goes dark, the Druid floats in, opens a portal behind Zeke and blasts him into it, then glitches away */
+    if(t>=15.2){const DX=1085,DY=215,dk=Math.min(1,(t-15.2)/1);c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(58,44,110,'+(.62*dk)+')';c.fillRect(0,0,W,H);c.restore();
+      if(t>=15.8)fx=1265,fy=385;
+      /* Druid, original colours */
+      if(t>=15.8&&t<23.6){let src='models/druid/x331-druid-floating-1.png',n=16,f=Math.floor(t*10)%16,fw=128,ox=58,oy=66,bob=Math.round(Math.sin(t*2.2)*3);
+        if(t<17.6){const q=ease((t-15.8)/1.8);ox+=-150*(1-q);oy+=-190*(1-q)}
+        else if(t<19.4){src='models/druid/x338-druid-summon-1.png';n=22;f=Math.min(21,Math.floor((t-17.6)*12));if(f===8||f===9||f===13){c.fillStyle='rgba(6,4,20,.36)';c.fillRect(0,0,W,H)}}
+        else if(t<20.73){src='levels/vegas-bonus/druid/lightning-original.png';n=16;f=Math.min(15,Math.floor((t-19.4)*12));fw=250;ox=0;oy=0;bob=0;if(f===6){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(0,0,W,H)}}
+        else if(t>=21.5){src='models/druid/x335-druid-die.png';n=29;f=Math.min(28,Math.floor((t-21.5)*14));bob=0}
+        const di=fimg(src);if(di){c.save();c.shadowColor='#ffd27a';c.shadowBlur=t<21.5?8:0;c.drawImage(di,f*fw,0,fw,fw,DX+Math.round(ox),DY+Math.round(oy)+bob,fw,fw);c.restore()}}
+      if(t>=23.6){c.fillStyle='rgba(0,0,0,'+Math.min(1,(t-23.6)/.8)+')';c.fillRect(0,0,W,H)}
+      if(t>=24.4&&t<25.4){c.fillStyle='#e8e6ff';c.font='16px monospace';c.textAlign='center';c.globalAlpha=Math.min(1,(t-24.5)/.6);c.fillText('to be continued…',Math.round(C.fx!=null&&L.izPrev!=null?C.fx:W/2),Math.round(C.fy!=null&&L.izPrev!=null?C.fy:H/2));c.globalAlpha=1}}
     /* the camera follows Zeke at 2x so he is not a speck on the wide shot */
     if(L.izPrev!=null){const box=$('sceneBox'),cv=$('sceneCv'),k=cv.getBoundingClientRect().width/cv.width;C.fx=C.fx==null?fx:C.fx+(fx-C.fx)*.18;C.fy=C.fy==null?fy:C.fy+(fy-C.fy)*.18;
       box.scrollLeft=Math.round(C.fx*k-box.clientWidth/2);box.scrollTop=Math.round(C.fy*k-box.clientHeight/2)}
-    if(t>=13.4&&!C.done){C.done=true;cutHud(false);const S2=L.story;if(S2){S2.end=true;S2.win=true;storyHud()}}
-    if(t>17&&!L.story&&L.cut===C){L.cut=null;cutHud(false);introZoomEnd()}}
+    if(t>=12.9&&t<15.4&&!C.won){C.won=true;const S2=L.story;if(S2){S2.msg='You win! · Big Ramp landed';storyHud()}}
+    if(t>=15.4&&C.won&&!C.won2){C.won2=true;const S2=L.story;if(S2){S2.msg='';storyHud()}}
+    if(t>=25.4&&!C.done){C.done=true;cutHud(false);const S2=L.story;if(S2){S2.msg='';S2.end=true;S2.win=true;storyHud()}}
+    if(t>28&&!L.story&&L.cut===C){L.cut=null;cutHud(false);introZoomEnd()}}
   function storyTrainStop(C){setTimeout(()=>{if(L.cut!==C)return;const pl=st().placed.find(q=>q.p==='Station wall');if(!pl){L.cut=null;cutHud(false);return}
       pl.art=null;pl.baked=null;pl.blank=true;L.cam=0;
       L.cut={t0:performance.now(),stage:'paint',cam:0,pl,zx0:-30,skip:['Train'],fadeIn:true,next:zx=>{alleyWalk(zx+20,()=>{const S2=L.story;if(!S2)return;S2.lv='las-vegas';S2.need=(L.list.find(l=>l.id==='las-vegas').story||{}).tokens||3;S2.tokens=0;S2.gotT=new Set();S2.msg='Las Vegas · grab 3 tokens';storyHud();pick('las-vegas').then(()=>{L.cut=null;cutHud(false);$('lvPlay').checked=true;setTimeout(()=>{if(L.story===S2){S2.msg='';storyHud()}},2200)})})}};
