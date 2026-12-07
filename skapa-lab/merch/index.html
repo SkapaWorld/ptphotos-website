@@ -366,7 +366,7 @@ const View=(()=>{
     float lum=dot(base,vec3(.2126,.7152,.0722)),rel=pow(clamp(lum/uAvg,0.02,1.5),.55);rel=rel>1.?1.+(rel-1.)*.35:rel;
     vec3 col=mix(base,uTint*rel,uTintAmt);
     float zr=length(vP.xz),zy=uZp.x+.55*max(0.,zr-.17)+(vP.z<0.?.1:0.),zc=max(smoothstep(zy-.012,zy+.012,vP.y)*(1.-smoothstep(uZp.y-.02,uZp.y+.02,zr)),uZt.x>0.&&vP.z>0.?tri(vec2(abs(vP.x),vP.y),vec2(uZt.z,uZp.x+.04),vec2(uZt.x,uZt.y),vec2(uZt.w,uZp.x+.03)):0.),zu=smoothstep(uZp.z-.02,uZp.z+.02,abs(vP.x))*(1.-smoothstep(uZp.w-.015,uZp.w+.015,vP.y)),zk=(1.-smoothstep(uZw-.006,uZw+.006,abs(vP.x)))*step(0.,vP.z)*(1.-zc);
-    if(uPt.x>.5){vec3 w=pow(abs(vNm),vec3(5.));w/=(w.x+w.y+w.z);col=(pat(vP.xy)*w.z+pat(vP.zy)*w.x+pat(vP.xz)*w.y)*rel;}
+    if(uPt.x>.5){vec3 w=pow(abs(vNm),vec3(48.));w/=(w.x+w.y+w.z);col=(pat(vP.xy)*w.z+pat(vP.zy)*w.x+pat(vP.xz)*w.y)*rel;}
     col=mix(col,uZk.rgb*rel,zk*uZk.a);col=mix(col,uZu.rgb*rel,zu*uZu.a);col=mix(col,uZc.rgb*rel,zc*uZc.a);
     vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 Ng=N;
     if(uHasNrm>.5){vec3 dp1=dFdx(vW),dp2=dFdy(vW);vec2 du1=dFdx(vUV),du2=dFdy(vUV);
