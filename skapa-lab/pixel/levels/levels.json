@@ -388,6 +388,15 @@
     "h": 81,
     "kind": "prop",
     "auto": true
+   },
+   {
+    "name": "SKAPA token",
+    "src": "levels/las-vegas/skapa-token.png",
+    "w": 22,
+    "h": 22,
+    "kind": "prop",
+    "frames": 16,
+    "fps": 14
    }
   ],
   "placed": [
@@ -428,6 +437,24 @@
     "x": 1940,
     "y": 231,
     "s": 0.85
+   },
+   {
+    "p": "SKAPA token",
+    "x": 760,
+    "y": 256,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1010,
+    "y": 256,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1260,
+    "y": 256,
+    "s": 1
    }
   ],
   "ref": "levels/las-vegas/reference.png",
@@ -453,6 +480,30 @@
   ],
   "run": {
    "label": "Play slot bonus"
+  },
+  "ensure": [
+   {
+    "p": "SKAPA token",
+    "x": 760,
+    "y": 256,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1010,
+    "y": 256,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1260,
+    "y": 256,
+    "s": 1
+   }
+  ],
+  "story": {
+   "tokens": 3,
+   "ground": 300
   }
  },
  {
