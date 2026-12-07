@@ -2007,7 +2007,10 @@
    {
     "name": "Neon skyline",
     "src": [
-     "levels/vegas-bonus/skyline.png"
+     "levels/vegas-bonus/skyline-1.png",
+     "levels/vegas-bonus/skyline-2.png",
+     "levels/vegas-bonus/skyline-3.png",
+     "levels/vegas-bonus/skyline-4.png"
     ],
     "y": 0,
     "anchor": "top",
@@ -2017,10 +2020,10 @@
    {
     "name": "Neon floor",
     "src": [
-     "levels/vegas-bonus/floor.png",
-     "levels/vegas-bonus/floor.png",
-     "levels/vegas-bonus/floor.png",
-     "levels/vegas-bonus/floor.png"
+     "levels/vegas-bonus/floor-1.png",
+     "levels/vegas-bonus/floor-2.png",
+     "levels/vegas-bonus/floor-3.png",
+     "levels/vegas-bonus/floor-4.png"
     ],
     "y": 0,
     "anchor": "top",

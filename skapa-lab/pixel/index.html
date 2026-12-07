@@ -1100,7 +1100,8 @@ const Levels=(()=>{
     const sp=street().speed;worldW=worldW||W;
     const one=(pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pc.actor?actorImg(pl.actor):(pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i));if(!im)return;
       const nf=pc.frames||1,fw=im.width/nf,fi=nf>1&&!pl.baked?pieceFrame(pc,t):0,sc=pl.s||1,w=fw*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
-      if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Coin'&&i>=0){if(L.run.collected.has(i))return;if(x<L.run.rx+4&&x>L.run.rx-40){L.run.collected.add(i);L.run.coins++;if(L.run.coins===100){L.run.lives++;L.run.msg='100 COINS · +1 LIFE';setTimeout(()=>{if(L.run){L.run.msg='';hudSet()}},2500)}hudSet();return}}
+      if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Coin'&&i>=0){if(L.run.collected.has(i))return;if(x<L.run.rx+4&&x>L.run.rx-40){L.run.collected.add(i);L.run.coins++;coinSound();(L.run.pops=L.run.pops||[]).push({x:x+w/2,y:pl.y+h/2,cam:L.cam,t:performance.now()});if(L.run.coins===100){L.run.lives++;L.run.msg='100 COINS · +1 LIFE';setTimeout(()=>{if(L.run){L.run.msg='';hudSet()}},2500)}hudSet();return}}
+      if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Exit portal'&&!L.run.done&&x<L.run.rx-10&&x>L.run.rx-140){L.run.done=true;L.run.state='done';L.run.msg='';$('lvPlay').checked=false;L.run.total=st().placed.filter(q=>q.p==='Coin').length;hudSet()}
       let fi2=fi;if(pc.once&&nf>1){const pass=cm=>Math.floor((cm*psp-pl.x+W)/ww);if(pass(L.cam)!==pass(L.introCam!=null?L.introCam:L.cam))fi2=(pc.seq||[0])[0]}
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi2*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi2*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
       if(pc.led)drawLed(c,pc,x,pl.y,sc,t);
@@ -1115,8 +1116,10 @@ const Levels=(()=>{
   /* slot bonus run (from the 2024 plan): Zeke jumps two slot machines, the third asks "Do you want to spin?",
      it sucks him in, the screen goes black with red lines, and he falls from the sky into a line of coins. 100 coins = extra life. A spin can also cost a life. */
   const ZP='preloaded/models/zeke/',SP='preloaded/models/props/';
+  function coinSound(){try{const A=L.ac||(L.ac=new (window.AudioContext||window.webkitAudioContext)()),t=A.currentTime;[[988,0],[1319,.06]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.045,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.09);o.connect(g).connect(A.destination);o.start(t+d);o.stop(t+d+.1)})}catch(e){}}
   function runHud(){let h=document.getElementById('runHud');if(!h){h=document.createElement('div');h.id='runHud';$('sceneBox').appendChild(h)}return h}
-  function hudSet(){const R=L.run,h=runHud();if(!R){h.hidden=true;return}h.hidden=false;h.innerHTML=`<span class="c">● ${R.coins}${R.collect?' / 100':''}</span><span class="l">${'♥'.repeat(Math.max(0,R.lives))}</span>`+(R.msg?`<div class="msg">${R.msg}</div>`:'')+(R.state==='ask'?`<div class="ask"><b>DO YOU WANT TO SPIN?</b><div><button id="spinYes">Spin</button><button id="spinNo">Skip</button></div></div>`:'');
+  function hudSet(){const R=L.run,h=runHud();if(!R){h.hidden=true;return}h.hidden=false;h.innerHTML=`<span class="c">● ${R.coins}${R.collect?' / 100':''}</span><span class="l">${'♥'.repeat(Math.max(0,R.lives))}</span>`+(R.msg?`<div class="msg">${R.msg}</div>`:'')+(R.state==='done'?`<div class="ask res"><b>BONUS COMPLETE</b><div class="rl">Coins ${R.coins} / ${R.total}</div><div class="rl">Lives ${'♥'.repeat(Math.max(0,R.lives))}</div><div><button id="runBack">Back to Las Vegas</button><button id="runAgain">Play again</button></div></div>`:'')+(R.state==='ask'?`<div class="ask"><b>DO YOU WANT TO SPIN?</b><div><button id="spinYes">Spin</button><button id="spinNo">Skip</button></div></div>`:'');
+    if(R.state==='done'){document.getElementById('runBack').onclick=()=>{endRun();pick('las-vegas')};document.getElementById('runAgain').onclick=()=>{endRun();pick('las-vegas').then(()=>startRun())}}
     if(R.state==='ask'){document.getElementById('spinYes').onclick=()=>runSpin(true);document.getElementById('spinNo').onclick=()=>runSpin(false)}}
   function endRun(){L.run=null;hudSet()}
   function startRun(){const cfg=L.cur.slotRun;if(!cfg)return;const W=$('sceneCv').width,sp=street().speed||1,m=cfg.machines;
@@ -1147,9 +1150,11 @@ const Levels=(()=>{
     else if(R.state==='black'){const se=(now-R.ts)/1000;c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#e0102b';
       for(let i=0;i<14;i++){const y=((i*53+Math.floor(se*240)*(i%3+1))%H);c.fillRect(0,y,W,1+(i%2))}
       if(se>1.3&&!R.switching){R.switching=1;const keep=R;pick(cfg.bonus).then(()=>{L.run=keep;keep.state='fall';keep.ts=performance.now();keep.collect=true;keep.switching=0;keep.cfgB=L.cur.slotLand||{x:260,ground:302};L.cam=0;$('lvPlay').checked=true;L.holdUntil=performance.now()+900;hudSet()})}}
+    else if(R.state==='done'){const B=R.cfgB;put(ZP+'64-skating-no-shadow.png',6,0,B.x,B.ground,.8)}
     else if(R.state==='fall'||R.state==='ride'){const B=R.cfgB,se=(now-R.ts)/1000;let y=B.ground;
       if(R.state==='fall'){y=Math.min(B.ground,-60+.5*900*se*se);if(y>=B.ground){R.state='ride'}put(ZP+'63-ollie-no-shadow.png',14,6,B.x,y,.8)}
       else put(ZP+'64-skating-no-shadow.png',6,Math.floor(se*10),B.x,y,.8);R.rx=B.x}
+    if(R.pops){R.pops=R.pops.filter(p=>now-p.t<450);for(const p of R.pops){const a=(now-p.t)/450,px=p.x-(L.cam-p.cam)*sp;c.globalAlpha=1-a;c.strokeStyle='#ffd60a';c.lineWidth=2;c.beginPath();c.arc(px,p.y,4+a*14,0,Math.PI*2);c.stroke();c.fillStyle='#ffd60a';c.font='bold 11px monospace';c.fillText('+1',px+6,p.y-6-a*16);c.globalAlpha=1}}
     c.restore()}
   /* intro character: a scripted walk-out, e.g. Zeke leaves the SKOOL doors, steps on his board and rides with the camera */
   function drawIntroActor(c,t,W){if(L.run)return;const it=L.cur.intro,sc=it&&it.actor;if(!sc||!L.t0)return;const now=t||performance.now(),e=(now-L.t0)/1000-(sc.start||0),k=sc.scale||.7,sp=street().speed||1;
@@ -1827,7 +1832,7 @@ window.Draw=(()=>{
   .spots{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.spots .lbl{font:11px var(--mono);color:var(--dim);margin-right:2px}.spots button.on{border-color:var(--accent);color:var(--accent)}
   .scene{position:relative}#runHud{position:absolute;inset:0;pointer-events:none;font-family:var(--dot,monospace);color:#fff}#runHud .c{position:absolute;left:10px;top:8px;color:#ffd60a;font-size:14px;text-shadow:0 0 6px #000}#runHud .l{position:absolute;right:10px;top:8px;color:#ff2a6d;font-size:14px;letter-spacing:2px}
   #runHud .msg{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:20px;color:#2fd651;text-shadow:0 0 10px #000}
-  #runHud .ask{position:absolute;left:50%;top:22%;transform:translateX(-50%);pointer-events:auto;background:#0b0b0ccc;border:2px solid #2fd651;border-radius:12px;padding:12px 16px;text-align:center}#runHud .ask b{display:block;color:#ffd60a;margin-bottom:8px;font-size:15px}#runHud .ask button{margin:0 4px}
+  #runHud .ask{position:absolute;left:50%;top:22%;transform:translateX(-50%);pointer-events:auto;background:#0b0b0ccc;border:2px solid #2fd651;border-radius:12px;padding:12px 16px;text-align:center}#runHud .ask b{display:block;color:#ffd60a;margin-bottom:8px;font-size:15px}#runHud .ask button{margin:0 4px}#runHud .res .rl{color:#fff;font-size:13px;margin:4px 0}#runHud .res{top:18%}
   .lvnav{display:inline-flex;gap:4px;margin-right:8px}.lvnav button{min-width:34px;touch-action:none;user-select:none}
 </style>
 <div id="pocket">
