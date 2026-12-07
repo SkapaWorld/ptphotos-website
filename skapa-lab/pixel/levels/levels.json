@@ -806,7 +806,8 @@
    }
   ],
   "intro": {
-   "sound": "levels/school/anim/bell.mp3"
+   "sound": "levels/school/anim/bell.mp3",
+   "cam": 4204
   }
  },
  {

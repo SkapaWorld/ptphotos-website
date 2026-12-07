@@ -1102,7 +1102,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.sound){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);if(it&&it.sound){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
     if($('lvPlay').checked&&!drag)L.cam+=dt/16*(+$('lvSpeed').value)*0.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
