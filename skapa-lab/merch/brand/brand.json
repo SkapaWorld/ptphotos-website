@@ -109,6 +109,56 @@
   "file": "brand/b32-skapa-icon-2.png"
  },
  {
+  "name": "SKAPA ambigram",
+  "group": "Logos",
+  "file": "brand/b33-skapa-ambigram.png"
+ },
+ {
+  "name": "SKAPA ambigram white",
+  "group": "Logos",
+  "file": "brand/b34-skapa-ambigram-white.png"
+ },
+ {
+  "name": "SKAPA ambigram sticker",
+  "group": "Logos",
+  "file": "brand/b35-skapa-ambigram-sticker.png"
+ },
+ {
+  "name": "SKAPA ambigram 3D",
+  "group": "Logos",
+  "file": "brand/b36-skapa-ambigram-3d.png"
+ },
+ {
+  "name": "SKAPA ambigram double",
+  "group": "Logos",
+  "file": "brand/b37-skapa-ambigram-double.png"
+ },
+ {
+  "name": "SKAPA ambigram ring",
+  "group": "Logos",
+  "file": "brand/b38-skapa-ambigram-ring.png"
+ },
+ {
+  "name": "SKAPA symbol",
+  "group": "Logos",
+  "file": "brand/b39-skapa-symbol-vector.png"
+ },
+ {
+  "name": "SKAPA symbol white",
+  "group": "Logos",
+  "file": "brand/b40-skapa-symbol-white.png"
+ },
+ {
+  "name": "SKAPA tag white",
+  "group": "Logos",
+  "file": "brand/b41-skapa-tag-white.png"
+ },
+ {
+  "name": "SKAPA optical text",
+  "group": "Logos",
+  "file": "brand/b42-skapa-optical-text.png"
+ },
+ {
   "name": "Zia \u00b7 OG angel",
   "group": "SKAPA characters",
   "file": "brand/zeke-og.png"
