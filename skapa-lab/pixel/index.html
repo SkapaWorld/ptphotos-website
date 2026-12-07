@@ -1309,6 +1309,9 @@ const Levels=(()=>{
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
     let fi=Math.floor(le*(step.fps||10));fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
     let sx;if(step.ride){if(L.rideX==null){L.rideX=x-L.cam*sp;setTimeout(introZoomEnd,600)}sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
+    /* depth: the step walks toward (or away from) the camera, and Zeke grows (or shrinks) in whole steps, like getting on or off a ride */
+    if(step.depth){const p=Math.min(1,le/step.dur),a=step.depth[0],b=step.depth[1],raw=a+(b-a)*p,S=[.375,.5,.75,1],kk=S.reduce((m,v)=>Math.abs(v-raw)<Math.abs(m-raw)?v:m,S[0]);
+      if(kk<1){const sa=scaledActor(step.path,kk);if(sa){c.save();c.imageSmoothingEnabled=false;c.filter='none';c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(sx-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th);c.restore()}return}}
     const w=fw*k,h=sh.h*k,dx=(step.dx||0)*k;c.save();c.imageSmoothingEnabled=false;c.filter='none';
     /* prop: a piece of a later step's art (the skateboard waiting on the ground) drawn where that step will start, until it does */
     const pr=sc.prop;if(pr){let px=sc.x,py=sc.y,ps=0,pi=0;for(const s of sc.steps){if(pi===pr.step)break;px+=(s.vx||0)*s.dur;py+=(s.vy||0)*s.dur;ps+=s.dur;pi++}
