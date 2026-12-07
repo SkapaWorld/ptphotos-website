@@ -1016,8 +1016,97 @@
   ],
   "intro": {
    "sound": "levels/school/anim/bell.mp3",
-   "cam": 4204
-  }
+   "cam": 4204,
+   "hold": 6.6,
+   "actor": {
+    "x": 4796,
+    "y": 212,
+    "scale": 0.7,
+    "start": 2.1,
+    "steps": [
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "fps": 10,
+      "dur": 1.4,
+      "vy": 10
+     },
+     {
+      "path": "preloaded/models/zeke/x330-side-walk.png",
+      "frames": 8,
+      "fps": 10,
+      "dur": 1.6,
+      "vx": 28
+     },
+     {
+      "path": "preloaded/models/zeke/65-uptoskate-no-shadow.png",
+      "frames": 30,
+      "from": 17,
+      "to": 29,
+      "once": true,
+      "fps": 10,
+      "dur": 1.3
+     },
+     {
+      "path": "preloaded/models/zeke/64-skating-no-shadow.png",
+      "frames": 6,
+      "fps": 10,
+      "dur": 999,
+      "ride": true
+     }
+    ]
+   }
+  },
+  "spots": [
+   {
+    "name": "Subway station",
+    "x": 163,
+    "y": 150,
+    "zoom": 3
+   },
+   {
+    "name": "SKAPA wall",
+    "x": 1789,
+    "y": 170,
+    "zoom": 2
+   },
+   {
+    "name": "Court",
+    "x": 4157,
+    "y": 290,
+    "zoom": 1.6
+   },
+   {
+    "name": "High school",
+    "x": 4415,
+    "y": 150,
+    "zoom": 2
+   },
+   {
+    "name": "SKOOL doors",
+    "x": 4796,
+    "y": 186,
+    "zoom": 3
+   },
+   {
+    "name": "School bus",
+    "x": 5510,
+    "y": 180,
+    "zoom": 2
+   },
+   {
+    "name": "Cafeteria",
+    "x": 6258,
+    "y": 160,
+    "zoom": 2
+   },
+   {
+    "name": "Library",
+    "x": 6578,
+    "y": 160,
+    "zoom": 2
+   }
+  ]
  },
  {
   "id": "krasnodar",
