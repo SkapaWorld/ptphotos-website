@@ -1061,7 +1061,7 @@ const Levels=(()=>{
   const img=src=>L.imgs[src]||(L.imgs[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}));
   async function init(){
     if(L.list.length)return;
-    try{L.list=await (await fetch('levels/levels.json')).json()}catch(e){$('lvList').innerHTML='<div class="muted">Level files did not load.</div>';return}
+    try{L.list=await (await fetch('levels/levels.json',{cache:'no-cache'})).json()}catch(e){$('lvList').innerHTML='<div class="muted">Level files did not load.</div>';return}
     $('lvGrade').innerHTML=Object.keys(GRADES).map(g=>`<span class="chip" data-g="${g}">${g}</span>`).join('');
     renderList();await pick(L.list[0].id);
   }
