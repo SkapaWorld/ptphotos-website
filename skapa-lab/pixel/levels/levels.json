@@ -390,13 +390,24 @@
     "auto": true
    },
    {
-    "name": "SKAPA token",
-    "src": "levels/las-vegas/skapa-token.png",
+    "name": "Blue token",
+    "src": "levels/las-vegas/token-blue.png",
     "w": 22,
     "h": 22,
     "kind": "prop",
     "frames": 16,
-    "fps": 14
+    "fps": 14,
+    "token": true
+   },
+   {
+    "name": "Pink token",
+    "src": "levels/las-vegas/token-pink.png",
+    "w": 22,
+    "h": 22,
+    "kind": "prop",
+    "frames": 16,
+    "fps": 14,
+    "token": true
    }
   ],
   "placed": [
@@ -439,19 +450,19 @@
     "s": 0.85
    },
    {
-    "p": "SKAPA token",
+    "p": "Blue token",
     "x": 760,
     "y": 256,
     "s": 1
    },
    {
-    "p": "SKAPA token",
+    "p": "Pink token",
     "x": 1010,
     "y": 256,
     "s": 1
    },
    {
-    "p": "SKAPA token",
+    "p": "Blue token",
     "x": 1260,
     "y": 256,
     "s": 1
@@ -483,19 +494,19 @@
   },
   "ensure": [
    {
-    "p": "SKAPA token",
+    "p": "Blue token",
     "x": 760,
     "y": 256,
     "s": 1
    },
    {
-    "p": "SKAPA token",
+    "p": "Pink token",
     "x": 1010,
     "y": 256,
     "s": 1
    },
    {
-    "p": "SKAPA token",
+    "p": "Blue token",
     "x": 1260,
     "y": 256,
     "s": 1
@@ -504,7 +515,10 @@
   "story": {
    "tokens": 3,
    "ground": 300
-  }
+  },
+  "drop": [
+   "SKAPA token"
+  ]
  },
  {
   "id": "school",
