@@ -928,6 +928,16 @@
      2,
      1
     ]
+   },
+   {
+    "name": "Subway LED",
+    "src": "levels/school/anim/subway-led.png",
+    "w": 58,
+    "h": 9,
+    "kind": "prop",
+    "frames": 135,
+    "fps": 14,
+    "auto": true
    }
   ],
   "placed": [
@@ -989,6 +999,12 @@
     "p": "SKOOL doors",
     "x": 4765,
     "y": 161,
+    "s": 1
+   },
+   {
+    "p": "Subway LED",
+    "x": 134,
+    "y": 134,
     "s": 1
    }
   ],
