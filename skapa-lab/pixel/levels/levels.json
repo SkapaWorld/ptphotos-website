@@ -2022,7 +2022,26 @@
     "y": 240,
     "anchor": "bottom",
     "speed": 0.3,
-    "fps": 0
+    "fps": 0,
+    "lights": {
+     "src": [
+      [
+       "levels/vegas-bonus/night/lights-city-0.png",
+       "levels/vegas-bonus/night/lights-city-1.png",
+       "levels/vegas-bonus/night/lights-city-2.png"
+      ]
+     ],
+     "colors": [
+      "#ff2a6d",
+      "#ffd60a",
+      "#2fd651",
+      "#2de2e6",
+      "#9b5cff",
+      "#ff8a1f"
+     ],
+     "speed": 1.4,
+     "strength": 0.85
+    }
    },
    {
     "name": "Street",
@@ -2037,7 +2056,51 @@
     "y": 366,
     "anchor": "bottom",
     "speed": 1.0,
-    "fps": 0
+    "fps": 0,
+    "lights": {
+     "src": [
+      [
+       "levels/vegas-bonus/night/lights-base-a-0.png",
+       "levels/vegas-bonus/night/lights-base-a-1.png",
+       "levels/vegas-bonus/night/lights-base-a-2.png"
+      ],
+      [
+       "levels/vegas-bonus/night/lights-base-b-0.png",
+       "levels/vegas-bonus/night/lights-base-b-1.png",
+       "levels/vegas-bonus/night/lights-base-b-2.png"
+      ],
+      [
+       "levels/vegas-bonus/night/lights-base-c-0.png",
+       "levels/vegas-bonus/night/lights-base-c-1.png",
+       "levels/vegas-bonus/night/lights-base-c-2.png"
+      ],
+      [
+       "levels/vegas-bonus/night/lights-base-d-0.png",
+       "levels/vegas-bonus/night/lights-base-d-1.png",
+       "levels/vegas-bonus/night/lights-base-d-2.png"
+      ],
+      [
+       "levels/vegas-bonus/night/lights-base-e-0.png",
+       "levels/vegas-bonus/night/lights-base-e-1.png",
+       "levels/vegas-bonus/night/lights-base-e-2.png"
+      ],
+      [
+       "levels/vegas-bonus/night/lights-base-f-0.png",
+       "levels/vegas-bonus/night/lights-base-f-1.png",
+       "levels/vegas-bonus/night/lights-base-f-2.png"
+      ]
+     ],
+     "colors": [
+      "#ff2a6d",
+      "#ffd60a",
+      "#2fd651",
+      "#2de2e6",
+      "#9b5cff",
+      "#ff8a1f"
+     ],
+     "speed": 2.2,
+     "strength": 0.95
+    }
    },
    {
     "name": "Fence",
@@ -2057,13 +2120,32 @@
     "y": 366,
     "anchor": "bottom",
     "speed": 1.4,
-    "fps": 0
+    "fps": 0,
+    "lights": {
+     "src": [
+      [
+       "levels/vegas-bonus/night/lights-front-0.png",
+       "levels/vegas-bonus/night/lights-front-1.png",
+       "levels/vegas-bonus/night/lights-front-2.png"
+      ]
+     ],
+     "colors": [
+      "#ff2a6d",
+      "#ffd60a",
+      "#2fd651",
+      "#2de2e6",
+      "#9b5cff",
+      "#ff8a1f"
+     ],
+     "speed": 2.6,
+     "strength": 0.8
+    }
    }
   ],
   "pieces": [
    {
     "name": "Coin",
-    "src": "levels/vegas-bonus/coin.png",
+    "src": "levels/vegas-bonus/coin-gold.png",
     "w": 22,
     "h": 22,
     "kind": "prop",

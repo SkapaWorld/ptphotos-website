@@ -1094,7 +1094,7 @@ const Levels=(()=>{
     L.cur.layers.forEach((x,li)=>{if(hid.includes(li))return;
       const frames=x.fps?[x.src[Math.floor(t/1000*x.fps)%x.src.length]]:x.src,ims=frames.map(s=>L.imgs[s]&&L.imgs[s].__i).filter(Boolean);if(!ims.length)return;
       const sw=ims.reduce((a,i)=>a+i.width,0),off=((L.cam*x.speed)%sw+sw)%sw;let px=-off;
-      while(px<W){for(const i of ims){const y=x.anchor==='top'?x.y:x.y-i.height;if(px+i.width>0&&px<W)c.drawImage(i,Math.round(px),y);px+=i.width}}});
+      while(px<W){for(let j=0;j<ims.length;j++){const i=ims[j];const y=x.anchor==='top'?x.y:x.y-i.height;if(px+i.width>0&&px<W){c.drawImage(i,Math.round(px),y);if(x.lights)drawLights(c,x,j,Math.round(px),y,t)}px+=i.width}}});
     if(g.o){c.filter='none';c.globalCompositeOperation=g.m;c.fillStyle=g.o;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
     c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none');
     const sp=street().speed;worldW=worldW||W;
@@ -1176,6 +1176,14 @@ const Levels=(()=>{
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
   function intro(){try{renderSpots()}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  /* casino lights: lit windows/signs in 3 chase groups, each cycling through the layer's colors and pulsing */
+  const LC=document.createElement('canvas'),LX=LC.getContext('2d');
+  function drawLights(c,x,j,px,y,t){const set=x.lights.src[j];if(!set)return;const now=(t||performance.now())/1000,cols=x.lights.colors,n=cols.length;
+    for(let g=0;g<set.length;g++){const m=L.imgs[set[g]]&&L.imgs[set[g]].__i;if(!m)continue;
+      const ci=(Math.floor(now*x.lights.speed)+g*2+j)%n,a=(x.lights.strength||.9)*(.55+.45*Math.sin(now*5+g*2.1));
+      if(LC.width!==m.width||LC.height!==m.height){LC.width=m.width;LC.height=m.height}
+      LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
+      c.save();c.filter='none';c.globalAlpha=Math.max(0,a);c.globalCompositeOperation='lighter';c.drawImage(LC,px,y);c.restore()}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
     const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold)L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
@@ -1183,7 +1191,7 @@ const Levels=(()=>{
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
   // patch pick to fill __i
   const _pick=pick;
-  pick=async id=>{L.cur=L.list.find(l=>l.id===id);for(const s of [...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)])await ensure(s).catch(()=>{});worldW=await stripW(street());const out=await _pick(id);intro();return out};
+  pick=async id=>{L.cur=L.list.find(l=>l.id===id);for(const s of [...L.cur.layers.flatMap(x=>x.src),...L.cur.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...L.cur.pieces.map(p=>p.src)])await ensure(s).catch(()=>{});worldW=await stripW(street());const out=await _pick(id);intro();return out};
   // ---- sign art
   function faceMask(pc,im){ // pixels on the board face: colors close to the board's main color, inside the face box
     const [fx,fy,fw,fh]=pc.face,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
