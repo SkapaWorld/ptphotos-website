@@ -509,7 +509,47 @@
   "drop": [
    "Blue token",
    "Pink token"
-  ]
+  ],
+  "intro": {
+   "cam": 0,
+   "hold": 3,
+   "zoom": {
+    "z": 2,
+    "x": 450,
+    "y": 250
+   },
+   "actor": {
+    "x": 432,
+    "y": 228,
+    "scale": 1,
+    "start": 0.6,
+    "steps": [
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "fps": 10,
+      "dur": 2.6,
+      "vy": 27.7,
+      "depth": [
+       0.375,
+       1
+      ]
+     },
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "free": true,
+      "dur": 9999,
+      "area": [
+       120,
+       640,
+       250,
+       304
+      ]
+     }
+    ]
+   }
+  }
  },
  {
   "id": "school",

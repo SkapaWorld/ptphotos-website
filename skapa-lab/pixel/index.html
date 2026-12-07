@@ -1127,9 +1127,9 @@ const Levels=(()=>{
       pl._sx=x;pl._w=w;pl._h=h;
       if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}};
     if(!(L.cut&&L.cut.hide))(L.cur.placed||[]).forEach((pl,j)=>{const pc=piece(pl);if(!pc||!pc.auto)return;if(L.run&&L.run.state==='spin'&&pc.name==='Slot machine (run)'&&pl.x===L.run.cfg.machines[2])return;one(pl,-2)});
-    if(!L.cut)try{drawIntroActor(c,t,W)}catch(e){}
     if(!(L.cut&&L.cut.hide))st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;if(L.cut&&L.cut.skip&&L.cut.skip.includes(pl.p))return;one(pl,i)});
-    try{if(L.story&&L.story.lv===L.cur.id&&L.cur.id==='las-vegas'&&!L.run&&!L.cut){L.rideX=300;cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor((t||performance.now())/100),300,(L.cur.story||{}).ground||300,false)}}catch(e){}
+    if(!L.cut)try{drawIntroActor(c,t,W)}catch(e){}   // Zeke in front of the level's pieces
+    try{if(L.story&&L.story.lv===L.cur.id&&L.cur.id==='las-vegas'&&!L.run&&!L.cut&&!L.cur.intro){L.rideX=300;cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor((t||performance.now())/100),300,(L.cur.story||{}).ground||300,false)}}catch(e){}
     try{drawRun(c,t,W)}catch(e){console.warn(e)}
     try{drawCut(c,W,H)}catch(e){console.warn(e)}
     c.restore();
