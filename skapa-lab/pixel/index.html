@@ -370,7 +370,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <button class="small" id="lvReset">Reset level</button>
+          <button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1077,7 +1077,7 @@ const Levels=(()=>{
   function markGrade(){document.querySelectorAll('#lvGrade .chip').forEach(c=>c.classList.toggle('on',c.dataset.g===L.grade))}
   function renderLayers(){const h=st().hidden;
     $('lvLayers').innerHTML=L.cur.layers.map((x,i)=>`<label class="lyr"><input type="checkbox" data-ly="${i}" ${h.includes(i)?'':'checked'}>${esc(x.name)}<small>${x.src.length>1?(x.fps?x.src.length+' frames':x.src.length+' parts'):''}</small></label>`).join('')}
-  function renderPieces(){$('lvPieces').innerHTML=L.cur.pieces.map((p,i)=>`<div class="pc" data-p="${i}" title="${esc(p.name)}"><img src="${p.src}" alt="">${p.kind==='sign'?'<span class="k">SIGN</span>':''}</div>`).join('')}
+  function renderPieces(){$('lvPieces').innerHTML=L.cur.pieces.map((p,i)=>p.auto?'':`<div class="pc" data-p="${i}" title="${esc(p.name)}"><img src="${p.src}" alt="">${p.kind==='sign'?'<span class="k">SIGN</span>':''}</div>`).join('')}
   const piece=pl=>L.cur.pieces.find(x=>x.name===pl.p);
   const street=()=>L.cur.layers.find(x=>x.speed===1)||L.cur.layers[L.cur.layers.length-1];
   async function stripW(x){let w=0;for(const s of x.fps?[x.src[0]]:x.src){const i=await L.imgs[s];w+=i?i.width:0}return w||L.cur.w}
@@ -1093,12 +1093,16 @@ const Levels=(()=>{
     c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none');
     const sp=street().speed;worldW=worldW||W;
     st().placed.forEach((pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i);if(!im)return;
-      const sc=pl.s||1,w=im.width*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
-      c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,0,0,w,h)}else c.drawImage(im,x,pl.y,w,h);c.restore();
+      const nf=pc.frames||1,fw=im.width/nf,fi=nf>1&&!pl.baked?pieceFrame(pc,t):0,sc=pl.s||1,w=fw*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
+      c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
       pl._sx=x;pl._w=w;pl._h=h;
       if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}});
     c.restore();
   }
+  /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
+  function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
+    if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
+  function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.sound){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
     if($('lvPlay').checked&&!drag)L.cam+=dt/16*(+$('lvSpeed').value)*0.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
@@ -1106,7 +1110,7 @@ const Levels=(()=>{
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
   // patch pick to fill __i
   const _pick=pick;
-  pick=async id=>{L.cur=L.list.find(l=>l.id===id);for(const s of [...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)])await ensure(s).catch(()=>{});worldW=await stripW(street());return _pick(id)};
+  pick=async id=>{L.cur=L.list.find(l=>l.id===id);for(const s of [...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)])await ensure(s).catch(()=>{});worldW=await stripW(street());const out=await _pick(id);intro();return out};
   // ---- sign art
   function faceMask(pc,im){ // pixels on the board face: colors close to the board's main color, inside the face box
     const [fx,fy,fw,fh]=pc.face,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
@@ -1161,6 +1165,7 @@ const Levels=(()=>{
     const sp=street().speed,x=(L.cam*sp+L.cur.w/2-pc.w/2),y=pc.y!=null?pc.y:Math.max(0,L.cur.h*0.78-pc.h);st().placed.push({p:pc.name,x,y,s:1});L.sel=st().placed.length-1;save();renderSel();draw()};
   $('lvGrade').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;L.grade=st().grade=c.dataset.g;markGrade();save();draw()};
   $('lvReset').onclick=()=>{delete L.state[L.cur.id];save();pick(L.cur.id)};
+  $('lvIntro').onclick=()=>intro();
   let drag=null;const cv=$('sceneCv');
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
   cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
