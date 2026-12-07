@@ -52,9 +52,9 @@ async function init(){
   const d=await (await fetch('levels/levels.json',{cache:'no-cache'})).json(),L=d.levels||d;
   const day=L.find(l=>l.id==='las-vegas'),night=L.find(l=>l.id==='vegas-bonus');
   day.layers.forEach((x,li)=>x.src.forEach((s,j)=>{const nx=night.layers.find(n=>n.name===x.name)||night.layers[li];
-    panels.push({name:x.name+(x.src.length>1?' '+String.fromCharCode(65+j):''),day:s,night:nx&&nx.src[j],lights:nx&&nx.lights,j})}));
+    panels.push({name:x.name+(x.src.length>1?' '+String.fromCharCode(65+j):''),day:s,night:nx&&nx.src[j],lights:nx&&nx.lights,j,dsingle:j===0?(x.single||[]):[],nsingle:j===0&&nx?(nx.single||[]):[]})}));
   $('pick').innerHTML='<option value="all">All panels</option>'+panels.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');
-  for(const p of panels){p.di=await load(p.day);p.ni=p.night&&await load(p.night);p.mi=[];if(p.lights&&p.lights.src[p.j])p.mi=await Promise.all(p.lights.src[p.j].map(load))}
+  for(const p of panels){for(const q of [...p.dsingle,...p.nsingle])q.im=await load(q.src);p.di=await load(p.day);p.ni=p.night&&await load(p.night);p.mi=[];if(p.lights&&p.lights.src[p.j])p.mi=await Promise.all(p.lights.src[p.j].map(load))}
   zeke=await load('models/zeke/64-skating-no-shadow.png');build();requestAnimationFrame(loop)}
 function build(){const z=+$('zoom').value,sel=$('pick').value,show=$('show').value;let h='';
   panels.forEach((p,i)=>{if(sel!=='all'&&+sel!==i)return;h+=`<section><h2>${p.name}</h2><div class="row">`;
@@ -67,8 +67,8 @@ function drawZeke(x,w){if(!zekeOn||!zeke)return;const fw=zeke.width/6,k=.8,span=
   x.imageSmoothingEnabled=false;x.drawImage(zeke,f*fw,0,fw,zeke.height,px,Math.round(fy-zeke.height*k),Math.round(fw*k),Math.round(zeke.height*k))}
 let clock=0,last=performance.now();
 function loop(t){const dt=(t-last)/1000;last=t;if(!paused){clock+=dt*(+$('spd').value);zt+=dt}
-  document.querySelectorAll('canvas[data-k^=d]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(p.di,0,0);drawZeke(x,c.width)});
-  document.querySelectorAll('canvas[data-k^=n]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(p.ni,0,0);
+  document.querySelectorAll('canvas[data-k^=d]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);for(const q of p.dsingle)if(q.im)x.drawImage(q.im,q.x,q.y);x.drawImage(p.di,0,0);drawZeke(x,c.width)});
+  document.querySelectorAll('canvas[data-k^=n]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);for(const q of p.nsingle)if(q.im)x.drawImage(q.im,q.x,q.y);x.drawImage(p.ni,0,0);
     if(!lightsOn||!p.lights)return;const cols=p.lights.colors,n=cols.length,k=+$('str').value;
     p.mi.forEach((m,g)=>{if(!m)return;const ci=(Math.floor(clock*p.lights.speed)+g*2+p.j)%n,a=Math.min(1,(p.lights.strength||.9)*k*(.55+.45*Math.sin(clock*5+g*2.1)));
       if(LC.width!==m.width||LC.height!==m.height){LC.width=m.width;LC.height=m.height}

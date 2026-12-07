@@ -34,7 +34,14 @@
     "y": 240,
     "anchor": "bottom",
     "speed": 0.3,
-    "fps": 0
+    "fps": 0,
+    "single": [
+     {
+      "src": "levels/las-vegas/stratosphere.png",
+      "x": 358,
+      "y": 45
+     }
+    ]
    },
    {
     "name": "Street",
@@ -2067,7 +2074,19 @@
      ],
      "speed": 1.4,
      "strength": 0.85
-    }
+    },
+    "single": [
+     {
+      "src": "levels/vegas-bonus/night/stratosphere.png",
+      "x": 358,
+      "y": 45,
+      "lights": [
+       "levels/vegas-bonus/night/lights-stratosphere-0.png",
+       "levels/vegas-bonus/night/lights-stratosphere-1.png",
+       "levels/vegas-bonus/night/lights-stratosphere-2.png"
+      ]
+     }
+    ]
    },
    {
     "name": "Street",

@@ -1102,7 +1102,7 @@ const Levels=(()=>{
     L.cur.layers.forEach((x,li)=>{if(hid.includes(li))return;
       const frames=x.fps?[x.src[Math.floor(t/1000*x.fps)%x.src.length]]:x.src,ims=frames.map(s=>L.imgs[s]&&L.imgs[s].__i).filter(Boolean);if(!ims.length)return;
       /* single pieces of a layer (e.g. the Stratosphere) show once at their spot instead of repeating with the tile */
-      if(x.single)for(const s1 of x.single){const si=L.imgs[s1.src]&&L.imgs[s1.src].__i;if(!si)continue;const sx1=Math.round(s1.x-L.cam*x.speed),sy1=(x.anchor==='top'?x.y:x.y-ims[0].height)+s1.y;if(sx1+si.width>0&&sx1<W)c.drawImage(si,sx1,sy1)}
+      if(x.single)for(const s1 of x.single){const si=L.imgs[s1.src]&&L.imgs[s1.src].__i;if(!si)continue;const sx1=Math.round(s1.x-L.cam*x.speed),sy1=(x.anchor==='top'?x.y:x.y-ims[0].height)+s1.y;if(sx1+si.width>0&&sx1<W){c.drawImage(si,sx1,sy1);if(s1.lights&&x.lights)drawLights(c,Object.assign({},x,{lights:Object.assign({},x.lights,{src:[s1.lights]})}),0,sx1,sy1,t)}}
       const sw=ims.reduce((a,i)=>a+i.width,0),off=((L.cam*x.speed)%sw+sw)%sw;let px=-off;
       while(px<W){for(let j=0;j<ims.length;j++){const i=ims[j];const y=x.anchor==='top'?x.y:x.y-i.height;if(px+i.width>0&&px<W){c.drawImage(i,Math.round(px),y);if(x.lights)drawLights(c,x,j,Math.round(px),y,t)}px+=i.width}}});
     try{drawFlyers(c,t,W)}catch(e){}
@@ -1286,7 +1286,7 @@ const Levels=(()=>{
   /* switching levels: load everything first (in parallel), keep showing the old level meanwhile, then swap in one go and start the intro,
      so there is no flash of half-loaded art or of the level's left edge before the intro camera lands */
   pick=async id=>{const nx=L.list.find(l=>l.id===id);if(!nx)return;L.want=id;
-    const srcs=[...nx.layers.flatMap(x=>x.src),...nx.layers.flatMap(x=>(x.single||[]).map(q=>q.src)),...nx.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...nx.pieces.map(p=>p.src),...(nx.flyers||[]).flatMap(f=>[f.img,f.attack&&f.attack.src].filter(Boolean))];
+    const srcs=[...nx.layers.flatMap(x=>x.src),...nx.layers.flatMap(x=>(x.single||[]).flatMap(q=>[q.src,...(q.lights||[])])),...nx.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...nx.pieces.map(p=>p.src),...(nx.flyers||[]).flatMap(f=>[f.img,f.attack&&f.attack.src].filter(Boolean))];
     await Promise.all(srcs.map(s=>ensure(s).catch(()=>{})));if(L.want!==id)return;
     L.switching=true;try{L.cur=nx;worldW=await stripW(street());const out=await _pick(id);intro();return out}finally{L.switching=false;draw()}};
   // ---- sign art
