@@ -1100,7 +1100,7 @@ const Levels=(()=>{
     const sp=street().speed;worldW=worldW||W;
     const one=(pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pc.actor?actorImg(pl.actor):(pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i));if(!im)return;
       const nf=pc.frames||1,fw=im.width/nf,fi=nf>1&&!pl.baked?pieceFrame(pc,t):0,sc=pl.s||1,w=fw*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
-      if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Coin'&&i>=0){if(L.run.collected.has(i))return;if(x<L.run.rx+4){L.run.collected.add(i);L.run.coins++;if(L.run.coins===100){L.run.lives++;L.run.msg='100 COINS · +1 LIFE';setTimeout(()=>{if(L.run){L.run.msg='';hudSet()}},2500)}hudSet();return}}
+      if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Coin'&&i>=0){if(L.run.collected.has(i))return;if(x<L.run.rx+4&&x>L.run.rx-40){L.run.collected.add(i);L.run.coins++;if(L.run.coins===100){L.run.lives++;L.run.msg='100 COINS · +1 LIFE';setTimeout(()=>{if(L.run){L.run.msg='';hudSet()}},2500)}hudSet();return}}
       let fi2=fi;if(pc.once&&nf>1){const pass=cm=>Math.floor((cm*psp-pl.x+W)/ww);if(pass(L.cam)!==pass(L.introCam!=null?L.introCam:L.cam))fi2=(pc.seq||[0])[0]}
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi2*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi2*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
       if(pc.led)drawLed(c,pc,x,pl.y,sc,t);
