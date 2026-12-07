@@ -1077,6 +1077,8 @@ const Levels=(()=>{
     L.cur=L.list.find(l=>l.id===id);L.sel=-1;L.cam=0;
     const cv=$('sceneCv');cv.width=L.cur.w;cv.height=L.cur.h;if(+$('lvPx').value)setPx($('lvPx').value);
     await Promise.all([...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)].map(s=>img(s).catch(()=>null)));
+    /* surfaces with original art (SKAPA wall, billboard) show it until you clear them or put your own on */
+    for(const p of st().placed){const pc=piece(p);if(pc&&pc.orig&&!p.art&&!p.blank)p.art={kind:'img',src:pc.orig,full:true}}
     for(const p of st().placed)if(p.art)await bakeArt(p);
     L.grade=st().grade||'Day';renderList();renderLayers();renderPieces();renderSel();markGrade();draw();
   }
@@ -1296,7 +1298,7 @@ const Levels=(()=>{
     const [fx,fy,fw,fh]=pc.face,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
     const d=x.getImageData(0,0,im.width,im.height).data,cnt=new Map();
     for(let y=fy;y<fy+fh;y++)for(let xx=fx;xx<fx+fw;xx++){const j=(y*im.width+xx)*4;if(d[j+3]<200)continue;const k=(d[j]>>4)+','+(d[j+1]>>4)+','+(d[j+2]>>4);cnt.set(k,(cnt.get(k)||0)+1)}
-    const [top,n]=[...cnt].sort((a,b)=>b[1]-a[1])[0]||['0,0,0',0],blank=n>fw*fh*0.45,[r,g,b]=top.split(',').map(v=>v*16+8);
+    const [top,n]=[...cnt].sort((a,b)=>b[1]-a[1])[0]||['0,0,0',0],blank=n>fw*fh*0.45&&!pc.fullFace,[r,g,b]=top.split(',').map(v=>v*16+8);
     const m=new Uint8Array(im.width*im.height);let x0=1e9,y0=1e9,x1=0,y1=0;
     for(let y=0;y<im.height;y++)for(let xx=0;xx<im.width;xx++){const j=(y*im.width+xx)*4,inBox=xx>=fx-4&&xx<fx+fw+4&&y>=fy-4&&y<fy+fh+4;
       const ok=d[j+3]>200&&(blank?(Math.abs(d[j]-r)+Math.abs(d[j+1]-g)+Math.abs(d[j+2]-b)<60&&y<im.height*0.6):(xx>=fx&&xx<fx+fw&&y>=fy&&y<fy+fh));
@@ -1307,6 +1309,7 @@ const Levels=(()=>{
     const pc=piece(pl),base=await ensure(pc.src);if(!pl.art||!pc.face){pl.baked=null;return}
     const c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(base,0,0);
     if(pl.art.kind==='img'&&pl.art.full){const o=await ensure(pl.art.src).catch(()=>null);if(o)x.drawImage(o,0,0);pl.baked=c;return}
+    if(pc.wall&&pc.orig&&!pl.blank){const o=await ensure(pc.orig).catch(()=>null);if(o)x.drawImage(o,0,0)}   // walls: new art goes on top of the original graffiti
     if(pc.wall){ // walls: the art goes straight on top, the wall shows through wherever the art is see-through
       const [bx,by,bw,bh]=pc.face;x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();
       if(pl.art.kind==='text'){let size=Math.floor(bh*0.7);x.font=`900 ${size}px Doto, 'JetBrains Mono', monospace`;x.textAlign='center';x.textBaseline='middle';
@@ -1334,7 +1337,7 @@ const Levels=(()=>{
       <div class="row" style="flex-wrap:wrap;margin-top:6px"><button class="small" id="plFlip">Flip</button><button class="small" id="plFront">To front</button><button class="small" id="plBack">To back</button><button class="small" id="plDel">Remove</button></div>${pc.fixed?'-->':''}
       ${sign?`<h3>${pc.wall?'Art on this wall':'Art on this sign'}</h3>
       <div class="row"><input type="text" id="sgText" placeholder="text, e.g. SKAPA" value="${esc(pl.art&&pl.art.kind==='text'?pl.art.text:'')}"><input type="color" id="sgColor" value="${pl.art&&pl.art.color||'#ff4d3d'}"><input type="color" id="sgBg" value="${pl.art&&pl.art.bg||'#111111'}"></div>
-      <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="small" id="sgTextGo">Put text</button><label class="btn small" style="padding:4px 10px;font-size:11px">Upload art<input type="file" id="sgUp" accept="image/*" hidden></label>${pc.orig?`<button class="small" id="sgOrig">SKAPA art</button>`:""}<button class="small" id="sgClear">${pc.orig?"Blank":"Original sign"}</button><button class="small" id="sgSave">Save sign PNG</button></div>
+      <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="small" id="sgTextGo">Put text</button><label class="btn small" style="padding:4px 10px;font-size:11px">Upload art<input type="file" id="sgUp" accept="image/*" hidden></label>${pc.orig?`<button class="small" id="sgOrig">Original</button>`:""}<button class="small" id="sgClear">${pc.orig?"Blank":"Original sign"}</button><button class="small" id="sgSave">Save sign PNG</button></div>
       <div class="muted" style="margin-top:8px;font-size:12px">Or tap a character to put on the board:</div>
       <div class="sprpick" id="sgSpr">${S.sheets.filter(x=>['Zeke','Zia','Druid'].includes(x.char)&&/360|NFT/.test(x.folder)).slice(0,40).map(x=>`<div data-sp="${esc(x.path)}" title="${esc(x.name)}"><img src="${thumb(x)}"></div>`).join('')}</div>`:''}`;
   }
@@ -1426,8 +1429,8 @@ const Levels=(()=>{
     else if(id==='plFront'){arr.push(arr.splice(L.sel,1)[0]);L.sel=arr.length-1}
     else if(id==='plBack'){arr.unshift(arr.splice(L.sel,1)[0]);L.sel=0}
     else if(id==='sgTextGo'){const t=$('sgText').value.trim();if(!t){toast('Type some text first');return}await setArt({kind:'text',text:t,color:$('sgColor').value,bg:$('sgBg').value})}
-    else if(id==='sgClear'){pl.art=null;pl.baked=null}
-    else if(id==='sgOrig'){pl.art={kind:'img',src:piece(pl).orig,full:true};await bakeArt(pl)}
+    else if(id==='sgClear'){pl.art=null;pl.baked=null;if(piece(pl).orig)pl.blank=true}
+    else if(id==='sgOrig'){pl.blank=false;pl.art={kind:'img',src:piece(pl).orig,full:true};await bakeArt(pl)}
     else if(id==='sgSave'){const pc=piece(pl),c=pl.baked||(await ensure(pc.src));const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);k.toBlob(b=>download(b,`${L.cur.id}-${pc.name.replace(/\s+/g,'-')}.png`),'image/png');return}
     else{const sp=e.target.closest('[data-sp]');if(sp){await setArt({kind:'sprite',path:sp.dataset.sp,bg:$('sgBg').value});return}else return}
     save();draw()});

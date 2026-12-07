@@ -1037,7 +1037,8 @@
      120
     ],
     "orig": "levels/school/skapa-billboard-original.png",
-    "fixed": true
+    "fixed": true,
+    "fullFace": true
    }
   ],
   "placed": [
