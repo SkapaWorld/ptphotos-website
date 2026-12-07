@@ -1165,7 +1165,12 @@ const Levels=(()=>{
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
     let fi=Math.floor(le*(step.fps||10));fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
     let sx;if(step.ride){if(L.rideX==null)L.rideX=x-L.cam*sp;sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
-    const w=fw*k,h=sh.h*k;c.save();c.imageSmoothingEnabled=false;c.filter='none';c.drawImage(im,fi*fw,0,fw,sh.h,Math.round(sx-w/2),Math.round(y-h),w,h);c.restore()}
+    const w=fw*k,h=sh.h*k,dx=(step.dx||0)*k;c.save();c.imageSmoothingEnabled=false;c.filter='none';
+    /* prop: a piece of a later step's art (the skateboard waiting on the ground) drawn where that step will start, until it does */
+    const pr=sc.prop;if(pr){let px=sc.x,py=sc.y,ps=0,pi=0;for(const s of sc.steps){if(pi===pr.step)break;px+=(s.vx||0)*s.dur;py+=(s.vy||0)*s.dur;ps+=s.dur;pi++}
+      const ps2=sc.steps[pr.step],psh=ps2&&sheetByPath(ps2.path),pim=ps2&&actorImg(ps2.path);
+      if(e<ps&&psh&&pim){const pfw=psh.w/(ps2.frames||psh.frames||1),q=pr.crop,ox=px-L.cam*sp+(ps2.dx||0)*k-pfw*k/2;c.drawImage(pim,(pr.frame||0)*pfw+q[0],q[1],q[2],q[3],Math.round(ox+q[0]*k),Math.round(py-psh.h*k+q[1]*k),q[2]*k,q[3]*k)}}
+    c.drawImage(im,fi*fw,0,fw,sh.h,Math.round(sx+dx-w/2),Math.round(y-h),w,h);c.restore()}
   /* LED sign: any text in a 5x7 pixel font, scrolling right to left across the board */
   const LEDF={"A":"01110|10001|10001|11111|10001|10001|10001","B":"11110|10001|10001|11110|10001|10001|11110","C":"01110|10001|10000|10000|10000|10001|01110","D":"11110|10001|10001|10001|10001|10001|11110","E":"11111|10000|10000|11110|10000|10000|11111","F":"11111|10000|10000|11110|10000|10000|10000","G":"01110|10001|10000|10111|10001|10001|01111","H":"10001|10001|10001|11111|10001|10001|10001","I":"111|010|010|010|010|010|111","J":"00111|00010|00010|00010|00010|10010|01100","K":"10001|10010|10100|11000|10100|10010|10001","L":"10000|10000|10000|10000|10000|10000|11111","M":"10001|11011|10101|10101|10001|10001|10001","N":"10001|11001|10101|10011|10001|10001|10001","O":"01110|10001|10001|10001|10001|10001|01110","P":"11110|10001|10001|11110|10000|10000|10000","Q":"01110|10001|10001|10001|10101|10010|01101","R":"11110|10001|10001|11110|10100|10010|10001","S":"01111|10000|10000|01110|00001|00001|11110","T":"11111|00100|00100|00100|00100|00100|00100","U":"10001|10001|10001|10001|10001|10001|01110","V":"10001|10001|10001|10001|10001|01010|00100","W":"10001|10001|10001|10101|10101|10101|01010","X":"10001|10001|01010|00100|01010|10001|10001","Y":"10001|10001|01010|00100|00100|00100|00100","Z":"11111|00001|00010|00100|01000|10000|11111","0":"01110|10001|10011|10101|11001|10001|01110","1":"010|110|010|010|010|010|111","2":"01110|10001|00001|00010|00100|01000|11111","3":"11110|00001|00001|01110|00001|00001|11110","4":"00010|00110|01010|10010|11111|00010|00010","5":"11111|10000|11110|00001|00001|10001|01110","6":"00110|01000|10000|11110|10001|10001|01110","7":"11111|00001|00010|00100|01000|01000|01000","8":"01110|10001|10001|01110|10001|10001|01110","9":"01110|10001|10001|01111|00001|00010|01100"," ":"00|00|00|00|00|00|00",".":"0|0|0|0|0|0|1",",":"00|00|00|00|00|01|10","!":"1|1|1|1|1|0|1","?":"01110|10001|00001|00010|00100|00000|00100","-":"000|000|000|111|000|000|000",":":"0|0|1|0|1|0|0","'":"1|1|0|0|0|0|0","$":"00100|01111|10100|01110|00101|11110|00100","&":"01100|10010|10100|01000|10101|10010|01101","#":"01010|01010|11111|01010|11111|01010|01010","/":"00001|00010|00010|00100|01000|01000|10000","@":"01110|10001|10111|10101|10111|10000|01111","*":"000|101|010|101|000|000|000"};
   function ledText(pc){const s=st();return ((s.ledText!=null?s.ledText:pc.led.text)||'').toUpperCase()}
@@ -1177,22 +1182,25 @@ const Levels=(()=>{
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
   function intro(){try{renderSpots()}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
-  /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces */
+  /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
+     f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
+  const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
   function drawFlyers(c,t,W){const fl=L.cur.flyers;if(!fl)return;const now=(t||performance.now())/1000;
-    for(const f of fl){const sh=sheetByPath(f.path),im=sh&&actorImg(f.path);if(!im)continue;const n=f.frames||sh.frames||1,fw=sh.w/n,k=f.scale||.6;
-      const cyc=((now+(f.offset||0))%f.period),fly=(W+fw*k*2)/f.speed;if(cyc>fly)continue;const p=cyc/fly;
-      const x=f.dir===1?-fw*k+p*(W+fw*k*2):W+fw*k-p*(W+fw*k*2),y=f.y+Math.sin(now*(f.bobSpeed||1.6))*(f.bob||10);
-      c.save();c.imageSmoothingEnabled=false;c.filter='none';if(f.glow){c.shadowColor=f.glow;c.shadowBlur=12}
-      c.drawImage(im,(Math.floor(now*(f.fps||10))%n)*fw,0,fw,sh.h,Math.round(x-fw*k/2),Math.round(y-sh.h*k/2),fw*k,sh.h*k);c.restore();
-      if(f.lightning)drawBolt(c,f.lightning,now,x,y+sh.h*k*.25,W)}}
-  /* lightning: a jagged bolt from the caster to the ground every few seconds, with a sky flash and sparks */
-  function drawBolt(c,o,now,x0,y0,W){const ev=o.every||3,i=Math.floor(now/ev),ph=now-i*ev,dur=o.dur||.38;if(ph>dur)return;let sd=i*9301+49297;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
-    const gx=x0+(rnd()-.5)*(o.spread||260),gy=o.ground||300,pts=[[x0,y0]],seg=10;for(let k=1;k<seg;k++){const t=k/seg;pts.push([x0+(gx-x0)*t+(rnd()-.5)*28,y0+(gy-y0)*t])}pts.push([gx,gy]);
-    const a=1-ph/dur,flick=(Math.floor(ph*30)%2)?1:.55;c.save();c.filter='none';if(ph<.08){c.fillStyle='rgba(200,220,255,'+(.18*(1-ph/.08))+')';c.fillRect(0,0,W,c.canvas.height)}
-    const path=ps=>{c.beginPath();c.moveTo(ps[0][0],ps[0][1]);for(const q of ps)c.lineTo(q[0],q[1]);c.stroke()};c.lineJoin='miter';
-    c.globalAlpha=a*flick;c.shadowColor=o.color||'#7af7ff';c.shadowBlur=16;c.strokeStyle=o.color||'#7af7ff';c.lineWidth=4;path(pts);c.shadowBlur=0;c.strokeStyle='#ffffff';c.lineWidth=2;path(pts);
-    const b=3+Math.floor(rnd()*4),br=[pts[b]];for(let k=1;k<5;k++)br.push([pts[b][0]+(rnd()-.3)*18*k,pts[b][1]+k*9]);c.lineWidth=1;c.strokeStyle=o.color||'#7af7ff';path(br);
-    c.fillStyle='#fff';for(let k=0;k<10;k++){const ang=rnd()*Math.PI,rr=4+rnd()*16*(1-a+.3);c.fillRect(Math.round(gx+Math.cos(ang)*rr),Math.round(gy-Math.sin(ang)*rr),2,2)}c.restore()}
+    for(const f of fl){const sh=f.img?null:sheetByPath(f.path),im=f.img?fimg(f.img):(sh&&actorImg(f.path));if(!im)continue;
+      const n=f.frames||(sh&&sh.frames)||1,fw=(f.fw||(sh?sh.w:im.width)/n),fh=f.fh||(sh?sh.h:im.height),k=f.scale||.6,span=W+fw*k*2,fly=span/f.speed;
+      const A=f.attack,ev=A?A.every||3:1e9,ad=A?A.frames/(A.fps||12):0,cyc=((now+(f.offset||0))%f.period);
+      let m=cyc,af=-1;if(A){const blk=ev+ad,kk=Math.floor(cyc/blk),r=cyc-kk*blk;if(r<ev)m=kk*ev+r;else{m=(kk+1)*ev;af=Math.min(A.frames-1,Math.floor((r-ev)*(A.fps||12)))}}
+      if(m>fly)continue;const p=m/fly,x=f.dir===1?-fw*k+p*span:W+fw*k-p*span,y=f.y+Math.sin(now*(f.bobSpeed||1.6))*(f.bob||10);
+      c.save();c.imageSmoothingEnabled=false;c.filter='none';
+      const ai=af>=0&&fimg(A.src);
+      if(ai){const afw=A.fw||ai.height,flip=f.dir!==1,bx=(A.body||[121.5,130])[0],by=(A.body||[121.5,130])[1],cx=x+((f.body||[65.5,69])[0]-fw/2)*k,cy=y+((f.body||[65.5,69])[1]-fh/2)*k;
+        if(A.flash&&(A.flash.indexOf?A.flash.indexOf(af)>=0:false)){c.fillStyle='rgba(190,255,200,.13)';c.fillRect(0,0,W,c.canvas.height)}
+        if(f.glow){c.shadowColor=f.glow;c.shadowBlur=10}
+        if(flip){c.translate(Math.round(cx),0);c.scale(-1,1);c.drawImage(ai,af*afw,0,afw,ai.height,Math.round(-bx*k),Math.round(cy-by*k),afw*k,ai.height*k)}
+        else c.drawImage(ai,af*afw,0,afw,ai.height,Math.round(cx-bx*k),Math.round(cy-by*k),afw*k,ai.height*k)}
+      else{if(f.glow){c.shadowColor=f.glow;c.shadowBlur=10}
+        c.drawImage(im,(Math.floor(now*(f.fps||10))%n)*fw,0,fw,fh,Math.round(x-fw*k/2),Math.round(y-fh*k/2),fw*k,fh*k)}
+      c.restore()}}
   /* casino lights: lit windows/signs in 3 chase groups, each cycling through the layer's colors and pulsing */
   const LC=document.createElement('canvas'),LX=LC.getContext('2d');
   function drawLights(c,x,j,px,y,t){const set=x.lights.src[j];if(!set)return;const now=(t||performance.now())/1000,cols=x.lights.colors,n=cols.length;

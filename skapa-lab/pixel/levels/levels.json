@@ -1084,33 +1084,45 @@
       "path": "preloaded/models/zeke/x328-walk.png",
       "frames": 8,
       "fps": 10,
-      "dur": 1.4,
-      "vy": 10
+      "dur": 2.1,
+      "vy": 22
      },
      {
       "path": "preloaded/models/zeke/x330-side-walk.png",
       "frames": 8,
-      "fps": 10,
-      "dur": 1.6,
-      "vx": 28
+      "fps": 16,
+      "dur": 0.9,
+      "vx": 62
      },
      {
-      "path": "preloaded/models/zeke/65-uptoskate-no-shadow.png",
-      "frames": 30,
-      "from": 17,
-      "to": 29,
+      "path": "preloaded/models/zeke/r14-big-ramp-start.png",
+      "frames": 15,
+      "from": 1,
+      "to": 14,
       "once": true,
       "fps": 10,
-      "dur": 1.3
+      "dur": 1.4,
+      "dx": 8
      },
      {
       "path": "preloaded/models/zeke/64-skating-no-shadow.png",
       "frames": 6,
       "fps": 10,
       "dur": 999,
-      "ride": true
+      "ride": true,
+      "dx": 6
      }
-    ]
+    ],
+    "prop": {
+     "step": 2,
+     "frame": 0,
+     "crop": [
+      58,
+      76,
+      32,
+      14
+     ]
+    }
    }
   },
   "spots": [
@@ -3139,16 +3151,23 @@
     "y": 62,
     "bob": 14,
     "speed": 70,
-    "period": 24,
+    "period": 26,
     "offset": 4,
     "dir": -1,
-    "glow": "#ffd60a",
-    "lightning": {
-     "every": 2.6,
-     "dur": 0.4,
-     "ground": 318,
-     "spread": 280,
-     "color": "#7af7ff"
+    "glow": "#2fd651",
+    "img": "levels/vegas-bonus/druid/float-green.png",
+    "fw": 128,
+    "fh": 128,
+    "attack": {
+     "src": "levels/vegas-bonus/druid/lightning-green.png",
+     "frames": 16,
+     "fw": 250,
+     "fps": 12,
+     "every": 3,
+     "flash": [
+      6,
+      7
+     ]
     }
    }
   ]
