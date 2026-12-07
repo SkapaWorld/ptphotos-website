@@ -1620,7 +1620,14 @@
     "y": 0,
     "anchor": "top",
     "speed": 0.3,
-    "fps": 0
+    "fps": 0,
+    "single": [
+     {
+      "src": "levels/train-tracks/stratosphere.png",
+      "x": 142,
+      "y": 0
+     }
+    ]
    },
    {
     "name": "Cars",

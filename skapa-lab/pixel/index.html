@@ -1101,6 +1101,8 @@ const Levels=(()=>{
     c.save();c.imageSmoothingEnabled=false;c.fillStyle=L.cur.bg;c.fillRect(0,0,W,H);c.filter=g.f||'none';
     L.cur.layers.forEach((x,li)=>{if(hid.includes(li))return;
       const frames=x.fps?[x.src[Math.floor(t/1000*x.fps)%x.src.length]]:x.src,ims=frames.map(s=>L.imgs[s]&&L.imgs[s].__i).filter(Boolean);if(!ims.length)return;
+      /* single pieces of a layer (e.g. the Stratosphere) show once at their spot instead of repeating with the tile */
+      if(x.single)for(const s1 of x.single){const si=L.imgs[s1.src]&&L.imgs[s1.src].__i;if(!si)continue;const sx1=Math.round(s1.x-L.cam*x.speed),sy1=(x.anchor==='top'?x.y:x.y-ims[0].height)+s1.y;if(sx1+si.width>0&&sx1<W)c.drawImage(si,sx1,sy1)}
       const sw=ims.reduce((a,i)=>a+i.width,0),off=((L.cam*x.speed)%sw+sw)%sw;let px=-off;
       while(px<W){for(let j=0;j<ims.length;j++){const i=ims[j];const y=x.anchor==='top'?x.y:x.y-i.height;if(px+i.width>0&&px<W){c.drawImage(i,Math.round(px),y);if(x.lights)drawLights(c,x,j,Math.round(px),y,t)}px+=i.width}}});
     try{drawFlyers(c,t,W)}catch(e){}
@@ -1284,7 +1286,7 @@ const Levels=(()=>{
   /* switching levels: load everything first (in parallel), keep showing the old level meanwhile, then swap in one go and start the intro,
      so there is no flash of half-loaded art or of the level's left edge before the intro camera lands */
   pick=async id=>{const nx=L.list.find(l=>l.id===id);if(!nx)return;L.want=id;
-    const srcs=[...nx.layers.flatMap(x=>x.src),...nx.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...nx.pieces.map(p=>p.src),...(nx.flyers||[]).flatMap(f=>[f.img,f.attack&&f.attack.src].filter(Boolean))];
+    const srcs=[...nx.layers.flatMap(x=>x.src),...nx.layers.flatMap(x=>(x.single||[]).map(q=>q.src)),...nx.layers.flatMap(x=>x.lights?x.lights.src.flat():[]),...nx.pieces.map(p=>p.src),...(nx.flyers||[]).flatMap(f=>[f.img,f.attack&&f.attack.src].filter(Boolean))];
     await Promise.all(srcs.map(s=>ensure(s).catch(()=>{})));if(L.want!==id)return;
     L.switching=true;try{L.cur=nx;worldW=await stripW(street());const out=await _pick(id);intro();return out}finally{L.switching=false;draw()}};
   // ---- sign art
@@ -1704,12 +1706,13 @@ window.Anim=(()=>{
   function bgSize(){const l=bgLv();if(!l)return null;const BW=Math.max(A.W+160,288),BH=Math.min(l.h,A.H+110),top=Math.max(0,Math.min(l.h-BH,BG.y-A.H-70));return{l,BW,BH,top}}
   function bgDraw(x,b,t){const{l,BW,BH,top}=b;x.fillStyle=l.bg||'#000';x.fillRect(0,0,BW,BH);const cam=BG.x;
     for(const ly of l.layers){const fr=ly.fps?[ly.src[Math.floor(t/1000*ly.fps)%ly.src.length]]:ly.src,ims=fr.map(bgImg).filter(i=>i.complete&&i.naturalWidth);if(!ims.length)continue;
+      for(const s1 of ly.single||[]){const si=bgImg(s1.src);if(si.complete&&si.naturalWidth)x.drawImage(si,Math.round(s1.x-cam*ly.speed),(ly.anchor==='top'?ly.y:ly.y-ims[0].height)+s1.y-top)}
       const sw=ims.reduce((a,i)=>a+i.width,0),off=((cam*ly.speed)%sw+sw)%sw;let px=-off;
       while(px<BW){for(const i of ims){const y=(ly.anchor==='top'?ly.y:ly.y-i.height)-top;if(px+i.width>0&&px<BW)x.drawImage(i,Math.round(px),y);px+=i.width}}}
     for(const pl of l.placed||[]){const pc=(l.pieces||[]).find(q=>q.name===pl.p);if(!pc||pc.led||pc.drive)continue;const i=bgImg(pc.src);if(!i.complete||!i.naturalWidth)continue;const nf=pc.frames||1,fw=i.width/nf,sc=pl.s||1,sw=l.w*0+((l.layers.find(q=>q.speed===1)||{}).__sw||0);
       const px=Math.round(pl.x-cam*(pc.speed!=null?pc.speed:1));if(px+fw*sc<0||px>BW)continue;x.drawImage(i,0,0,fw,i.height,px,pl.y-top,fw*sc,i.height*sc)}}
   function bgSync(){const l=bgLv();$('anBgOpts').hidden=!l;if(!l)return;const st=l.layers.find(q=>q.speed===1)||l.layers[l.layers.length-1];
-    Promise.all(l.layers.flatMap(q=>q.src).concat((l.pieces||[]).map(q=>q.src)).map(s=>{const i=bgImg(s);return i.complete?0:new Promise(r=>{i.onload=i.onerror=r})})).then(()=>{
+    Promise.all(l.layers.flatMap(q=>q.src.concat((q.single||[]).map(z=>z.src))).concat((l.pieces||[]).map(q=>q.src)).map(s=>{const i=bgImg(s);return i.complete?0:new Promise(r=>{i.onload=i.onerror=r})})).then(()=>{
       const sw=st.src.reduce((a,s)=>a+(bgImg(s).width||0),0);$('anBgX').max=Math.max(0,sw-200);$('anBgY').max=l.h;paint()})}
   function frameTo(x,F,scale,t){const b=BG.id&&(scale===1||BG.gif)?bgSize():null;x.save();x.scale(scale,scale);if(b){bgDraw(x,b,t||0);drawFrame(x,F,Math.round((b.BW-A.W)/2),BG.y-b.top-A.H)}else drawFrame(x,F,0);x.restore()}
   function paint(){const cv=$('anCv'),z=+$('anZoom').value;if(!A.frames.length){cv.width=cv.height=1;cv.style.width=cv.style.height='1px';return}
