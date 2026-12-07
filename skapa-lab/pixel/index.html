@@ -1077,7 +1077,7 @@ const Levels=(()=>{
   function markGrade(){document.querySelectorAll('#lvGrade .chip').forEach(c=>c.classList.toggle('on',c.dataset.g===L.grade))}
   function renderLayers(){const h=st().hidden;
     $('lvLayers').innerHTML=L.cur.layers.map((x,i)=>`<label class="lyr"><input type="checkbox" data-ly="${i}" ${h.includes(i)?'':'checked'}>${esc(x.name)}<small>${x.src.length>1?(x.fps?x.src.length+' frames':x.src.length+' parts'):''}</small></label>`).join('')}
-  function renderPieces(){$('lvPieces').innerHTML=L.cur.pieces.map((p,i)=>p.auto?'':`<div class="pc" data-p="${i}" title="${esc(p.name)}"><img src="${p.src}" alt="">${p.kind==='sign'?'<span class="k">SIGN</span>':''}</div>`).join('')}
+  function renderPieces(){$('lvPieces').innerHTML=L.cur.pieces.map((p,i)=>p.auto?'':`<div class="pc" data-p="${i}" title="${esc(p.name)}">${p.frames>1?`<span class="pcf" style="background-image:url('${p.src}');background-size:${p.frames*100}% 100%;aspect-ratio:${p.w}/${p.h}"></span>`:`<img src="${p.src}" alt="">`}${p.kind==='sign'?'<span class="k">SIGN</span>':''}</div>`).join('')}
   const piece=pl=>L.cur.pieces.find(x=>x.name===pl.p);
   const street=()=>L.cur.layers.find(x=>x.speed===1)||L.cur.layers[L.cur.layers.length-1];
   async function stripW(x){let w=0;for(const s of x.fps?[x.src[0]]:x.src){const i=await L.imgs[s];w+=i?i.width:0}return w||L.cur.w}
@@ -1740,6 +1740,7 @@ window.Draw=(()=>{
   @media(min-width:701px){nav.tabs button .n{display:none}header{gap:12px}#fsBtn span{display:none}}
   #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
   #sceneCv{touch-action:pan-y;cursor:pointer}
+  .pc .pcf{display:block;height:44px;max-width:88%;background-repeat:no-repeat;background-position:0 0;image-rendering:pixelated}
   .lvnav{display:inline-flex;gap:4px;margin-right:8px}.lvnav button{min-width:34px;touch-action:none;user-select:none}
 </style>
 <div id="pocket">
