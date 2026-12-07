@@ -364,7 +364,7 @@
         <h3>Characters</h3><button class="small" id="lvAddChar" title="Adds the sprite you picked in the Characters tab, in its current outfit">＋ Add picked character</button><div class="muted" style="font-size:11px;margin:4px 0 10px">Pick a pose and outfit in Characters, then add it here.</div><h3>Pieces <span class="muted" style="font-size:11px;text-transform:none;letter-spacing:0">· tap to add</span></h3><div class="pcs" id="lvPieces"></div>
       </aside>
       <section>
-        <div class="stagewrap"><div class="zoomctl" role="group" aria-label="Zoom the scene"><button type="button" id="lvZOut" title="Zoom out (pinch or ctrl + scroll)" aria-label="Zoom out">−</button><span id="lvZLbl">Fit</span><button type="button" id="lvZIn" title="Zoom in (pinch or ctrl + scroll)" aria-label="Zoom in">+</button></div><div class="scene" id="sceneBox"><canvas id="sceneCv"></canvas></div></div>
+        <div class="stagewrap"><div id="lvAsk" class="lvask" hidden role="dialog" aria-label="Move or delete this piece"><span id="lvAskT"></span><span class="lvaskb"><button type="button" id="lvAskYes">Yes, move it</button><button type="button" id="lvAskNo">No</button><button type="button" id="lvAskDel" class="del">Delete</button></span></div><div class="zoomctl" role="group" aria-label="Zoom the scene"><button type="button" id="lvZOut" title="Zoom out (pinch or ctrl + scroll)" aria-label="Zoom out">−</button><span id="lvZLbl">Fit</span><button type="button" id="lvZIn" title="Zoom in (pinch or ctrl + scroll)" aria-label="Zoom in">+</button></div><div class="scene" id="sceneBox"><canvas id="sceneCv"></canvas></div></div>
         <div class="spots" id="lvSpots" hidden></div>
         <div class="lvctl">
           <span class="lvnav"><button class="small" id="lvLeft" title="Hold to move left (← key)">◂</button><button class="small" id="lvDir" title="Which way it scrolls">Scroll ▸</button><button class="small" id="lvRight" title="Hold to move right (→ key)">▸</button></span><label><input type="checkbox" id="lvPlay" checked> Scroll</label>
@@ -1066,7 +1066,9 @@ const Levels=(()=>{
     $('lvGrade').innerHTML=Object.keys(GRADES).map(g=>`<span class="chip" data-g="${g}">${g}</span>`).join('');
     renderList();await pick(L.list[0].id);
   }
-  function st(){const id=L.cur.id;if(!L.state[id])L.state[id]={placed:JSON.parse(JSON.stringify(L.cur.placed||[])),hidden:[],grade:'Day'};return L.state[id]}
+  function st(){const id=L.cur.id;if(!L.state[id])L.state[id]={placed:JSON.parse(JSON.stringify(L.cur.placed||[])),hidden:[],grade:'Day'};const S2=L.state[id];
+    /* pieces a level has retired (level.drop) also leave saved copies of that level */
+    if(L.cur.drop&&S2.dropV!==L.cur.drop.join()){S2.placed=S2.placed.filter(q=>!L.cur.drop.includes(q.p));S2.dropV=L.cur.drop.join()}return S2}
   function renderList(){$('lvList').innerHTML=L.list.map(l=>`<button class="lvbtn ${L.cur&&L.cur.id===l.id?'on':''}" data-l="${l.id}">${esc(l.name)}</button>`).join('')}
   async function pick(id){
     L.cur=L.list.find(l=>l.id===id);L.sel=-1;L.cam=0;
@@ -1186,7 +1188,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){try{renderSpots()}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
@@ -1279,6 +1281,23 @@ const Levels=(()=>{
   $('lvIntro').onclick=()=>intro();
   $('lvRun').onclick=()=>startRun();
   /* key spots: jump straight to a place in the level, optionally as a tight close-up scene */
+  /* first tap on a piece asks before it can move, so big pieces (billboards) don't slide when you only meant to pause or drag the scene */
+  L.unlock=-1;let undoDel=null;
+  function askPos(pl){const a=$('lvAsk'),w=a.parentElement.getBoundingClientRect(),cv=$('sceneCv'),r=cv.getBoundingClientRect(),k=r.width/cv.width;
+    let lx=r.left-w.left+(pl._sx+pl._w/2)*k-a.offsetWidth/2,ty=r.top-w.top+pl.y*k-a.offsetHeight-8;if(ty<6)ty=r.top-w.top+(pl.y+pl._h)*k+8;
+    lx=Math.max(6,Math.min(w.width-a.offsetWidth-6,lx));ty=Math.max(6,Math.min(w.height-a.offsetHeight-6,ty));a.style.left=lx+'px';a.style.top=ty+'px'}
+  function askFor(i){const pl=st().placed[i],pc=piece(pl);if(!pl||!pc)return;const a=$('lvAsk');$('lvAskT').textContent='Move '+(pc.actor?pc.name.split(' · ')[0]:pc.name)+'?';
+    $('lvAskYes').hidden=$('lvAskNo').hidden=$('lvAskDel').hidden=false;$('lvAskYes').textContent='Yes, move it';$('lvAskNo').textContent='No';a.hidden=false;a.dataset.i=i;askPos(pl)}
+  function hideAsk(keep){const a=$('lvAsk');if(a.dataset.undo&&keep!=='force')return;a.hidden=true;delete a.dataset.undo}
+  function delSel(){const arr=st().placed,i=L.sel;if(i<0||!arr[i])return;const pl=arr.splice(i,1)[0],pc=piece(pl)||{name:'piece'};undoDel={id:L.cur.id,i,pl};L.sel=-1;L.unlock=-1;save();renderSel();draw();
+    const a=$('lvAsk');a.hidden=false;a.dataset.undo=1;$('lvAskT').textContent='Deleted '+(pc.name||'piece').split(' · ')[0]+'.';$('lvAskYes').hidden=true;$('lvAskDel').hidden=true;$('lvAskNo').hidden=false;$('lvAskNo').textContent='Undo';
+    clearTimeout(a._t);a._t=setTimeout(()=>{if(a.dataset.undo){undoDel=null;hideAsk('force')}},6000)}
+  $('lvAskYes').onclick=()=>{const i=+$('lvAsk').dataset.i;L.unlock=i;L.sel=i;renderSel();draw();hideAsk('force');toast('Drag it where you want it')};
+  $('lvAskNo').onclick=()=>{const a=$('lvAsk');if(a.dataset.undo&&undoDel&&undoDel.id===L.cur.id){st().placed.splice(undoDel.i,0,undoDel.pl);L.sel=undoDel.i;undoDel=null;save();renderSel();draw();toast('Put back');hideAsk('force');return}
+    L.sel=-1;L.unlock=-1;renderSel();draw();hideAsk('force')};
+  $('lvAskDel').onclick=()=>{L.sel=+$('lvAsk').dataset.i;delSel()};
+  document.addEventListener('keydown',e=>{if((e.key!=='Delete'&&e.key!=='Backspace')||L.sel==null||L.sel<0)return;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+    const lv=document.getElementById('lvSel');if(!lv||!lv.offsetParent)return;e.preventDefault();delSel()});
   /* true pixels: show the scene at a whole-number scale so nothing is squeezed or smeared */
   function setPx(z){const box=$('sceneBox'),cv=$('sceneCv');z=+z||0;box.classList.toggle('px',!!z);cv.style.width=z?cv.width*z+'px':'';cv.style.height=z?cv.height*z+'px':'';L.px=z;
     $('lvPx').value=String(z);$('lvZLbl').textContent=z?z+'×':'Fit';try{localStorage.setItem('skapaLvPx',z)}catch(e){}}
@@ -1320,16 +1339,16 @@ const Levels=(()=>{
   let drag=null,pan=null;const cv=$('sceneCv');
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
   cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if((piece(p)||{}).auto)continue;if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
-    L.sel=hit;renderSel();if(hit>=0){drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}else{pan={x0:x,cam0:L.cam,moved:false,cy0:e.clientY,st0:$('sceneBox').scrollTop};try{cv.setPointerCapture(e.pointerId)}catch(_){}}draw()};
-  cv.onpointermove=e=>{const[x,y]=pt(e);if(pan){if(Math.abs(x-pan.x0)>3)pan.moved=true;if(pan.moved){L.cam=pan.cam0-(x-pan.x0)/(street().speed||1);if(L.px)$('sceneBox').scrollTop=pan.st0-(e.clientY-pan.cy0);cv.style.cursor='grabbing';draw()}return}if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
+    L.sel=hit;renderSel();if(hit>=0&&L.unlock===hit){hideAsk(true);drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}else{if(hit>=0){L.unlock=-1;askFor(hit)}else{L.unlock=-1;hideAsk()}pan={x0:x,cam0:L.cam,moved:false,cy0:e.clientY,st0:$('sceneBox').scrollTop,piece:hit>=0};try{cv.setPointerCapture(e.pointerId)}catch(_){}}draw()};
+  cv.onpointermove=e=>{const[x,y]=pt(e);if(pan){if(Math.abs(x-pan.x0)>3)pan.moved=true;if(pan.moved){if(pan.piece&&!$('lvAsk').hidden)hideAsk();L.cam=pan.cam0-(x-pan.x0)/(street().speed||1);if(L.px)$('sceneBox').scrollTop=pan.st0-(e.clientY-pan.cy0);cv.style.cursor='grabbing';draw()}return}if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
     const p=st().placed[drag.i];p.x+=(x-drag.dx)-p._sx;p.y=Math.round(y-drag.dy);drag.moved=true;draw()};
   cv.onpointerup=()=>{if(drag&&drag.moved)save();drag=null;
-    if(pan){if(!pan.moved){const cb=$('lvPlay');cb.checked=!cb.checked;const ps=document.getElementById('pkScroll');if(ps){ps.classList.toggle('on',cb.checked);ps.textContent=cb.checked?'Scrolling':'Paused'}toast(cb.checked?'Scrolling':'Paused · drag to move')}pan=null;cv.style.cursor=''}};
+    if(pan){if(!pan.moved&&!pan.piece){const cb=$('lvPlay');cb.checked=!cb.checked;const ps=document.getElementById('pkScroll');if(ps){ps.classList.toggle('on',cb.checked);ps.textContent=cb.checked?'Scrolling':'Paused'}toast(cb.checked?'Scrolling':'Paused · drag to move')}pan=null;cv.style.cursor=''}};
   cv.onpointercancel=()=>{pan=null;drag=null};
   $('lvSel').addEventListener('input',e=>{const pl=st().placed[L.sel];if(!pl)return;if(e.target.id==='plS'){pl.s=+e.target.value/100;save();draw()}});
   $('lvSel').addEventListener('click',async e=>{const pl=st().placed[L.sel];if(!pl)return;const id=e.target.id,arr=st().placed;
     if(id==='plFlip'){pl.flip=!pl.flip}
-    else if(id==='plDel'){arr.splice(L.sel,1);L.sel=-1;renderSel()}
+    else if(id==='plDel'){delSel();return}
     else if(id==='plFront'){arr.push(arr.splice(L.sel,1)[0]);L.sel=arr.length-1}
     else if(id==='plBack'){arr.unshift(arr.splice(L.sel,1)[0]);L.sel=0}
     else if(id==='sgTextGo'){const t=$('sgText').value.trim();if(!t){toast('Type some text first');return}await setArt({kind:'text',text:t,color:$('sgColor').value,bg:$('sgBg').value})}
@@ -1884,6 +1903,9 @@ window.Draw=(()=>{
   #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
   #sceneCv{touch-action:pan-y;cursor:pointer}
   .scene.px{overflow:auto;max-height:78vh;overscroll-behavior:contain}.scene.px canvas{max-width:none}
+  .lvask{position:absolute;z-index:7;max-width:260px;background:rgba(14,14,18,.95);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#eee;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px #0009}
+  .lvask .lvaskb{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.lvask button{font:600 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#222228;color:#eee;cursor:pointer;min-height:0}
+  .lvask button:hover{background:#2c2c33}.lvask button#lvAskYes{border-color:var(--accent);color:var(--accent)}.lvask button.del{color:#ff6b6b;border-color:#5a2a2e}.lvask button:focus-visible{outline:2px solid var(--accent)}
   .stagewrap{position:relative}.zoomctl{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;align-items:center;gap:2px;background:rgba(10,10,14,.82);border:1px solid var(--line);border-radius:10px;padding:3px;font:600 12px/1 system-ui,sans-serif;color:#eee}
   .zoomctl button{width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:inherit;font:600 18px/1 system-ui,sans-serif;cursor:pointer;padding:0;min-height:0}.zoomctl button:hover{background:#26262b}.zoomctl button:focus-visible{outline:2px solid var(--accent)}
   .zoomctl span{min-width:30px;text-align:center}

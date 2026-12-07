@@ -2236,7 +2236,7 @@
     "kind": "prop"
    },
    {
-    "name": "Prop 3",
+    "name": "Ramp",
     "src": "levels/vegas-bonus/night/prop-level1-prop-3-1.png",
     "w": 69,
     "h": 52,
@@ -2757,12 +2757,6 @@
     "s": 1
    },
    {
-    "p": "Prop 3",
-    "x": 3900,
-    "y": 264,
-    "s": 1
-   },
-   {
     "p": "Coin",
     "x": 3840,
     "y": 272,
@@ -3184,6 +3178,9 @@
     "bottom": "#f2c14e",
     "deck": "#22262c"
    }
-  }
+  },
+  "drop": [
+   "Prop 3"
+  ]
  }
 ]
