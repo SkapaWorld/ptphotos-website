@@ -574,6 +574,7 @@ const DEFAULT_OUTFITS = {
     {name:'Green Machine', swaps:{'#ef4650':'#3fbf5a','#d02230':'#24863a','#f25b4f':'#5fd474'}},
     {name:'Blackout', swaps:{'#ef4650':'#3a3a40','#d02230':'#222226','#f25b4f':'#4a4a52','#294484':'#1b1b1f','#215989':'#26262b'}},
     {name:'Purple Flame', swaps:{'#dc4b19':'#7a4cff','#eb8928':'#b89cff'}},
+    {name:'OG Saint hoodie', swaps:{'@print':'#fff0ee'}},   // his red, with the small white hand marks scattered over it
   ],
   Zia: [{name:'Original', swaps:{}}]
 };
@@ -607,6 +608,7 @@ function ensureChar(c){
   if(!S.outfits[c]) S.outfits[c]=JSON.parse(JSON.stringify(DEFAULT_OUTFITS[c]||[{name:'Original',swaps:{}}]));
   if(!S.groups[c]||(!S.groups[c].length&&DEFAULT_GROUPS[c])) S.groups[c]=JSON.parse(JSON.stringify(DEFAULT_GROUPS[c]||[]));
   if(S.active[c]==null) S.active[c]=0;
+  for(const d of DEFAULT_OUTFITS[c]||[])if(d.swaps&&d.swaps['@print']&&!S.outfits[c].some(o=>o.name===d.name))S.outfits[c].push(JSON.parse(JSON.stringify(d)));   // new printed looks reach saved wardrobes too
   const R=RIDERS[c];
   if(R){ // a prop with a character riding in it: the rider gets real clothing parts and a few ready looks
     if(!S.groups[c].some(g=>g.rider))S.groups[c]=[...JSON.parse(JSON.stringify(R.parts)),...S.groups[c].filter(g=>!g.auto)];
@@ -767,7 +769,8 @@ function recolor(sh,swaps,board,fx){
   const src=sh.data.data,out=new ImageData(new Uint8ClampedArray(src),sh.w,sh.h),d=out.data,mk=sh.mask,bm=sh.bm;
   const m=buildMap(sh,swaps),F=fxOn(fx)?Object.assign({},FX0,fx):null,fc=new Map();
   const useB=mk&&board&&(board.bottom||board.deck);
-  if(!m.size&&!useB&&!F)return out;
+  const PR=swaps&&swaps['@print'];
+  if(!m.size&&!useB&&!F&&!PR)return out;
   const st=m.get('#215989'),al=st?(sh.al===undefined?(sh.al=shortsAlias(sh)):sh.al):null;
   for(let i=0,j=0;i<d.length;i+=4,j++){if(!d[i+3])continue;
     if(mk){
@@ -776,8 +779,20 @@ function recolor(sh,swaps,board,fx){
     if(al&&al[j]){const dl=(Math.max(d[i],d[i+1],d[i+2])+Math.min(d[i],d[i+1],d[i+2]))/2-85;d[i]=st[0]+dl;d[i+1]=st[1]+dl;d[i+2]=st[2]+dl}
     else{const c=m.get(hex(d[i],d[i+1],d[i+2]));if(c){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}}
     if(F){const k=d[i]<<16|d[i+1]<<8|d[i+2];let t=fc.get(k);if(!t){t=fxColor(d[i],d[i+1],d[i+2],F);fc.set(k,t)}d[i]=t[0];d[i+1]=t[1];d[i+2]=t[2]}}
+  if(PR)shirtPrint(sh,src,d,rgb(PR));
   return out;
 }
+/* a printed top: small white marks (a dot for the halo over a little peak) scattered over the red of the shirt.
+   The marks are laid out from the corner of the shirt in each frame, so they travel with him instead of sliding over him */
+const SHIRT=[[239,70,80],[208,34,48],[242,91,79]];
+function shirtPrint(sh,src,d,col){const n=Math.max(1,sh.frames||Math.round(sh.w/sh.h)||1),fw=Math.floor(sh.w/n),W=sh.w,H=sh.h,mk=sh.mask,bm=sh.bm;
+  const isS=j=>{const i=j*4;if(!src[i+3]||(bm&&bm[j])||(mk&&mk[j]))return false;const r=src[i],g=src[i+1],b=src[i+2];for(const c of SHIRT)if(Math.abs(r-c[0])+Math.abs(g-c[1])+Math.abs(b-c[2])<70)return true;return false};
+  const M=['..#..','.....','..#..','.#.#.','#...#'];
+  for(let f=0;f<n;f++){let x0=1e9,y0=1e9;for(let y=0;y<H;y++)for(let x=f*fw;x<(f+1)*fw;x++)if(isS(y*W+x)){if(x<x0)x0=x;if(y<y0)y0=y}
+    if(x0>1e8)continue;
+    for(let y=y0;y<H;y++)for(let x=f*fw;x<(f+1)*fw;x++){const j=y*W+x;if(!isS(j))continue;
+      const ly=y-y0+1,row=Math.floor(ly/7),lx=x-x0+1+(row%2?4:0),cx=lx%8,cy=ly%7;
+      if(cx<5&&cy<5&&M[cy][cx]==='#'){const i=j*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2]}}}}
 /* auto color parts: anything without hand-made parts (props, effects, druid, linked sprites) gets parts by color family */
 const HUES=[[15,'Red'],[45,'Orange'],[70,'Yellow'],[165,'Green'],[195,'Teal'],[255,'Blue'],[290,'Purple'],[345,'Pink'],[361,'Red']];
 const AUTOED=new Set();
