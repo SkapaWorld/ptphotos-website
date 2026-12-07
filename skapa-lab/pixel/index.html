@@ -1171,6 +1171,10 @@ const Levels=(()=>{
   function paintWall(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(paintWall);return}
     const pl=st().placed.find(q=>q.p==='SKAPA wall');if(!pl)return;pl.art=null;pl.baked=null;pl.blank=true;
     $('lvPlay').checked=false;L.cam=(pl.x+100)-$('sceneCv').width/2;L.cut={t0:performance.now(),stage:'paint',cam:L.cam,pl};L.sel=-1;renderSel();cutHud('skip');draw()}
+  /* the can's mist in the sprite is bright green: tint it to the graffiti's own olive tones so what leaves the can matches what lands on the wall */
+  const SPC={};function sprayTinted(path){const src=actorImg(path),sh=sheetByPath(path);if(!src)return null;const key=path+'|'+src.width;if(SPC[key])return SPC[key];
+    const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);const id=x.getImageData(0,0,c.width,c.height),d=id.data;
+    for(let i=0;i<d.length;i+=4){if(d[i+3]&&d[i+1]>180&&d[i]<60&&d[i+2]<60){const alt=((i>>2)*7)%3===0;d[i]=alt?143:157;d[i+1]=alt?144:163;d[i+2]=alt?101:78}}x.putImageData(id,0,0);return SPC[key]={c,n:sh.frames||8,fw:sh.w/(sh.frames||8),h:sh.h}}
   function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);L.cam=C.cam;const t=(performance.now()-C.t0)/1000,wx=Math.round(pl.x-L.cam*(street().speed||1)),fy=219;
     const segs=[[45,[0,1,2]],[100,[3,4,5]],[155,[6,7]]],walk0=2.2,step=.7,clip=.8;
     /* timeline: walk in, then for each spot: (walk there) spray its clips */
@@ -1179,7 +1183,7 @@ const Levels=(()=>{
     else{tt-=walk0;let px=wx+45,done=0,tot=8;
       for(let si=0;si<segs.length&&shown==null;si++){const [ox,cl]=segs[si],tx=wx+ox;
         if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false));shown=1;break}tt-=step}
-        px=tx;const len=cl.length*clip;if(tt<len){const ci=cl[Math.floor(tt/clip)],f=Math.floor((tt%clip)*10);Z.push(()=>cutPut(c,SPR[ci],8,f,tx,fy,false));reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
+        px=tx;const len=cl.length*clip;if(tt<len){const ci=cl[Math.floor(tt/clip)],f=Math.floor((tt%clip)*10);Z.push(()=>(()=>{const sp=sprayTinted(SPR[ci]);if(sp)c.drawImage(sp.c,f*sp.fw,0,sp.fw,sp.h,Math.round(tx-sp.fw/2),Math.round(fy-sp.h),sp.fw,sp.h)})());reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
       if(shown==null){reveal=1;const out=tt;if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
         else if(!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();L.cut=null;cutHud(false);draw()})}}}
     /* the graffiti so far: solid behind him, and a dusty edge where the can is working, its pixels flickering on and off like spray mist */
@@ -1189,8 +1193,13 @@ const Levels=(()=>{
         const id=tx.getImageData(0,0,bw,og.height),d=id.data,fr=Math.floor(performance.now()/70);
         for(let y=0;y<og.height;y++)for(let x=0;x<bw;x++){const k=(y*bw+x)*4;if(!d[k+3])continue;const dens=1-x/(band+8),h=((x*73856093)^(y*19349663)^(fr*83492791))>>>0;if((h%1000)/1000>dens*dens*1.15)d[k+3]=0}
         tx.putImageData(id,0,0);c.drawImage(T,wx+solid,pl.y)}
-        /* mist drifting off the nozzle */
-        const fr2=Math.floor(performance.now()/60);c.save();for(let i=0;i<26;i++){const h=((i*2654435761)^(fr2*40503))>>>0,mx=wx+rx-4+(h%14),my=pl.y+f[1]+((h>>5)%f[3]);c.fillStyle=(h>>11)%3?'rgba(170,180,80,.55)':'rgba(240,240,230,.5)';c.fillRect(mx,my,1,1)}c.restore()}}
+        /* mist off the can in the paint's own colors: each speck takes the tone of the graffiti pixel it lands on */
+        if(!og._d){const k=document.createElement('canvas');k.width=og.width;k.height=og.height;const kx=k.getContext('2d');kx.drawImage(og,0,0);og._d=kx.getImageData(0,0,og.width,og.height).data}
+        const D=og._d,fr2=Math.floor(performance.now()/55),wall=[179,178,180];c.save();
+        for(let i=0;i<46;i++){const h=((i*2654435761)^(fr2*40503))>>>0,lx=rx-10+(h%22),ly=f[1]+((h>>5)%f[3]);if(lx<0||lx>=og.width)continue;const j=(ly*og.width+lx)*4;
+          let r=D[j],g=D[j+1],b2=D[j+2];if(!D[j+3]||Math.abs(r-wall[0])+Math.abs(g-wall[1])+Math.abs(b2-wall[2])<30){if((h>>9)%3)continue;r=157;g=163;b2=78}
+          c.fillStyle=`rgba(${r},${g},${b2},${.55+((h>>13)%40)/100})`;c.fillRect(wx+lx+((h>>17)%5)-1,pl.y+ly,1,1)}
+        c.restore()}}
     for(const z of Z)z()}
   function subwayRide(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(subwayRide);return}
     $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
