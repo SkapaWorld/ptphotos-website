@@ -371,7 +371,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
+          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1070,7 +1070,7 @@ const Levels=(()=>{
   function renderList(){$('lvList').innerHTML=L.list.map(l=>`<button class="lvbtn ${L.cur&&L.cur.id===l.id?'on':''}" data-l="${l.id}">${esc(l.name)}</button>`).join('')}
   async function pick(id){
     L.cur=L.list.find(l=>l.id===id);L.sel=-1;L.cam=0;
-    const cv=$('sceneCv');cv.width=L.cur.w;cv.height=L.cur.h;
+    const cv=$('sceneCv');cv.width=L.cur.w;cv.height=L.cur.h;if(+$('lvPx').value)setPx($('lvPx').value);
     await Promise.all([...L.cur.layers.flatMap(x=>x.src),...L.cur.pieces.map(p=>p.src)].map(s=>img(s).catch(()=>null)));
     for(const p of st().placed)if(p.art)await bakeArt(p);
     L.grade=st().grade||'Day';renderList();renderLayers();renderPieces();renderSel();markGrade();draw();
@@ -1279,6 +1279,10 @@ const Levels=(()=>{
   $('lvIntro').onclick=()=>intro();
   $('lvRun').onclick=()=>startRun();
   /* key spots: jump straight to a place in the level, optionally as a tight close-up scene */
+  /* true pixels: show the scene at a whole-number scale so nothing is squeezed or smeared */
+  function setPx(z){const box=$('sceneBox'),cv=$('sceneCv');z=+z||0;box.classList.toggle('px',!!z);cv.style.width=z?cv.width*z+'px':'';cv.style.height=z?cv.height*z+'px':'';try{localStorage.setItem('skapaLvPx',z)}catch(e){}}
+  $('lvPx').addEventListener('change',e=>setPx(e.target.value));
+  try{const z=localStorage.getItem('skapaLvPx');if(z&&+z){$('lvPx').value=z;setTimeout(()=>setPx(z),0)}}catch(e){}
   function setZoom(z,fy){const cv=$('sceneCv');if(!z||z<=1){cv.style.transform='';cv.style.transformOrigin='';L.zoom=0}else{cv.style.transformOrigin='50% '+(fy*100)+'%';cv.style.transform='scale('+z+')';L.zoom=z}
     document.querySelectorAll('#lvSpots [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===L.spot))}
   function goSpot(i){const sp=(L.cur.spots||[])[i];if(!sp)return;L.spot=i;const W=$('sceneCv').width,H=$('sceneCv').height;L.cam=(sp.x-W/2)/(street().speed||1);$('lvPlay').checked=false;const ps=document.getElementById('pkScroll');if(ps){ps.classList.remove('on');ps.textContent='Paused'}setZoom(sp.zoom||1,(sp.y||H/2)/H);draw()}
@@ -1866,6 +1870,7 @@ window.Draw=(()=>{
   @media(min-width:701px){nav.tabs button .n{display:none}header{gap:12px}#fsBtn span{display:none}}
   #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
   #sceneCv{touch-action:pan-y;cursor:pointer}
+  .scene.px{overflow:auto}.scene.px canvas{max-width:none}
   .pc .pcf{display:block;height:44px;max-width:88%;background-repeat:no-repeat;background-position:0 0;image-rendering:pixelated}
   .ledbox{display:inline-flex;align-items:center;gap:6px;margin-right:8px;font-size:12px}.ledbox input[type=text]{width:210px;font:12px var(--mono);text-transform:uppercase}.ledbox input[type=color]{width:28px;height:24px;padding:0;border:0;background:none}
   .spots{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.spots .lbl{font:11px var(--mono);color:var(--dim);margin-right:2px}.spots button.on{border-color:var(--accent);color:var(--accent)}
