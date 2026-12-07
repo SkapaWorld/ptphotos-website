@@ -833,7 +833,8 @@
      4
     ],
     "loop": false,
-    "auto": true
+    "auto": true,
+    "once": true
    },
    {
     "name": "Security camera",
