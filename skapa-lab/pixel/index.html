@@ -1092,11 +1092,13 @@ const Levels=(()=>{
     if(g.o){c.filter='none';c.globalCompositeOperation=g.m;c.fillStyle=g.o;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
     c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none');
     const sp=street().speed;worldW=worldW||W;
-    st().placed.forEach((pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i);if(!im)return;
+    const one=(pl,i)=>{const pc=piece(pl);if(!pc)return;const im=pl.baked||(L.imgs[pc.src]&&L.imgs[pc.src].__i);if(!im)return;
       const nf=pc.frames||1,fw=im.width/nf,fi=nf>1&&!pl.baked?pieceFrame(pc,t):0,sc=pl.s||1,w=fw*sc,h=im.height*sc,ww=Math.max(worldW,W+w),psp=pc.speed!=null?pc.speed:sp,run=pc.drive&&$('lvPlay').checked&&!(drag&&drag.i===i)?(pl._run=(pl._run||0)+pc.drive*Math.min(100,Math.max(0,t&&pl._t?t-pl._t:0))/1000):(pl._run||0);if(t)pl._t=t;let x=((pl.x+run-L.cam*psp)%ww+ww)%ww;if(x>W)x-=ww;
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
       pl._sx=x;pl._w=w;pl._h=h;
-      if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}});
+      if(i===L.sel){c.filter='none';c.strokeStyle='#ffb02e';c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x-2,pl.y-2,w+4,h+4);c.setLineDash([]);c.filter=g.lit?'brightness(1.05) saturate(1.2)':(g.f||'none')}};
+    (L.cur.placed||[]).forEach(pl=>{const pc=piece(pl);if(pc&&pc.auto)one(pl,-2)});
+    st().placed.forEach((pl,i)=>{const pc=piece(pl);if(pc&&pc.auto)return;one(pl,i)});
     c.restore();
   }
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
@@ -1104,7 +1106,7 @@ const Levels=(()=>{
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
   function intro(){L.t0=performance.now();const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
-    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!L.hold)L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold)L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
+    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold)L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold)L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
   const _img=img;
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
@@ -1172,13 +1174,15 @@ const Levels=(()=>{
   $('lvDir').onclick=()=>{L.dir=(L.dir||1)*-1;$('lvDir').textContent=L.dir<0?'◂ Scroll':'Scroll ▸'};
   addEventListener('keydown',e=>{if(!L.open||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){L.hold=e.key==='ArrowLeft'?-1:1;e.preventDefault()}});
   addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')L.hold=0});
-  let drag=null;const cv=$('sceneCv');
+  let drag=null,pan=null;const cv=$('sceneCv');
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
-  cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
-    L.sel=hit;renderSel();if(hit>=0){drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}draw()};
-  cv.onpointermove=e=>{const[x,y]=pt(e);if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
+  cv.onpointerdown=e=>{const[x,y]=pt(e),pl=st().placed;let hit=-1;for(let i=pl.length-1;i>=0;i--){const p=pl[i];if((piece(p)||{}).auto)continue;if(p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h){hit=i;break}}
+    L.sel=hit;renderSel();if(hit>=0){drag={i:hit,dx:x-pl[hit]._sx,dy:y-pl[hit].y,moved:false};cv.setPointerCapture(e.pointerId)}else{pan={x0:x,cam0:L.cam,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}draw()};
+  cv.onpointermove=e=>{const[x,y]=pt(e);if(pan){if(Math.abs(x-pan.x0)>3)pan.moved=true;if(pan.moved){L.cam=pan.cam0-(x-pan.x0)/(street().speed||1);cv.style.cursor='grabbing';draw()}return}if(!drag){const pl=st().placed;cv.style.cursor=pl.some(p=>p._sx!==undefined&&x>=p._sx&&x<=p._sx+p._w&&y>=p.y&&y<=p.y+p._h)?'grab':'default';return}
     const p=st().placed[drag.i];p.x+=(x-drag.dx)-p._sx;p.y=Math.round(y-drag.dy);drag.moved=true;draw()};
-  cv.onpointerup=()=>{if(drag&&drag.moved)save();drag=null};
+  cv.onpointerup=()=>{if(drag&&drag.moved)save();drag=null;
+    if(pan){if(!pan.moved){const cb=$('lvPlay');cb.checked=!cb.checked;const ps=document.getElementById('pkScroll');if(ps){ps.classList.toggle('on',cb.checked);ps.textContent=cb.checked?'Scrolling':'Paused'}toast(cb.checked?'Scrolling':'Paused · drag to move')}pan=null;cv.style.cursor=''}};
+  cv.onpointercancel=()=>{pan=null;drag=null};
   $('lvSel').addEventListener('input',e=>{const pl=st().placed[L.sel];if(!pl)return;if(e.target.id==='plS'){pl.s=+e.target.value/100;save();draw()}});
   $('lvSel').addEventListener('click',async e=>{const pl=st().placed[L.sel];if(!pl)return;const id=e.target.id,arr=st().placed;
     if(id==='plFlip'){pl.flip=!pl.flip}
@@ -1735,6 +1739,7 @@ window.Draw=(()=>{
   /* desktop: one header row; tab numbers dropped since the tabs are not steps */
   @media(min-width:701px){nav.tabs button .n{display:none}header{gap:12px}#fsBtn span{display:none}}
   #pocket .pknav{margin-top:8px;justify-content:space-between}#pocket .pknav button{flex:0 0 64px;font-size:20px;touch-action:none;user-select:none}
+  #sceneCv{touch-action:pan-y;cursor:pointer}
   .lvnav{display:inline-flex;gap:4px;margin-right:8px}.lvnav button{min-width:34px;touch-action:none;user-select:none}
 </style>
 <div id="pocket">
