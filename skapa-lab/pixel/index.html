@@ -451,6 +451,7 @@
         <div class="viewrow" style="flex-wrap:wrap"><span class="tag">Animation</span><input type="text" id="anName" placeholder="name it, e.g. Push ollie land" style="max-width:240px"><button class="small" id="anSave">Save</button><select id="anSaved" style="width:auto;max-width:210px"></select><button class="small" id="anNew">New</button><button class="small" id="anDel">Delete</button><button class="small primary" id="dwFromChain" title="Open these frames in the pixel editor and change them by hand">✎ Draw on these frames</button></div>
         <div class="box"><div class="lbl"><span>Preview</span><span id="anInfo"></span></div><div class="checker" id="anStage" style="min-height:300px"><canvas id="anCv"></canvas></div></div>
         <div class="controls"><button class="small" id="anPlay">❚❚ Pause</button><label>FPS <input type="range" id="anFps" min="1" max="24" value="10"></label><span id="anFpsV">10</span><label>Frame <input type="range" id="anScrub" min="0" max="0" value="0" style="width:200px"></label><label>Zoom <input type="range" id="anZoom" min="1" max="10" value="5"></label></div>
+        <div class="controls" id="anBgRow"><label title="Play the animation in front of a level">Background <select id="anBg" style="width:auto"><option value="">None</option></select></label><span id="anBgOpts" hidden><label title="Where in the level">Spot <input type="range" id="anBgX" min="0" max="1000" value="0" style="width:180px"></label><label title="Where his feet touch the ground">Ground <input type="range" id="anBgY" min="0" max="400" value="300" style="width:120px"></label><label><input type="checkbox" id="anBgGif" checked> In the GIF</label></span></div>
         <h3 style="margin-top:18px">Chain <span class="muted" style="text-transform:none;letter-spacing:0;font-size:11px">· clips play left to right · tap one to edit it</span></h3>
         <div class="anline" id="anLine"></div>
         <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="tag">Quick starts</span><span class="chips" id="anPresets" style="margin:0"></span></div>
@@ -1634,11 +1635,29 @@ window.Anim=(()=>{
       W=Math.max(W,fw);H=Math.max(H,sh.h)});
     A.frames=out;A.W=W;A.H=H;$('anScrub').max=Math.max(0,out.length-1);if(A.frame>=out.length)A.frame=0;
     $('anInfo').textContent=out.length?`${out.length} frames · ${W}×${H}px · ${(out.length/+$('anFps').value).toFixed(1)}s`:''}
-  function drawFrame(x,F,ox){const px=ox+Math.round((A.W-F.fw)/2)+F.dx,py=A.H-F.fh+F.dy; // every clip stands on the same ground line, centred
+  function drawFrame(x,F,ox,oy){const px=ox+Math.round((A.W-F.fw)/2)+F.dx,py=(oy||0)+A.H-F.fh+F.dy; // every clip stands on the same ground line, centred
     if(F.mir){x.save();x.translate(px+F.fw,py);x.scale(-1,1);x.drawImage(F.src,F.sx,0,F.fw,F.fh,0,0,F.fw,F.fh);x.restore()}else x.drawImage(F.src,F.sx,0,F.fw,F.fh,px,py,F.fw,F.fh)}
+  /* background: any level behind the animation (its layers and fixed pieces), so a clip can be judged in place, e.g. Zeke spray painting at the train tracks */
+  const BG={list:null,id:'',x:0,y:300,gif:true,im:{}};
+  const bgImg=src=>BG.im[src]||(BG.im[src]=Object.assign(new Image(),{src}));
+  async function bgLoad(){if(BG.list)return;try{const d=await (await fetch('levels/levels.json',{cache:'no-cache'})).json();BG.list=d.levels||d}catch(e){BG.list=[]}
+    $('anBg').innerHTML='<option value="">None</option>'+BG.list.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');$('anBg').value=BG.id}
+  const bgLv=()=>BG.id&&BG.list&&BG.list.find(l=>l.id===BG.id);
+  function bgSize(){const l=bgLv();if(!l)return null;const BW=Math.max(A.W+160,288),BH=Math.min(l.h,A.H+110),top=Math.max(0,Math.min(l.h-BH,BG.y-A.H-70));return{l,BW,BH,top}}
+  function bgDraw(x,b,t){const{l,BW,BH,top}=b;x.fillStyle=l.bg||'#000';x.fillRect(0,0,BW,BH);const cam=BG.x;
+    for(const ly of l.layers){const fr=ly.fps?[ly.src[Math.floor(t/1000*ly.fps)%ly.src.length]]:ly.src,ims=fr.map(bgImg).filter(i=>i.complete&&i.naturalWidth);if(!ims.length)continue;
+      const sw=ims.reduce((a,i)=>a+i.width,0),off=((cam*ly.speed)%sw+sw)%sw;let px=-off;
+      while(px<BW){for(const i of ims){const y=(ly.anchor==='top'?ly.y:ly.y-i.height)-top;if(px+i.width>0&&px<BW)x.drawImage(i,Math.round(px),y);px+=i.width}}}
+    for(const pl of l.placed||[]){const pc=(l.pieces||[]).find(q=>q.name===pl.p);if(!pc||pc.led||pc.drive)continue;const i=bgImg(pc.src);if(!i.complete||!i.naturalWidth)continue;const nf=pc.frames||1,fw=i.width/nf,sc=pl.s||1,sw=l.w*0+((l.layers.find(q=>q.speed===1)||{}).__sw||0);
+      const px=Math.round(pl.x-cam*(pc.speed!=null?pc.speed:1));if(px+fw*sc<0||px>BW)continue;x.drawImage(i,0,0,fw,i.height,px,pl.y-top,fw*sc,i.height*sc)}}
+  function bgSync(){const l=bgLv();$('anBgOpts').hidden=!l;if(!l)return;const st=l.layers.find(q=>q.speed===1)||l.layers[l.layers.length-1];
+    Promise.all(l.layers.flatMap(q=>q.src).concat((l.pieces||[]).map(q=>q.src)).map(s=>{const i=bgImg(s);return i.complete?0:new Promise(r=>{i.onload=i.onerror=r})})).then(()=>{
+      const sw=st.src.reduce((a,s)=>a+(bgImg(s).width||0),0);$('anBgX').max=Math.max(0,sw-200);$('anBgY').max=l.h;paint()})}
+  function frameTo(x,F,scale,t){const b=BG.id&&(scale===1||BG.gif)?bgSize():null;x.save();x.scale(scale,scale);if(b){bgDraw(x,b,t||0);drawFrame(x,F,Math.round((b.BW-A.W)/2),BG.y-b.top-A.H)}else drawFrame(x,F,0);x.restore()}
   function paint(){const cv=$('anCv'),z=+$('anZoom').value;if(!A.frames.length){cv.width=cv.height=1;cv.style.width=cv.style.height='1px';return}
-    if(cv.width!==A.W||cv.height!==A.H){cv.width=A.W;cv.height=A.H}cv.style.width=A.W*z+'px';cv.style.height=A.H*z+'px';cv.style.maxWidth='100%';
-    const x=cv.getContext('2d');x.clearRect(0,0,A.W,A.H);const F=A.frames[A.frame];if(!F)return;drawFrame(x,F,0);$('anScrub').value=A.frame;
+    const b=BG.id?bgSize():null,W=b?b.BW:A.W,H=b?b.BH:A.H;
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cv.style.width=W*z+'px';cv.style.height=H*z+'px';cv.style.maxWidth='100%';
+    const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,W,H);const F=A.frames[A.frame];if(!F)return;frameTo(x,F,1,performance.now());$('anScrub').value=A.frame;
     document.querySelectorAll('#anLine .clip').forEach(e=>e.classList.toggle('live',+e.dataset.i===F.ci))}
   function loop(t){if(!A.open)return;requestAnimationFrame(loop);if(A.playing&&A.frames.length&&t-A.last>1000/+$('anFps').value){A.last=t;A.frame=(A.frame+1)%A.frames.length;paint()}}
   const firstThumb=(sh,c)=>{const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f),k=document.createElement('canvas');k.width=fw;k.height=sh.h;const x=k.getContext('2d');
@@ -1664,17 +1683,17 @@ window.Anim=(()=>{
     $('anChars').innerHTML=chars.map(c=>`<span class="chip ${c===A.char?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('');
     const q=$('anSearch').value.toLowerCase(),list=S.sheets.filter(s=>s.char===A.char&&(s.name+' '+s.folder).toLowerCase().includes(q)).slice(0,240);
     $('anPick').innerHTML=list.map(s=>`<div class="tile" data-p="${s.id}" title="${esc(s.name)} · ${s.frames} frames"><div class="th"><img src="${thumb(s)}" alt="" loading="lazy"></div><div class="nm">${esc(short(s.name))}</div><div class="fr">${s.frames}f</div></div>`).join('')||'<div class="muted">Nothing matches.</div>'}
-  const PRE=[['Push → Ollie → Skate',[/^Skate Push no shadow$/,/^Ollie no shadow$/,/^Skating no shadow$/]],['Skate → HeelFlip → Skate',[/^Skating no shadow$/,/^HeelFlip no shadow$/,/^Skating no shadow$/]],['Push → Ollie → Fall',[/^Skate Push no shadow$/,/^Ollie no shadow$/,/^Skate Fall no shadow$/]]];
+  const PRE=[['Push → Ollie → Skate',[/^Skate Push no shadow$/,/^Ollie no shadow$/,/^Skating no shadow$/]],['Skate → HeelFlip → Skate',[/^Skating no shadow$/,/^HeelFlip no shadow$/,/^Skating no shadow$/]],['Push → Ollie → Fall',[/^Skate Push no shadow$/,/^Ollie no shadow$/,/^Skate Fall no shadow$/]],['Spray paint at the train tracks',[/^Spray 01$/,/^Spray 02$/,/^Spray 03$/,/^Spray 04$/,/^Spray 05$/,/^Spray 06$/,/^Spray 07$/,/^Spray 08$/],'train-tracks',{mir:true}]];
   function renderPresets(){$('anPresets').innerHTML=PRE.map(([n,ps],i)=>ps.every(r=>S.sheets.some(s=>r.test(s.name)))?`<span class="chip" data-pre="${i}">${n}</span>`:'').join('')||'<span class="muted">(load the Zeke sprites to get quick starts)</span>'}
   function add(sh){A.clips.push(newClip(sh));A.sel=A.clips.length-1;refresh()}
   /* ---- export ---- */
   function sheetCanvas(){const n=A.frames.length,cols=Math.max(1,Math.min(n,Math.floor(16000/A.W))),rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=cols*A.W;c.height=rows*A.H;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
     A.frames.forEach((F,i)=>{x.save();x.beginPath();x.rect((i%cols)*A.W,Math.floor(i/cols)*A.H,A.W,A.H);x.clip();x.translate(0,Math.floor(i/cols)*A.H);drawFrame(x,F,(i%cols)*A.W);x.restore()});return{c,cols,rows}}
   const fname=()=>($('anName').value.trim()||'skapa-animation').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');
-  function gif(scale){const w=A.W*scale,h=A.H*scale,k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;
-    const raws=A.frames.map(F=>{x.clearRect(0,0,w,h);x.save();x.scale(scale,scale);drawFrame(x,F,0);x.restore();return x.getImageData(0,0,w,h).data});
+  function gif(scale){const b=BG.id&&BG.gif?bgSize():null,w=(b?b.BW:A.W)*scale,h=(b?b.BH:A.H)*scale,k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;
+    const fps=+$('anFps').value,raws=A.frames.map((F,i)=>{x.clearRect(0,0,w,h);frameTo(x,F,scale,i*1000/fps);return x.getImageData(0,0,w,h).data});
     // palette: exact colors when they fit, otherwise fewer bits per channel
-    let mask=0xFFFFFF,map;for(const m of [0xFFFFFF,0xF8F8F8,0xF0F0F0,0xE0E0C0]){mask=m;map=new Map();let ok=true;
+    let mask=0xFFFFFF,map;for(const m of [0xFFFFFF,0xF8F8F8,0xF0F0F0,0xE0E0C0,0xC0C0C0]){mask=m;map=new Map();let ok=true;
       for(const d of raws){for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const key=(d[i]<<16|d[i+1]<<8|d[i+2])&m;if(!map.has(key)){if(map.size>=255){ok=false;break}map.set(key,map.size+1)}}if(!ok)break}if(ok)break}
     const pal=new Uint8Array(768);map.forEach((ix,key)=>{pal[ix*3]=key>>16&255;pal[ix*3+1]=key>>8&255;pal[ix*3+2]=key&255});
     const out=[],u16=v=>out.push(v&255,v>>8&255),str=t=>{for(const ch of t)out.push(ch.charCodeAt(0))};
@@ -1697,7 +1716,7 @@ window.Anim=(()=>{
   $('anClip').addEventListener('click',e=>{const a=e.target.dataset.act,i=A.sel;if(!a||i<0)return;
     if(a==='del'){A.clips.splice(i,1);A.sel=Math.min(i,A.clips.length-1)}else if(a==='dup'){A.clips.splice(i+1,0,{...A.clips[i]});A.sel=i+1}
     else if(a==='left'&&i>0){[A.clips[i-1],A.clips[i]]=[A.clips[i],A.clips[i-1]];A.sel=i-1}else if(a==='right'&&i<A.clips.length-1){[A.clips[i+1],A.clips[i]]=[A.clips[i],A.clips[i+1]];A.sel=i+1}refresh()});
-  $('anPresets').onclick=e=>{const p=e.target.closest('[data-pre]');if(!p)return;const [n,ps]=PRE[+p.dataset.pre];A.clips=ps.map(r=>newClip(S.sheets.find(s=>r.test(s.name))));A.sel=0;A.frame=0;$('anName').value=n.replace(/ → /g,' ');refresh()};
+  $('anPresets').onclick=e=>{const p=e.target.closest('[data-pre]');if(!p)return;const [n,ps,bg,co]=PRE[+p.dataset.pre];A.clips=ps.map(r=>Object.assign(newClip(S.sheets.find(s=>r.test(s.name))),co||{}));A.sel=0;A.frame=0;$('anName').value=n.replace(/ → /g,' ');if(bg){bgLoad().then(()=>{$('anBg').value=bg;$('anBg').onchange({target:$('anBg')})})}refresh()};
   $('anPlay').onclick=()=>{A.playing=!A.playing;$('anPlay').textContent=A.playing?'❚❚ Pause':'▶ Play'};
   $('anFps').oninput=e=>{$('anFpsV').textContent=e.target.value;flatten()};
   $('anScrub').oninput=e=>{A.frame=+e.target.value;A.playing=false;$('anPlay').textContent='▶ Play';paint()};
@@ -1709,13 +1728,15 @@ window.Anim=(()=>{
   $('anNew').onclick=()=>{A.clips=[];A.sel=-1;A.frame=0;$('anName').value='';refresh()};
   $('anDel').onclick=()=>{const name=$('anName').value.trim(),i=A.saved.findIndex(a=>a.name===name);if(i<0){toast('That name is not a saved animation');return}A.saved.splice(i,1);store();renderSaved();toast(`Deleted "${name}"`)};
   $('anSheet').onclick=()=>{if(!A.frames.length){toast('Add a clip first');return}const {c,cols,rows}=sheetCanvas();c.toBlob(b=>download(b,`${fname()}_${A.frames.length}f_${A.W}x${A.H}${rows>1?`_${cols}cols`:''}.png`),'image/png')};
+  $('anBg').onchange=e=>{BG.id=e.target.value;const l=bgLv();if(l){const g=l.animGround||(l.intro&&l.intro.actor&&l.intro.actor.y)||(l.slotLand&&l.slotLand.ground)||l.h-50;BG.y=Math.min(l.h,g);$('anBgY').value=BG.y;BG.x=l.animSpot!=null?l.animSpot:((l.intro&&l.intro.cam)||0);$('anBgX').value=BG.x}bgSync();paint()};
+  $('anBgX').oninput=e=>{BG.x=+e.target.value;paint()};$('anBgY').oninput=e=>{BG.y=+e.target.value;paint()};$('anBgGif').onchange=e=>{BG.gif=e.target.checked};
   $('anGif').onclick=()=>{if(!A.frames.length){toast('Add a clip first');return}download(gif(+$('anGifScale').value),fname()+'.gif')};
   $('anToLab').onclick=async()=>{if(!A.frames.length){toast('Add a clip first');return}const {c,rows}=sheetCanvas();if(rows>1){toast('Too long for one row: shorten it or save the sheet PNG');return}
     const first=sheetOf(A.clips[0]),name=$('anName').value.trim()||'New animation',ch=first?first.char:'Zeke';
     c.toBlob(async b=>{const ok=await addImage(b,`made/${name}-${Date.now()}.png`,{char:ch,name,folder:ch+' · My animations',frames:A.frames.length});if(ok){CANON={};renderChips();renderList();renderPick();toast(`"${name}" is in Characters under ${ch} · My animations`)}},'image/png')};
   $('toChain').onclick=()=>{if(!S.cur)return;add(S.cur);toast(`Added "${S.cur.name}" to the chain (Animate tab)`)};
   function frameCanvases(){flatten();return A.frames.map(F=>{const c=document.createElement('canvas');c.width=A.W;c.height=A.H;drawFrame(c.getContext('2d'),F,0);return c})}
-  return{add,srcOf,frameCanvases,char:()=>{const f=A.clips[0]&&sheetOf(A.clips[0]);return f?f.char:A.char},open(){A.open=true;srcCache.clear();renderPick();renderPresets();refresh();requestAnimationFrame(loop);if(window.Draw)Draw.listSaved()},close(){A.open=false}};
+  return{add,srcOf,frameCanvases,char:()=>{const f=A.clips[0]&&sheetOf(A.clips[0]);return f?f.char:A.char},open(){A.open=true;srcCache.clear();bgLoad();renderPick();renderPresets();refresh();requestAnimationFrame(loop);if(window.Draw)Draw.listSaved()},close(){A.open=false}};
 })();
 
 ;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));const a=document.querySelector('main>aside.right');if(t==='r'&&a)a.scrollTop=0};

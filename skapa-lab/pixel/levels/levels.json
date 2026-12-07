@@ -1825,7 +1825,9 @@
     "y": 130,
     "s": 1
    }
-  ]
+  ],
+  "animGround": 206,
+  "animSpot": 40
  },
  {
   "id": "wall",
