@@ -366,6 +366,21 @@
      2,
      1
     ]
+   },
+   {
+    "name": "Slot machine",
+    "src": "levels/las-vegas/slot-machine.png",
+    "w": 75,
+    "h": 81,
+    "kind": "prop"
+   },
+   {
+    "name": "Slot machine (run)",
+    "src": "levels/las-vegas/slot-machine.png",
+    "w": 75,
+    "h": 81,
+    "kind": "prop",
+    "auto": true
    }
   ],
   "placed": [
@@ -388,9 +403,50 @@
     "p": "Prop 4",
     "x": 200,
     "y": 200
+   },
+   {
+    "p": "Slot machine (run)",
+    "x": 1500,
+    "y": 231,
+    "s": 0.85
+   },
+   {
+    "p": "Slot machine (run)",
+    "x": 1720,
+    "y": 231,
+    "s": 0.85
+   },
+   {
+    "p": "Slot machine (run)",
+    "x": 1940,
+    "y": 231,
+    "s": 0.85
    }
   ],
-  "ref": "levels/las-vegas/reference.png"
+  "ref": "levels/las-vegas/reference.png",
+  "slotRun": {
+   "machines": [
+    1500,
+    1720,
+    1940
+   ],
+   "ground": 300,
+   "mscale": 0.85,
+   "zscale": 0.75,
+   "bonus": "vegas-bonus",
+   "winChance": 0.75
+  },
+  "spots": [
+   {
+    "name": "Slot machines",
+    "x": 1760,
+    "y": 250,
+    "zoom": 1.6
+   }
+  ],
+  "run": {
+   "label": "Play slot bonus"
+  }
  },
  {
   "id": "school",
@@ -2852,6 +2908,10 @@
      }
     ]
    }
+  },
+  "slotLand": {
+   "x": 260,
+   "ground": 302
   }
  }
 ]
