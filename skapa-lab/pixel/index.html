@@ -371,7 +371,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvAlley" hidden title="Zeke walks up the alley toward the Stratosphere">Walk the alley</button><button class="small" id="lvSubway" hidden title="Zeke takes the subway from School to the Train Tracks">Ride the subway</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
+          <label class="ledbox" title="Fit squeezes the scene to the window. 1×, 2× and 3× show every game pixel as a hard square, scrolling sideways if needed">Pixels <select id="lvPx"><option value="0">Fit</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvPaint" hidden title="Zeke paints the SKAPA wall">Paint the wall</button><button class="small" id="lvAlley" hidden title="Zeke walks up the alley toward the Stratosphere">Walk the alley</button><button class="small" id="lvSubway" hidden title="Zeke takes the subway from School to the Train Tracks">Ride the subway</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1166,6 +1166,26 @@ const Levels=(()=>{
     if(sa){const f=p<1?Math.floor(u*10*Math.max(.6,k))%sa.n:0;c.drawImage(sa.c,f*sa.tw,0,sa.tw,sa.th,Math.round(x-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th)}
     if(u>dur+1.2&&!C.done){C.done=true;setTimeout(()=>{if(L.cut===C){L.cut=null;cutHud(false);draw()}},1800)}
     if(u>dur+1.2){c.fillStyle='rgba(0,0,0,'+Math.min(1,(u-dur-1.2)/1.6)+')';c.fillRect(0,0,W,H)}}
+  /* Zeke paints the SKAPA wall: the wall starts blank, he walks up, turns to it and sprays, and the graffiti appears as he goes */
+  const SPR=[1,2,3,4,5,6,7,8].map(i=>CZ+(25+i)+'-spray-0'+i+'.png');
+  function paintWall(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(paintWall);return}
+    const pl=st().placed.find(q=>q.p==='SKAPA wall');if(!pl)return;pl.art=null;pl.baked=null;pl.blank=true;
+    $('lvPlay').checked=false;L.cam=(pl.x+100)-$('sceneCv').width/2;L.cut={t0:performance.now(),stage:'paint',cam:L.cam,pl};L.sel=-1;renderSel();cutHud('skip');draw()}
+  function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);L.cam=C.cam;const t=(performance.now()-C.t0)/1000,wx=Math.round(pl.x-L.cam*(street().speed||1)),fy=219;
+    const segs=[[45,[0,1,2]],[100,[3,4,5]],[155,[6,7]]],walk0=2.2,step=.7,clip=.8;
+    /* timeline: walk in, then for each spot: (walk there) spray its clips */
+    let tt=t,zx=wx-110,shown=null,reveal=0;const Z=[];
+    if(tt<walk0){zx=wx-110+(155)*(tt/walk0);Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false))}
+    else{tt-=walk0;let px=wx+45,done=0,tot=8;
+      for(let si=0;si<segs.length&&shown==null;si++){const [ox,cl]=segs[si],tx=wx+ox;
+        if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false));shown=1;break}tt-=step}
+        px=tx;const len=cl.length*clip;if(tt<len){const ci=cl[Math.floor(tt/clip)],f=Math.floor((tt%clip)*10);Z.push(()=>cutPut(c,SPR[ci],8,f,tx,fy,false));reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
+      if(shown==null){reveal=1;const out=tt;if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
+        else if(!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();L.cut=null;cutHud(false);draw()})}}}
+    /* the graffiti so far, with a soft spray edge */
+    const og=fimg(pc.orig);if(og&&reveal>0){const f=pc.face,rx=f[0]+Math.round(f[2]*Math.min(1,reveal));c.save();c.beginPath();c.rect(wx,pl.y,rx,og.height);
+      for(let y=0;y<og.height;y+=2){const j=(y*7919)%5;c.rect(wx+rx,pl.y+y,j,2)}c.clip();c.drawImage(og,wx,pl.y);c.restore()}
+    for(const z of Z)z()}
   function subwayRide(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(subwayRide);return}
     $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
   function drawCut(c,W,H){const C=L.cut;if(!C)return;const t=(performance.now()-C.t0)/1000;c.save();c.filter='none';c.imageSmoothingEnabled=false;
@@ -1177,6 +1197,7 @@ const Levels=(()=>{
       if(t>8.0&&!C.switching){C.switching=true;pick('train-tracks').then(()=>{if(L.cut!==C)return;C.stage='train';C.t1=performance.now();C.cam=0;C.last=0;L.cam=0;$('lvPlay').checked=false})}
       c.restore();return}
     if(C.stage==='alley'){drawAlley(c,W,H,C);c.restore();return}
+    if(C.stage==='paint'){drawPaint(c,W,H,C);c.restore();return}
     /* train stage */
     const u=(performance.now()-C.t1)/1000,dt=Math.min(.1,u-(C.last||0));C.last=u;
     const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
@@ -1270,7 +1291,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;$('lvSubway').hidden=!(L.cur&&L.cur.id==='school');$('lvAlley').hidden=!(L.cur&&L.cur.alley);if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){try{renderSpots()}catch(e){}try{L.unlock=-1;hideAsk('force')}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;$('lvSubway').hidden=!(L.cur&&L.cur.id==='school');$('lvAlley').hidden=!(L.cur&&L.cur.alley);$('lvPaint').hidden=!(L.cur&&L.cur.id==='school');if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;try{introZoom(it)}catch(e){}if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
@@ -1370,6 +1391,7 @@ const Levels=(()=>{
   $('lvIntro').onclick=()=>intro();
   $('lvSubway').onclick=()=>subwayRide();
   $('lvAlley').onclick=()=>alleyWalk();
+  $('lvPaint').onclick=()=>paintWall();
   $('lvRun').onclick=()=>startRun();
   /* key spots: jump straight to a place in the level, optionally as a tight close-up scene */
   /* first tap on a piece asks before it can move, so big pieces (billboards) don't slide when you only meant to pause or drag the scene */
