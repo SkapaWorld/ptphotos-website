@@ -1182,9 +1182,15 @@ const Levels=(()=>{
         px=tx;const len=cl.length*clip;if(tt<len){const ci=cl[Math.floor(tt/clip)],f=Math.floor((tt%clip)*10);Z.push(()=>cutPut(c,SPR[ci],8,f,tx,fy,false));reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
       if(shown==null){reveal=1;const out=tt;if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
         else if(!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();L.cut=null;cutHud(false);draw()})}}}
-    /* the graffiti so far, with a soft spray edge */
-    const og=fimg(pc.orig);if(og&&reveal>0){const f=pc.face,rx=f[0]+Math.round(f[2]*Math.min(1,reveal));c.save();c.beginPath();c.rect(wx,pl.y,rx,og.height);
-      for(let y=0;y<og.height;y+=2){const j=(y*7919)%5;c.rect(wx+rx,pl.y+y,j,2)}c.clip();c.drawImage(og,wx,pl.y);c.restore()}
+    /* the graffiti so far: solid behind him, and a dusty edge where the can is working, its pixels flickering on and off like spray mist */
+    const og=fimg(pc.orig);if(og&&reveal>0){const f=pc.face,rx=f[0]+Math.round(f[2]*Math.min(1,reveal)),band=reveal<1?22:0,solid=Math.max(0,rx-band);
+      if(solid>0)c.drawImage(og,0,0,solid,og.height,wx,pl.y,solid,og.height);
+      if(band){const bw=Math.min(og.width-solid,band+8);if(bw>0){const T=L.cutTmp||(L.cutTmp=document.createElement('canvas'));T.width=bw;T.height=og.height;const tx=T.getContext('2d');tx.clearRect(0,0,bw,og.height);tx.drawImage(og,solid,0,bw,og.height,0,0,bw,og.height);
+        const id=tx.getImageData(0,0,bw,og.height),d=id.data,fr=Math.floor(performance.now()/70);
+        for(let y=0;y<og.height;y++)for(let x=0;x<bw;x++){const k=(y*bw+x)*4;if(!d[k+3])continue;const dens=1-x/(band+8),h=((x*73856093)^(y*19349663)^(fr*83492791))>>>0;if((h%1000)/1000>dens*dens*1.15)d[k+3]=0}
+        tx.putImageData(id,0,0);c.drawImage(T,wx+solid,pl.y)}
+        /* mist drifting off the nozzle */
+        const fr2=Math.floor(performance.now()/60);c.save();for(let i=0;i<26;i++){const h=((i*2654435761)^(fr2*40503))>>>0,mx=wx+rx-4+(h%14),my=pl.y+f[1]+((h>>5)%f[3]);c.fillStyle=(h>>11)%3?'rgba(170,180,80,.55)':'rgba(240,240,230,.5)';c.fillRect(mx,my,1,1)}c.restore()}}
     for(const z of Z)z()}
   function subwayRide(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(subwayRide);return}
     $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
