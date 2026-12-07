@@ -3155,11 +3155,11 @@
     "offset": 4,
     "dir": -1,
     "glow": "#2fd651",
-    "img": "levels/vegas-bonus/druid/float-dark.png",
+    "img": "levels/vegas-bonus/druid/float-green.png",
     "fw": 128,
     "fh": 128,
     "attack": {
-     "src": "levels/vegas-bonus/druid/lightning-dark.png",
+     "src": "levels/vegas-bonus/druid/lightning-green.png",
      "frames": 16,
      "fw": 250,
      "fps": 12,
