@@ -371,7 +371,7 @@
           <label>Speed <input type="range" id="lvSpeed" min="0" max="6" value="2"></label>
           <span>Look</span><span class="chips" id="lvGrade" style="margin:0"></span>
           <div style="flex:1"></div>
-          <span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
+          <label class="ledbox" title="What Zeke wears in this level">Zeke <select id="lvOutfit"></select></label><span id="lvLedBox" hidden class="ledbox">Sign <input type="text" id="lvLedText" maxlength="48" placeholder="type the sign text"><input type="color" id="lvLedCol" value="#2fd651" title="LED color"></span><button class="small" id="lvRun" hidden>Play slot bonus</button><button class="small" id="lvIntro" hidden title="Ring the bell and open the doors again">Play intro</button><button class="small" id="lvReset">Reset level</button>
         </div>
         <div class="row" style="margin-top:12px;flex-wrap:wrap">
           <button class="primary" id="lvSaveScene">Save scene PNG</button>
@@ -1081,7 +1081,12 @@ const Levels=(()=>{
   function renderPieces(){$('lvPieces').innerHTML=L.cur.pieces.map((p,i)=>p.auto?'':`<div class="pc" data-p="${i}" title="${esc(p.name)}">${p.frames>1?`<span class="pcf" style="background-image:url('${p.src}');background-size:${p.frames*100}% 100%;aspect-ratio:${p.w}/${p.h}"></span>`:`<img src="${p.src}" alt="">`}${p.kind==='sign'?'<span class="k">SIGN</span>':''}</div>`).join('')}
   /* characters in a level: an animated sprite from the Characters tab, wearing its current outfit */
   const AC={};const sheetByPath=p=>S.sheets.find(s=>s.path===p);
-  function actorImg(path){const sh=sheetByPath(path);if(!sh)return null;const o=outfit(sh.scope),key=JSON.stringify([o.swaps,o.board||0,o.fx||0]);let a=AC[path];
+  /* each level can dress Zeke in its own look (L.cur.outfit); the Zeke picker on the level bar can swap it for any saved outfit */
+  function lvOutfit(scope){if(scope!=='Zeke'||!L.cur)return outfit(scope);const v=st().outfit;
+    if(v==='mine')return outfit(scope);if(v&&v!=='level'){const f=(S.outfits.Zeke||[]).find(x=>x.name===v);if(f)return f}return L.cur.outfit||outfit(scope)}
+  function renderOutfit(){const sel=$('lvOutfit');if(!sel||!L.cur)return;const lo=L.cur.outfit,v=st().outfit||'level';
+    sel.innerHTML=`<option value="level">${lo?'Level look: '+esc(lo.name):'Level look: your outfit'}</option><option value="mine">Your current outfit</option>`+(S.outfits.Zeke||[]).map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');sel.value=v}
+  function actorImg(path){const sh=sheetByPath(path);if(!sh)return null;const o=lvOutfit(sh.scope),key=JSON.stringify([o.swaps,o.board||0,o.fx||0]);let a=AC[path];
     if(!a||a.key!==key){const c=document.createElement('canvas');c.width=sh.w;c.height=sh.h;c.getContext('2d').putImageData(recolor(sh,o.swaps,o.board,o.fx),0,0);a=AC[path]={key,c}}return a.c}
   function actorPiece(pl){const sh=sheetByPath(pl.actor);if(!sh)return null;const n=Math.max(1,sh.frames||1);return{name:sh.char+' · '+sh.name,src:thumb(sh),w:sh.w/n,h:sh.h,frames:n,fps:pl.fps||10,drive:pl.drive||0,actor:true}}
   const piece=pl=>pl.actor?actorPiece(pl):L.cur.pieces.find(x=>x.name===pl.p);
@@ -1181,7 +1186,7 @@ const Levels=(()=>{
   /* animated pieces: a strip of frames, played in 'seq' order; loop:false plays once from the level intro and holds */
   function pieceFrame(pc,t){const seq=pc.seq||[...Array(pc.frames).keys()],now=t||performance.now();let i=Math.floor((now-(L.t0||0))/1000*(pc.fps||6)+(pc.phase||0));
     if(pc.loop===false)i=Math.max(0,Math.min(i,seq.length-1));else i=((i%seq.length)+seq.length)%seq.length;return seq[i]||0}
-  function intro(){try{renderSpots()}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
+  function intro(){try{renderSpots()}catch(e){}$('lvRun').hidden=!(L.cur&&L.cur.slotRun);if(L.run&&!L.run.switching)endRun();L.t0=performance.now();L.rideX=null;const ia=L.cur&&L.cur.intro;L.holdUntil=ia&&ia.hold?L.t0+ia.hold*1000:0;try{renderLed()}catch(e){}try{renderOutfit()}catch(e){}const it=L.cur&&L.cur.intro;$('lvIntro').hidden=!it;if(it&&it.cam!=null)L.cam=it.cam/(street().speed||1);L.introCam=L.cam;if(it&&it.sound&&it.soundOn){try{if(!L.bell||L.bell.dataset.src!==it.sound){L.bell=new Audio(it.sound);L.bell.dataset.src=it.sound}L.bell.currentTime=0;L.bell.volume=.6;L.bell.play().catch(()=>{})}catch(e){}}}
   /* flyers: characters that cross the sky on a timer (e.g. the Druid over the Vegas bonus), drawn behind the street pieces.
      f.img overrides the sheet art; f.attack = {src, frames, fw, fps, every, flash} pauses the flight and plays the attack strip in place */
   const fimg=src=>{const q=L.imgs[src];if(q&&q.__i)return q.__i;if(!q)ensure(src).catch(()=>{});return null};
@@ -1286,6 +1291,7 @@ const Levels=(()=>{
     st().placed.push({actor:sh.path,x:Math.round(L.cam*sp+W/2-fw*k/2),y:Math.round(L.cur.h*0.86-sh.h*k),s:k});L.sel=st().placed.length-1;save();renderSel();draw();toast(sh.char+' · '+sh.name+' added. Drag to place.')};
   const ledPc=()=>L.cur&&L.cur.pieces.find(p=>p.led);
   function renderLed(){const pc=ledPc();$('lvLedBox').hidden=!pc;if(pc){$('lvLedText').value=ledText(pc);$('lvLedCol').value=ledColor(pc)}}
+  $('lvOutfit').addEventListener('change',e=>{st().outfit=e.target.value;save();draw();toast('Zeke: '+e.target.selectedOptions[0].text.replace('Level look: ',''))});
   $('lvLedText').addEventListener('input',e=>{st().ledText=e.target.value;save();draw()});
   $('lvLedCol').addEventListener('input',e=>{st().ledColor=e.target.value;save();draw()});
   /* left / right: hold the arrows (or the arrow keys) to move; the middle button flips the auto-scroll direction */
