@@ -390,23 +390,13 @@
     "auto": true
    },
    {
-    "name": "Blue token",
-    "src": "levels/las-vegas/token-blue.png",
-    "w": 22,
-    "h": 22,
+    "name": "SKAPA token",
+    "src": "levels/las-vegas/skapa-token.png",
+    "w": 26,
+    "h": 26,
     "kind": "prop",
     "frames": 16,
-    "fps": 14,
-    "token": true
-   },
-   {
-    "name": "Pink token",
-    "src": "levels/las-vegas/token-pink.png",
-    "w": 22,
-    "h": 22,
-    "kind": "prop",
-    "frames": 16,
-    "fps": 14,
+    "fps": 12,
     "token": true
    }
   ],
@@ -450,21 +440,21 @@
     "s": 0.85
    },
    {
-    "p": "Blue token",
+    "p": "SKAPA token",
     "x": 760,
-    "y": 256,
+    "y": 252,
     "s": 1
    },
    {
-    "p": "Pink token",
+    "p": "SKAPA token",
     "x": 1010,
-    "y": 256,
+    "y": 252,
     "s": 1
    },
    {
-    "p": "Blue token",
+    "p": "SKAPA token",
     "x": 1260,
-    "y": 256,
+    "y": 252,
     "s": 1
    }
   ],
@@ -494,21 +484,21 @@
   },
   "ensure": [
    {
-    "p": "Blue token",
+    "p": "SKAPA token",
     "x": 760,
-    "y": 256,
+    "y": 252,
     "s": 1
    },
    {
-    "p": "Pink token",
+    "p": "SKAPA token",
     "x": 1010,
-    "y": 256,
+    "y": 252,
     "s": 1
    },
    {
-    "p": "Blue token",
+    "p": "SKAPA token",
     "x": 1260,
-    "y": 256,
+    "y": 252,
     "s": 1
    }
   ],
@@ -517,7 +507,8 @@
    "ground": 300
   },
   "drop": [
-   "SKAPA token"
+   "Blue token",
+   "Pink token"
   ]
  },
  {
