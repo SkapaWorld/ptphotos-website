@@ -2005,6 +2005,26 @@
     "fps": 0
    },
    {
+    "name": "Far mountains",
+    "src": [
+     "levels/vegas-bonus/depth-mountains.png"
+    ],
+    "y": 236,
+    "anchor": "bottom",
+    "speed": 0.1,
+    "fps": 0
+   },
+   {
+    "name": "City silhouettes",
+    "src": [
+     "levels/vegas-bonus/depth-city.png"
+    ],
+    "y": 250,
+    "anchor": "bottom",
+    "speed": 0.2,
+    "fps": 0
+   },
+   {
     "name": "Neon skyline",
     "src": [
      "levels/vegas-bonus/skyline-1.png",
