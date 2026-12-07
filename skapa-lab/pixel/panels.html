@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las Vegas panels · day and bonus night</title>
+<style>
+  :root{--bg:#120d1f;--panel:#1c1530;--line:#2e2547;--ink:#efe9ff;--dim:#9b91b8;--go:#2fd651}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{position:sticky;top:0;z-index:5;background:rgba(18,13,31,.96);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  h1{font-size:16px;margin:0 8px 0 0}
+  label{display:flex;gap:6px;align-items:center;color:var(--dim)}
+  select,button,input[type=range]{accent-color:var(--go)}
+  select,button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:inherit}
+  button.on{border-color:var(--go);color:var(--go)}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+  main{padding:14px}
+  section{margin:0 0 28px}
+  h2{font-size:15px;margin:0 0 8px}
+  .row{display:flex;flex-direction:column;gap:10px}
+  .cap{color:var(--dim);font-size:12px;margin:2px 0 4px}
+  .scroll{overflow-x:auto;padding-bottom:6px}
+  canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#0b0816}
+  canvas.day{background:#6fb4e6}
+  .note{color:var(--dim);max-width:70ch;margin:0 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Las Vegas panels</h1>
+  <label>Panel <select id="pick"></select></label>
+  <label>Zoom <select id="zoom"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select>×</label>
+  <label>Show <select id="show"><option value="both">Day and bonus night</option><option value="day">Day only</option><option value="night">Bonus night only</option></select></label>
+  <button id="lights" class="on" aria-pressed="true">Lights on</button>
+  <button id="pause" aria-pressed="false">Pause</button>
+  <label>Light speed <input id="spd" type="range" min="0" max="3" step=".1" value="1"></label>
+  <label>Brightness <input id="str" type="range" min="0" max="2" step=".05" value="1"></label>
+</header>
+<main>
+  <p class="note">Every panel is drawn at whole-number zoom with no smoothing, so each pixel stays a hard square. The bonus night panels play the same casino lights as the level: three groups of lit windows and signs chasing through pink, yellow, green, cyan, purple and orange.</p>
+  <div id="out"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const imgs={};const load=s=>imgs[s]||(imgs[s]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}));
+let panels=[],paused=false,pauseT=0,lightsOn=true;
+const LC=document.createElement('canvas'),LX=LC.getContext('2d');
+async function init(){
+  const d=await (await fetch('levels/levels.json',{cache:'no-cache'})).json(),L=d.levels||d;
+  const day=L.find(l=>l.id==='las-vegas'),night=L.find(l=>l.id==='vegas-bonus');
+  day.layers.forEach((x,li)=>x.src.forEach((s,j)=>{const nx=night.layers.find(n=>n.name===x.name)||night.layers[li];
+    panels.push({name:x.name+(x.src.length>1?' '+String.fromCharCode(65+j):''),day:s,night:nx&&nx.src[j],lights:nx&&nx.lights,j})}));
+  $('pick').innerHTML='<option value="all">All panels</option>'+panels.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('');
+  for(const p of panels){p.di=await load(p.day);p.ni=p.night&&await load(p.night);p.mi=[];if(p.lights&&p.lights.src[p.j])p.mi=await Promise.all(p.lights.src[p.j].map(load))}
+  build();requestAnimationFrame(loop)}
+function build(){const z=+$('zoom').value,sel=$('pick').value,show=$('show').value;let h='';
+  panels.forEach((p,i)=>{if(sel!=='all'&&+sel!==i)return;h+=`<section><h2>${p.name}</h2><div class="row">`;
+    if(show!=='night'&&p.di)h+=`<div><div class="cap">Day · ${p.di.width}×${p.di.height}</div><div class="scroll"><canvas class="day" data-k="d${i}" width="${p.di.width}" height="${p.di.height}" style="width:${p.di.width*z}px;height:${p.di.height*z}px"></canvas></div></div>`;
+    if(show!=='day'&&p.ni)h+=`<div><div class="cap">Bonus night${p.mi.length?' · casino lights':''} · ${p.ni.width}×${p.ni.height}</div><div class="scroll"><canvas data-k="n${i}" width="${p.ni.width}" height="${p.ni.height}" style="width:${p.ni.width*z}px;height:${p.ni.height*z}px"></canvas></div></div>`;
+    h+='</div></section>'});
+  $('out').innerHTML=h;document.querySelectorAll('canvas[data-k^=d]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(p.di,0,0)})}
+let clock=0,last=performance.now();
+function loop(t){const dt=(t-last)/1000;last=t;if(!paused)clock+=dt*(+$('spd').value);
+  document.querySelectorAll('canvas[data-k^=n]').forEach(c=>{const p=panels[+c.dataset.k.slice(1)],x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(p.ni,0,0);
+    if(!lightsOn||!p.lights)return;const cols=p.lights.colors,n=cols.length,k=+$('str').value;
+    p.mi.forEach((m,g)=>{if(!m)return;const ci=(Math.floor(clock*p.lights.speed)+g*2+p.j)%n,a=Math.min(1,(p.lights.strength||.9)*k*(.55+.45*Math.sin(clock*5+g*2.1)));
+      if(LC.width!==m.width||LC.height!==m.height){LC.width=m.width;LC.height=m.height}
+      LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
+      x.save();x.globalAlpha=Math.max(0,a);x.globalCompositeOperation='lighter';x.drawImage(LC,0,0);x.restore()})});
+  requestAnimationFrame(loop)}
+['zoom','pick','show'].forEach(id=>$(id).onchange=build);
+$('lights').onclick=e=>{lightsOn=!lightsOn;e.target.classList.toggle('on',lightsOn);e.target.setAttribute('aria-pressed',lightsOn);e.target.textContent=lightsOn?'Lights on':'Lights off'};
+$('pause').onclick=e=>{paused=!paused;e.target.classList.toggle('on',paused);e.target.setAttribute('aria-pressed',paused);e.target.textContent=paused?'Play':'Pause'};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;$('pause').textContent='Play';$('pause').classList.add('on')}
+init();
+</script>
+</body>
+</html>
