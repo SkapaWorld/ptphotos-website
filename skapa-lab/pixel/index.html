@@ -1465,9 +1465,9 @@ const Levels=(()=>{
   function drawIntroActor(c,t,W){if(L.run)return;L.introZ=null;const it=L.cur.intro,sc=it&&it.actor;if(!sc||!L.t0)return;const now=t||performance.now(),e=(now-L.t0)/1000-(sc.start||0),k=sc.scale||.7,sp=street().speed||1;
     /* opening camera: hold zoomed in on the doors through the bell with a slow push, then pull back to the full level as he walks out */
     const z0=sc.steps[0]&&sc.steps[0].zoom;
-    if(z0){const d0=sc.steps[0].dur||2.6,cam0=it.cam!=null?it.cam:L.cam;let zs;
-      if(e<0){const pp=Math.max(0,Math.min(1,1+e/(sc.start||1)));zs=1.82+(z0[0]-1.82)*pp}
-      else{const wp=Math.min(1,e/d0);zs=z0[0]+(z0[1]-z0[0])*wp}
+    if(z0){const d0=sc.steps[0].dur||2.6,cam0=it.cam!=null?it.cam:L.cam,hi=z0[0],lo=z0[1];let zs;
+      if(e<0){const pp=Math.max(0,Math.min(1,1+e/(sc.start||1)));zs=(hi+.12)+(hi-(hi+.12))*pp}  /* gentle drift to hi through the bell */
+      else{const wp=Math.min(1,e/d0),s=wp*wp*wp*(wp*(wp*6-15)+10);zs=hi+(lo-hi)*s}            /* smootherstep pull-out: eases in at 2s and settles */
       L.introZ={s:zs,cx:sc.x-cam0*sp,cy:sc.y}}
     let x=sc.x,y=sc.y,st=0,step=null,ride=false;
     for(const s of sc.steps){if(e<st+s.dur||s.ride){step=s;break}x+=(s.vx||0)*s.dur;y+=(s.vy||0)*s.dur;st+=s.dur}
