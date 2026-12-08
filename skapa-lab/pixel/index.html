@@ -1481,9 +1481,8 @@ const Levels=(()=>{
     for(const s of sc.steps){if(e<st+s.dur||s.ride){step=s;break}x+=(s.vx||0)*s.dur;y+=(s.vy||0)*s.dur;st+=s.dur}
     if(!step||e<0)return;const le=Math.max(0,e-st);
     if(step.free||L.free){if(!L.free){L.free={x,y,dir:'down',last:now,area:step.area};$('lvSkate').hidden=false;$('lvFreeHelp').hidden=false;
-        if(step.mount){L.free.automount=true;
-          setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)L.free.dir='right'},500);/* turn to face right */
-          setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)freeSkate()},1250)}}drawFree(c,now,W,sp);return}
+        if(step.mount){L.free.automount=true;/* walk out facing front, then straight into the front-facing r14 kick-up -> ride (the Big Ramp Start chain), no spurious turn */
+          setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)freeSkate()},650)}}drawFree(c,now,W,sp);return}
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
     let fi=Math.floor(le*(step.fps||10));if(step.seq){fi=step.seq[Math.min(step.seq.length-1,fi)]}else fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
     let sx;if(step.ride){if(L.rideX==null){L.rideX=x-L.cam*sp;setTimeout(introZoomEnd,600)}sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
