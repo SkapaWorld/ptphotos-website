@@ -1528,7 +1528,7 @@ const Levels=(()=>{
       LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
       c.save();c.filter='none';c.globalAlpha=Math.max(0,a);c.globalCompositeOperation='lighter';c.drawImage(LC,px,y);c.restore()}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
-    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding&&L.free.kick==null)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6*((L.cur&&L.cur.rideSpeed)||1)*rideMul();if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
+    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6*((L.cur&&L.cur.rideSpeed)||1)*rideMul();if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
   const _img=img;
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
