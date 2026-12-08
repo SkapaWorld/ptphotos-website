@@ -1168,6 +1168,12 @@ const Levels=(()=>{
     const wx=140,wy=16,ww=22,wh=22,z=actorImg(CZ+'x328-walk.png');if(z&&!fi&&!off){x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();x.drawImage(z,0,0,64,64,wx+ww/2-31,wy-7,64,64);x.restore();
       x.fillStyle='rgba(127,166,200,.55)';for(let i=0;i<5;i++){x.fillRect(wx+2+i,wy+1+i,1,1);x.fillRect(wx+6+i,wy+1+i,1,1)}}
     L.cutTr={k:key,c};return c}
+  /* the VEGAS destination sign scrolls across its little LED panel, like the subway sign */
+  function drawTrainLed(c,tx,ty2,u){const led=fimg('levels/train-tracks/subway/vegas-led.png');if(!led)return;
+    const PX=8,PY=7,PW=31,PH=8,tw=led.width,gap=14,per=tw+gap,off=Math.floor(u*20)%per;
+    c.save();c.imageSmoothingEnabled=false;c.beginPath();c.rect(tx+PX,ty2+PY,PW,PH);c.clip();
+    for(let rep=0;rep<3;rep++){const lx=tx+PX+PW-off+rep*per;c.drawImage(led,Math.round(lx),ty2+PY)}
+    c.restore()}
   function cutHud(show){let h=document.getElementById('cutHud');if(!h){h=document.createElement('div');h.id='cutHud';h.className='cuthud';$('sceneBox').parentNode.appendChild(h)}
     if(show==='skip'){h.hidden=false;h.innerHTML='<button type="button" class="cutskip" id="cutSkip">Skip</button>';$('cutSkip').onclick=()=>cutChoose(null)}
     else if(show==='choose'){h.hidden=false;h.innerHTML='<div class="cutask"><b>Where to?</b><button type="button" id="cutStay">Stay at the Train Tracks</button><button type="button" id="cutVegas">Go to Las Vegas</button></div>';$('cutStay').onclick=()=>cutChoose('train-tracks').then(()=>alleyWalk(221));$('cutVegas').onclick=()=>cutChoose('las-vegas')}
@@ -1369,7 +1375,7 @@ const Levels=(()=>{
     const u=(performance.now()-C.t1)/1000,dt=Math.min(.1,u-(C.last||0));C.last=u;
     const v=u<3.5?0:u<19?70:u<22?70*(1-(u-19)/3):0;C.cam-=v*dt;L.cam=C.cam;
     const sx=(u<3.5?W+10-(W-30)*ease(u/3.5):20)-(L.story&&u>25.4?Math.pow(u-25.4,2)*55:0),ty=214;
-    const open=u<22.3?0:L.story&&u>24.6?Math.max(0,1-(u-24.6)/.5):Math.min(1,(u-22.3)/.5);const tr=cutTrain(open,u>22.5);if(tr)c.drawImage(tr,Math.round(sx),ty-tr.height);
+    const open=u<22.3?0:L.story&&u>24.6?Math.max(0,1-(u-24.6)/.5):Math.min(1,(u-22.3)/.5);const tr=cutTrain(open,u>22.5);if(tr){c.drawImage(tr,Math.round(sx),ty-tr.height);drawTrainLed(c,Math.round(sx),ty-tr.height,u)}
     /* Zia flies in to Zeke, rides beside the train, ducks out left, then loops back writing LOVE YOU in the sky like her points fly-by */
     if(u>2.2&&u<6.5){const p=ease((u-2.2)/4.3);cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),W+50-(W+50-(sx+150))*p,92+Math.sin(u*2.2)*5,false)}
     else if(u>=6.5&&u<9.6){const zx=(sx+150)-(u>9?Math.pow((u-9)/.6,2)*(sx+210):0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,92+Math.sin(u*2.2)*5,false)}
