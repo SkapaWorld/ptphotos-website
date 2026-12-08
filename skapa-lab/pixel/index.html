@@ -1448,7 +1448,9 @@ const Levels=(()=>{
   /* free walk: at the start of a level you steer Zeke around on foot (arrows or the ◀ ▶ buttons, ↑ ↓ on a keyboard);
      double-tap the scene, press Skate or the space bar and he kicks up his board and the level starts rolling */
   function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
-    if(F.riding){airTrigger(F,now,sp);const tk=skateAnim(F,now);
+    if(F.riding){airTrigger(F,now,sp);
+      if(F.lineY!=null)F.y+=(F.lineY-F.y)*Math.min(1,dt*3.2);  /* on mount, glide up to the top line (the lane the game rides) */
+      const tk=skateAnim(F,now);
       if(F.faceR&&!F.trick){cutPut(c,CZ+'69-skate-06.png',12,Math.floor(now/70)%12,F.rx,F.y,false);return}  /* clean right-facing skate (12f x 64px) */
       cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
     if(F.kick!=null){
@@ -1487,7 +1489,7 @@ const Levels=(()=>{
     for(const s of sc.steps){if(e<st+s.dur||s.ride){step=s;break}x+=(s.vx||0)*s.dur;y+=(s.vy||0)*s.dur;st+=s.dur}
     if(!step||e<0)return;const le=Math.max(0,e-st);
     if(step.free||L.free){if(!L.free){L.free={x,y,dir:'down',last:now,area:step.area};$('lvSkate').hidden=false;$('lvFreeHelp').hidden=false;
-        if(step.mount){L.free.automount=true;L.free.faceR=true;/* walk out, turn to the right side, kick onto the board facing right, skate off right (travels right, matching gameplay) */
+        if(step.mount){L.free.automount=true;L.free.faceR=true;L.free.lineY=262;/* walk out, turn right, kick onto board facing right, then glide up to the top line and skate off right */
           setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)L.free.dir='right'},400);
           setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)freeSkate()},900)}}drawFree(c,now,W,sp);return}
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
