@@ -1676,7 +1676,7 @@
       "dur": 2.6,
       "vy": 34,
       "depth": [
-       0.375,
+       0.5,
        1
       ]
      },
@@ -2199,7 +2199,8 @@
   "story": {
    "goal": 40,
    "next": "subway"
-  }
+  },
+  "rideSpeed": 2.2
  },
  {
   "id": "krasnodar",

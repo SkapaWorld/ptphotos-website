@@ -1428,12 +1428,24 @@ const Levels=(()=>{
   /* free walk: at the start of a level you steer Zeke around on foot (arrows or the ◀ ▶ buttons, ↑ ↓ on a keyboard);
      double-tap the scene, press Skate or the space bar and he kicks up his board and the level starts rolling */
   function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
-    if(F.riding){cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor(now/100),F.rx,F.y,false);return}
+    if(F.riding){const tk=skateTrick(F,now);cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
     if(F.kick!=null){const f=Math.min(14,3+Math.floor((now-F.kick)/100));cutPut(c,CZ+'r14-big-ramp-start.png',15,f,F.x-L.cam*sp+8,F.y,false);
       if(f>=14&&now-F.kick>1300){F.riding=true;F.rx=Math.round(F.x-L.cam*sp+8);L.rideX=F.rx;$('lvSkate').hidden=true;$('lvFreeHelp').hidden=true;L.holdUntil=0;$('lvPlay').checked=true;try{introZoomEnd()}catch(e){}}return}
     const hx=L.hold||0,vy=L.vhold||0,v=58;F.x=Math.max(A[0],Math.min(A[1],F.x+hx*v*dt));F.y=Math.max(A[2],Math.min(A[3],F.y+vy*v*.7*dt));
     if(hx)F.dir=hx<0?'left':'right';else if(vy)F.dir=vy<0?'up':'down';const moving=hx||vy,fr=moving?Math.floor(now/90):0;
     const path=F.dir==='up'?'x332-back-walk.png':F.dir==='down'?'x328-walk.png':'x330-side-walk.png';cutPut(c,CZ+path,8,fr,F.x-L.cam*sp,F.y,F.dir==='left')}
+  /* while he is skating, pop a trick now and then — ollies first, then heelflips, then the bigger flips as the run builds */
+  const TRICKS={ollie:{path:'63-ollie-no-shadow.png',n:14,ms:44,hop:11},heel:{path:'62-heelflip-no-shadow.png',n:14,ms:42,hop:15},big:{path:'x288-zeke-heelflip-me-no-back.png',n:11,ms:46,hop:20}};
+  function skateTrick(F,now){
+    if(F.trick){const e=now-F.trick.t0,fi=Math.floor(e/F.trick.ms);
+      if(fi<F.trick.n){const oy=Math.round(Math.sin(Math.min(1,fi/(F.trick.n-1))*Math.PI)*F.trick.hop);return{path:F.trick.path,n:F.trick.n,fi,oy}}
+      F.trick=null;F.tnext=now+((F.combo||0)>6?650:1300)+Math.random()*900}
+    if(F.tnext==null)F.tnext=now+1100+Math.random()*1000;
+    if(now>=F.tnext){F.combo=(F.combo||0)+1;const n=F.combo;let key;
+      if(n<3)key='ollie';else if(n<6)key=(n%2)?'heel':'ollie';else{const r=n%3;key=r===0?'big':r===1?'heel':'ollie'}
+      F.trick=Object.assign({t0:now},TRICKS[key]);return{path:F.trick.path,n:F.trick.n,fi:0,oy:0}}
+    return{path:'64-skating-no-shadow.png',n:6,fi:Math.floor(now/100)%6,oy:0};
+  }
   function freeSkate(){const F=L.free;if(!F||F.kick!=null||F.riding)return;F.kick=performance.now()}
   function drawIntroActor(c,t,W){if(L.run)return;const it=L.cur.intro,sc=it&&it.actor;if(!sc||!L.t0)return;const now=t||performance.now(),e=(now-L.t0)/1000-(sc.start||0),k=sc.scale||.7,sp=street().speed||1;
     let x=sc.x,y=sc.y,st=0,step=null,ride=false;
@@ -1491,7 +1503,7 @@ const Levels=(()=>{
       LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
       c.save();c.filter='none';c.globalAlpha=Math.max(0,a);c.globalCompositeOperation='lighter';c.drawImage(LC,px,y);c.restore()}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
-    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6;if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
+    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6*((L.cur&&L.cur.rideSpeed)||1);if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
   const _img=img;
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
