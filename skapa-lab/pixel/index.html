@@ -1445,7 +1445,7 @@ const Levels=(()=>{
       if(f>=14&&now-F.kick>560){F.riding=true;F.rideT=now;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
     const hx=L.hold||0,vy=L.vhold||0,v=58;F.x=Math.max(A[0],Math.min(A[1],F.x+hx*v*dt));F.y=Math.max(A[2],Math.min(A[3],F.y+vy*v*.7*dt));
     if(hx)F.dir=hx<0?'left':'right';else if(vy)F.dir=vy<0?'up':'down';const moving=hx||vy,fr=moving?Math.floor(now/90):0;
-    const path=F.dir==='up'?'x332-back-walk.png':F.dir==='down'?'x328-walk.png':'x330-side-walk.png';cutPut(c,CZ+path,8,fr,F.x-L.cam*sp,F.y,F.dir==='right')}
+    const path=F.dir==='up'?'x332-back-walk.png':F.dir==='down'?'x328-walk.png':'x330-side-walk.png';cutPut(c,CZ+path,8,fr,F.x-L.cam*sp,F.y,F.dir==='left')}
   /* he just rides and collects coins on the ground; when a coin is up in the air he ollies to grab it */
   const TRICKS={ollie:{path:'63-ollie-no-shadow.png',n:14,ms:40,hop:26},heel:{path:'62-heelflip-no-shadow.png',n:14,ms:40,hop:26}};
   function rideMul(){const F=L.free;if(!(F&&F.riding&&F.rideT!=null))return 1;const p=Math.min(1,(performance.now()-F.rideT)/2400);return 0.4+0.6*(p*p*(3-2*p))}
@@ -1482,10 +1482,7 @@ const Levels=(()=>{
       let kk;
       if(step.zoom){kk=Math.round(raw*20)/20}/* smooth scale; the pull-out zoom is set at the top of drawIntroActor */
       else{const S=[.375,.5,.75,1];kk=S.reduce((m,v)=>Math.abs(v-raw)<Math.abs(m-raw)?v:m,S[0])}
-      if(kk<1||step.faceRight){const sa=scaledActor(step.path,Math.min(1,kk));if(sa){c.save();c.imageSmoothingEnabled=false;c.filter='none';const dy=Math.round(y-sa.th);
-        if(step.faceRight){c.translate(Math.round(sx),0);c.scale(-1,1);c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(-sa.tw/2),dy,sa.tw,sa.th)}
-        else c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(sx-sa.tw/2),dy,sa.tw,sa.th);
-        c.restore()}return}}
+      if(kk<1||step.faceRight){const sa=scaledActor(step.path,Math.min(1,kk));if(sa){c.save();c.imageSmoothingEnabled=false;c.filter='none';c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(sx-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th);c.restore()}return}}
     const w=fw*k,h=sh.h*k,dx=(step.dx||0)*k;c.save();c.imageSmoothingEnabled=false;c.filter='none';
     /* prop: a piece of a later step's art (the skateboard waiting on the ground) drawn where that step will start, until it does */
     const pr=sc.prop;if(pr){let px=sc.x,py=sc.y,ps=0,pi=0;for(const s of sc.steps){if(pi===pr.step)break;px+=(s.vx||0)*s.dur;py+=(s.vy||0)*s.dur;ps+=s.dur;pi++}
