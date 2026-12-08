@@ -1,557 +1,5 @@
 [
  {
-  "id": "las-vegas",
-  "name": "Las Vegas",
-  "w": 1184,
-  "h": 366,
-  "bg": "#e7b48f",
-  "layers": [
-   {
-    "name": "Sky",
-    "src": [
-     "levels/las-vegas/level1-lasvegas-sky.png"
-    ],
-    "y": 0,
-    "anchor": "top",
-    "speed": 0.05,
-    "fps": 0
-   },
-   {
-    "name": "Mountains",
-    "src": [
-     "levels/las-vegas/level1-lasvegas-mountainslasvegas.png"
-    ],
-    "y": 175,
-    "anchor": "bottom",
-    "speed": 0.15,
-    "fps": 0
-   },
-   {
-    "name": "City skyline",
-    "src": [
-     "levels/las-vegas/level1-lasvegas-cityskylinelasvegas.png"
-    ],
-    "y": 240,
-    "anchor": "bottom",
-    "speed": 0.3,
-    "fps": 0,
-    "single": [
-     {
-      "src": "levels/las-vegas/stratosphere.png",
-      "x": 358,
-      "y": 45
-     }
-    ]
-   },
-   {
-    "name": "Street",
-    "src": [
-     "levels/las-vegas/level1-lasvegas-base-a.png",
-     "levels/las-vegas/level1-lasvegas-base-b.png",
-     "levels/las-vegas/level1-lasvegas-base-c.png",
-     "levels/las-vegas/level1-lasvegas-base-d.png",
-     "levels/las-vegas/level1-lasvegas-base-e.png",
-     "levels/las-vegas/level1-lasvegas-base-f.png"
-    ],
-    "y": 366,
-    "anchor": "bottom",
-    "speed": 1.0,
-    "fps": 0
-   },
-   {
-    "name": "Fence",
-    "src": [
-     "levels/las-vegas/level1-lasvegas-fenceblur.png"
-    ],
-    "y": 366,
-    "anchor": "bottom",
-    "speed": 1.2,
-    "fps": 0
-   },
-   {
-    "name": "Front cars",
-    "src": [
-     "levels/las-vegas/level1-lasvegas-frontlayer.png"
-    ],
-    "y": 366,
-    "anchor": "bottom",
-    "speed": 1.4,
-    "fps": 0
-   }
-  ],
-  "pieces": [
-   {
-    "name": "Box",
-    "src": "levels/las-vegas/level1-lasvegas-box.png",
-    "w": 100,
-    "h": 77,
-    "kind": "prop"
-   },
-   {
-    "name": "Car",
-    "src": "levels/las-vegas/level1-lasvegas-car.png",
-    "w": 190,
-    "h": 75,
-    "kind": "prop"
-   },
-   {
-    "name": "ContainerShip A",
-    "src": "levels/las-vegas/level1-lasvegas-containership-a.png",
-    "w": 335,
-    "h": 137,
-    "kind": "prop"
-   },
-   {
-    "name": "ContainerShip B",
-    "src": "levels/las-vegas/level1-lasvegas-containership-b.png",
-    "w": 335,
-    "h": 137,
-    "kind": "prop"
-   },
-   {
-    "name": "ContainerTrash A",
-    "src": "levels/las-vegas/level1-lasvegas-containertrash-a.png",
-    "w": 93,
-    "h": 69,
-    "kind": "prop"
-   },
-   {
-    "name": "SchoolBUS",
-    "src": "levels/las-vegas/level1-lasvegas-schoolbus.png",
-    "w": 271,
-    "h": 121,
-    "kind": "prop"
-   },
-   {
-    "name": "ShopingCar",
-    "src": "levels/las-vegas/level1-lasvegas-shopingcar.png",
-    "w": 48,
-    "h": 70,
-    "kind": "prop"
-   },
-   {
-    "name": "Sign A",
-    "src": "levels/las-vegas/level1-lasvegas-sign-a.png",
-    "w": 125,
-    "h": 239,
-    "kind": "sign",
-    "face": [
-     8,
-     13,
-     109,
-     60
-    ]
-   },
-   {
-    "name": "Sign B",
-    "src": "levels/las-vegas/level1-lasvegas-sign-b.png",
-    "w": 125,
-    "h": 239,
-    "kind": "sign",
-    "face": [
-     8,
-     13,
-     109,
-     60
-    ]
-   },
-   {
-    "name": "Sign C",
-    "src": "levels/las-vegas/level1-lasvegas-sign-c.png",
-    "w": 114,
-    "h": 209,
-    "kind": "sign",
-    "face": [
-     14,
-     15,
-     93,
-     33
-    ]
-   },
-   {
-    "name": "Sign D",
-    "src": "levels/las-vegas/level1-lasvegas-sign-d.png",
-    "w": 143,
-    "h": 249,
-    "kind": "sign",
-    "face": [
-     23,
-     13,
-     112,
-     66
-    ]
-   },
-   {
-    "name": "Sign E",
-    "src": "levels/las-vegas/level1-lasvegas-sign-e.png",
-    "w": 155,
-    "h": 206,
-    "kind": "sign",
-    "face": [
-     19,
-     56,
-     127,
-     31
-    ]
-   },
-   {
-    "name": "Sign F",
-    "src": "levels/las-vegas/level1-lasvegas-sign-f.png",
-    "w": 125,
-    "h": 239,
-    "kind": "sign",
-    "face": [
-     8,
-     13,
-     109,
-     60
-    ]
-   },
-   {
-    "name": "Sign G",
-    "src": "levels/las-vegas/level1-lasvegas-sign-g.png",
-    "w": 143,
-    "h": 249,
-    "kind": "sign",
-    "face": [
-     23,
-     13,
-     112,
-     66
-    ]
-   },
-   {
-    "name": "Sign H",
-    "src": "levels/las-vegas/level1-lasvegas-sign-h.png",
-    "w": 125,
-    "h": 239,
-    "kind": "sign",
-    "face": [
-     8,
-     13,
-     109,
-     60
-    ]
-   },
-   {
-    "name": "Sign I",
-    "src": "levels/las-vegas/level1-lasvegas-sign-i.png",
-    "w": 143,
-    "h": 249,
-    "kind": "sign",
-    "face": [
-     23,
-     13,
-     112,
-     66
-    ]
-   },
-   {
-    "name": "Prop 1",
-    "src": "levels/las-vegas/level1-prop-1.png",
-    "w": 55,
-    "h": 66,
-    "kind": "prop"
-   },
-   {
-    "name": "Prop 2",
-    "src": "levels/las-vegas/level1-prop-2.png",
-    "w": 148,
-    "h": 24,
-    "kind": "prop"
-   },
-   {
-    "name": "Prop 3",
-    "src": "levels/las-vegas/level1-prop-3-1.png",
-    "w": 69,
-    "h": 52,
-    "kind": "prop"
-   },
-   {
-    "name": "Prop 4",
-    "src": "levels/las-vegas/level1-prop-4.png",
-    "w": 163,
-    "h": 103,
-    "kind": "prop"
-   },
-   {
-    "name": "Prop 5",
-    "src": "levels/las-vegas/level1-prop-5.png",
-    "w": 135,
-    "h": 43,
-    "kind": "prop"
-   },
-   {
-    "name": "Security camera",
-    "src": "levels/school/anim/security-camera.png",
-    "w": 15,
-    "h": 13,
-    "kind": "prop",
-    "frames": 4,
-    "fps": 6,
-    "seq": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   {
-    "name": "Doors",
-    "src": "levels/school/anim/skool-doors.png",
-    "w": 62,
-    "h": 51,
-    "kind": "prop",
-    "frames": 5,
-    "fps": 8,
-    "seq": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     3,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     3,
-     2,
-     1
-    ]
-   },
-   {
-    "name": "Slot machine",
-    "src": "levels/las-vegas/slot-machine.png",
-    "w": 75,
-    "h": 81,
-    "kind": "prop"
-   },
-   {
-    "name": "Slot machine (run)",
-    "src": "levels/las-vegas/slot-machine.png",
-    "w": 75,
-    "h": 81,
-    "kind": "prop",
-    "auto": true
-   },
-   {
-    "name": "SKAPA token",
-    "src": "levels/las-vegas/skapa-token.png",
-    "w": 26,
-    "h": 26,
-    "kind": "prop",
-    "frames": 16,
-    "fps": 12,
-    "token": true
-   }
-  ],
-  "placed": [
-   {
-    "p": "Sign H",
-    "x": 40,
-    "y": 40
-   },
-   {
-    "p": "Sign I",
-    "x": 560,
-    "y": 30
-   },
-   {
-    "p": "SchoolBUS",
-    "x": 720,
-    "y": 180
-   },
-   {
-    "p": "Prop 4",
-    "x": 200,
-    "y": 200
-   },
-   {
-    "p": "Slot machine (run)",
-    "x": 1500,
-    "y": 231,
-    "s": 0.85
-   },
-   {
-    "p": "Slot machine (run)",
-    "x": 1720,
-    "y": 231,
-    "s": 0.85
-   },
-   {
-    "p": "Slot machine (run)",
-    "x": 1940,
-    "y": 231,
-    "s": 0.85
-   },
-   {
-    "p": "SKAPA token",
-    "x": 760,
-    "y": 252,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 1010,
-    "y": 252,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 1260,
-    "y": 252,
-    "s": 1
-   }
-  ],
-  "ref": "levels/las-vegas/reference.png",
-  "slotRun": {
-   "machines": [
-    1500,
-    1720,
-    1940
-   ],
-   "ground": 300,
-   "mscale": 0.85,
-   "zscale": 1,
-   "bonus": "vegas-bonus",
-   "winChance": 0.75
-  },
-  "spots": [
-   {
-    "name": "Slot machines",
-    "x": 1760,
-    "y": 250,
-    "zoom": 1.6
-   }
-  ],
-  "run": {
-   "label": "Play slot bonus"
-  },
-  "ensure": [
-   {
-    "p": "SKAPA token",
-    "x": 760,
-    "y": 252,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 1010,
-    "y": 252,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 1260,
-    "y": 252,
-    "s": 1
-   }
-  ],
-  "story": {
-   "tokens": 3,
-   "ground": 300
-  },
-  "drop": [
-   "Blue token",
-   "Pink token"
-  ],
-  "intro": {
-   "cam": 0,
-   "hold": 3,
-   "zoom": {
-    "z": 2,
-    "x": 450,
-    "y": 250
-   },
-   "actor": {
-    "x": 432,
-    "y": 228,
-    "scale": 1,
-    "start": 0.6,
-    "steps": [
-     {
-      "path": "preloaded/models/zeke/x328-walk.png",
-      "frames": 8,
-      "fps": 10,
-      "dur": 2.6,
-      "vy": 27.7,
-      "depth": [
-       0.375,
-       1
-      ]
-     },
-     {
-      "path": "preloaded/models/zeke/x328-walk.png",
-      "frames": 8,
-      "free": true,
-      "dur": 9999,
-      "area": [
-       120,
-       640,
-       250,
-       304
-      ]
-     }
-    ]
-   }
-  }
- },
- {
   "id": "school",
   "name": "School",
   "w": 1184,
@@ -1694,7 +1142,8 @@
        5240,
        236,
        322
-      ]
+      ],
+      "mount": true
      }
     ]
    },
@@ -2333,665 +1782,6 @@
   "rideSpeed": 2.2
  },
  {
-  "id": "krasnodar",
-  "name": "Krasnodar",
-  "w": 1184,
-  "h": 361,
-  "bg": "#7f6f8f",
-  "layers": [
-   {
-    "name": "Sky",
-    "src": [
-     "levels/krasnodar/dhf-russia-sky.png"
-    ],
-    "y": 0,
-    "anchor": "top",
-    "speed": 0.05,
-    "fps": 0
-   },
-   {
-    "name": "Clouds",
-    "src": [
-     "levels/krasnodar/dhf-russia-clouds.png"
-    ],
-    "y": 0,
-    "anchor": "top",
-    "speed": 0.12,
-    "fps": 0
-   },
-   {
-    "name": "Back buildings",
-    "src": [
-     "levels/krasnodar/dhf-russia-backbuildings.png"
-    ],
-    "y": 260,
-    "anchor": "bottom",
-    "speed": 0.4,
-    "fps": 0
-   },
-   {
-    "name": "Street",
-    "src": [
-     "levels/krasnodar/dhf-russia-base-1.png",
-     "levels/krasnodar/dhf-russia-base-2.png",
-     "levels/krasnodar/dhf-russia-base-3.png",
-     "levels/krasnodar/dhf-russia-base-4.png",
-     "levels/krasnodar/dhf-russia-base-5.png",
-     "levels/krasnodar/dhf-russia-base-6.png"
-    ],
-    "y": 361,
-    "anchor": "bottom",
-    "speed": 1.0,
-    "fps": 0
-   }
-  ],
-  "pieces": [
-   {
-    "name": "Obstacle 1",
-    "src": "levels/krasnodar/dhf-russia-obstacle-1.png",
-    "w": 217,
-    "h": 35,
-    "kind": "prop"
-   },
-   {
-    "name": "Obstacle 2",
-    "src": "levels/krasnodar/dhf-russia-obstacle-2.png",
-    "w": 83,
-    "h": 42,
-    "kind": "prop"
-   },
-   {
-    "name": "Obstacle 3",
-    "src": "levels/krasnodar/dhf-russia-obstacle-3.png",
-    "w": 123,
-    "h": 49,
-    "kind": "prop"
-   },
-   {
-    "name": "Obstacle 4",
-    "src": "levels/krasnodar/dhf-russia-obstacle-4.png",
-    "w": 143,
-    "h": 32,
-    "kind": "prop"
-   },
-   {
-    "name": "Obstacle 5",
-    "src": "levels/krasnodar/dhf-russia-obstacle-5.png",
-    "w": 94,
-    "h": 35,
-    "kind": "prop"
-   },
-   {
-    "name": "Obstacle 6",
-    "src": "levels/krasnodar/dhf-russia-obstacle-6.png",
-    "w": 69,
-    "h": 37,
-    "kind": "prop"
-   },
-   {
-    "name": "Obstacle 7",
-    "src": "levels/krasnodar/dhf-russia-obstacle-7.png",
-    "w": 146,
-    "h": 60,
-    "kind": "prop"
-   },
-   {
-    "name": "Security camera",
-    "src": "levels/school/anim/security-camera.png",
-    "w": 15,
-    "h": 13,
-    "kind": "prop",
-    "frames": 4,
-    "fps": 6,
-    "seq": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   {
-    "name": "Doors",
-    "src": "levels/school/anim/skool-doors.png",
-    "w": 62,
-    "h": 51,
-    "kind": "prop",
-    "frames": 5,
-    "fps": 8,
-    "seq": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     3,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     3,
-     2,
-     1
-    ]
-   },
-   {
-    "name": "Coin",
-    "src": "levels/vegas-bonus/coin-gold.png",
-    "w": 22,
-    "h": 22,
-    "kind": "prop",
-    "frames": 16,
-    "fps": 14
-   },
-   {
-    "name": "SKAPA token",
-    "src": "levels/las-vegas/skapa-token.png",
-    "w": 26,
-    "h": 26,
-    "kind": "prop",
-    "frames": 16,
-    "fps": 12,
-    "token": true
-   }
-  ],
-  "placed": [],
-  "intro": {
-   "cam": 0,
-   "hold": 3,
-   "zoom": {
-    "z": 2,
-    "x": 340,
-    "y": 255
-   },
-   "actor": {
-    "x": 330,
-    "y": 300,
-    "scale": 1,
-    "start": 0.3,
-    "steps": [
-     {
-      "path": "preloaded/models/zeke/r16-crash-crash-on-ramp.png",
-      "frames": 16,
-      "seq": [
-       11
-      ],
-      "dur": 2.2,
-      "oy": 18
-     },
-     {
-      "path": "preloaded/models/zeke/r16-crash-crash-on-ramp.png",
-      "frames": 16,
-      "fps": 8,
-      "seq": [
-       11,
-       10,
-       9,
-       8,
-       7,
-       6,
-       5,
-       4,
-       3,
-       2,
-       1,
-       0
-      ],
-      "dur": 1.7,
-      "oy": 18
-     },
-     {
-      "path": "preloaded/models/zeke/x328-walk.png",
-      "frames": 8,
-      "free": true,
-      "dur": 9999,
-      "area": [
-       120,
-       640,
-       250,
-       318
-      ]
-     }
-    ]
-   }
-  },
-  "ensure": [
-   {
-    "p": "Coin",
-    "x": 760,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 788,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 816,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 844,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 872,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 900,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 1460,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 1488,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 1516,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 1544,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 1572,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 1600,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2160,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2188,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2216,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2244,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2272,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2300,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2860,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2888,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2916,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2944,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 2972,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "Coin",
-    "x": 3000,
-    "y": 262,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 1180,
-    "y": 256,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 1880,
-    "y": 256,
-    "s": 1
-   },
-   {
-    "p": "SKAPA token",
-    "x": 2580,
-    "y": 256,
-    "s": 1
-   }
-  ],
-  "story": {
-   "tokens": 3
-  }
- },
- {
-  "id": "big-ramp",
-  "name": "Big Ramp",
-  "w": 1536,
-  "h": 512,
-  "bg": "#7a6a6e",
-  "layers": [
-   {
-    "name": "Sky",
-    "src": [
-     "levels/big-ramp/dhf-bigramp-sky.png"
-    ],
-    "y": 0,
-    "anchor": "top",
-    "speed": 0.05,
-    "fps": 0
-   },
-   {
-    "name": "Clouds",
-    "src": [
-     "levels/big-ramp/dhf-bigramp-clouds.png"
-    ],
-    "y": 40,
-    "anchor": "top",
-    "speed": 0.12,
-    "fps": 0
-   },
-   {
-    "name": "Beach",
-    "src": [
-     "levels/big-ramp/dhf-bigramp-beach.png"
-    ],
-    "y": 455,
-    "anchor": "bottom",
-    "speed": 0.4,
-    "fps": 0
-   },
-   {
-    "name": "Floor",
-    "src": [
-     "levels/big-ramp/dhf-bigramp-floor.png"
-    ],
-    "y": 512,
-    "anchor": "bottom",
-    "speed": 1.0,
-    "fps": 0
-   }
-  ],
-  "pieces": [
-   {
-    "name": "Sun",
-    "src": "levels/big-ramp/dhf-bigramp-sun.png",
-    "w": 480,
-    "h": 480,
-    "kind": "prop"
-   },
-   {
-    "name": "Stadium",
-    "src": "levels/big-ramp/dhf-bigramp-stadium.png",
-    "w": 690,
-    "h": 120,
-    "kind": "prop"
-   },
-   {
-    "name": "Ramp 1",
-    "src": "levels/big-ramp/dhf-bigramp-ramp-1.png",
-    "w": 448,
-    "h": 378,
-    "kind": "prop"
-   },
-   {
-    "name": "Ramp 2",
-    "src": "levels/big-ramp/dhf-bigramp-ramp-2.png",
-    "w": 502,
-    "h": 238,
-    "kind": "prop"
-   },
-   {
-    "name": "Ramp 3",
-    "src": "levels/big-ramp/dhf-bigramp-ramp-3.png",
-    "w": 502,
-    "h": 173,
-    "kind": "prop"
-   },
-   {
-    "name": "Ramp 4",
-    "src": "levels/big-ramp/dhf-bigramp-ramp-4.png",
-    "w": 603,
-    "h": 173,
-    "kind": "prop"
-   },
-   {
-    "name": "Bar",
-    "src": "levels/big-ramp/dhf-bigramp-bar.png",
-    "w": 58,
-    "h": 60,
-    "kind": "prop"
-   },
-   {
-    "name": "Security camera",
-    "src": "levels/school/anim/security-camera.png",
-    "w": 15,
-    "h": 13,
-    "kind": "prop",
-    "frames": 4,
-    "fps": 6,
-    "seq": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   {
-    "name": "Doors",
-    "src": "levels/school/anim/skool-doors.png",
-    "w": 62,
-    "h": 51,
-    "kind": "prop",
-    "frames": 5,
-    "fps": 8,
-    "seq": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     3,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     4,
-     3,
-     2,
-     1
-    ]
-   }
-  ],
-  "placed": [
-   {
-    "p": "Sun",
-    "x": 1120,
-    "y": 10
-   },
-   {
-    "p": "Stadium",
-    "x": 440,
-    "y": 340
-   },
-   {
-    "p": "Ramp 1",
-    "x": 20,
-    "y": 134
-   },
-   {
-    "p": "Ramp 4",
-    "x": 860,
-    "y": 339
-   }
-  ]
- },
- {
   "id": "train-tracks",
   "name": "Train tracks",
   "w": 640,
@@ -3447,6 +2237,558 @@
     "y": 88
    }
   ]
+ },
+ {
+  "id": "las-vegas",
+  "name": "Las Vegas",
+  "w": 1184,
+  "h": 366,
+  "bg": "#e7b48f",
+  "layers": [
+   {
+    "name": "Sky",
+    "src": [
+     "levels/las-vegas/level1-lasvegas-sky.png"
+    ],
+    "y": 0,
+    "anchor": "top",
+    "speed": 0.05,
+    "fps": 0
+   },
+   {
+    "name": "Mountains",
+    "src": [
+     "levels/las-vegas/level1-lasvegas-mountainslasvegas.png"
+    ],
+    "y": 175,
+    "anchor": "bottom",
+    "speed": 0.15,
+    "fps": 0
+   },
+   {
+    "name": "City skyline",
+    "src": [
+     "levels/las-vegas/level1-lasvegas-cityskylinelasvegas.png"
+    ],
+    "y": 240,
+    "anchor": "bottom",
+    "speed": 0.3,
+    "fps": 0,
+    "single": [
+     {
+      "src": "levels/las-vegas/stratosphere.png",
+      "x": 358,
+      "y": 45
+     }
+    ]
+   },
+   {
+    "name": "Street",
+    "src": [
+     "levels/las-vegas/level1-lasvegas-base-a.png",
+     "levels/las-vegas/level1-lasvegas-base-b.png",
+     "levels/las-vegas/level1-lasvegas-base-c.png",
+     "levels/las-vegas/level1-lasvegas-base-d.png",
+     "levels/las-vegas/level1-lasvegas-base-e.png",
+     "levels/las-vegas/level1-lasvegas-base-f.png"
+    ],
+    "y": 366,
+    "anchor": "bottom",
+    "speed": 1.0,
+    "fps": 0
+   },
+   {
+    "name": "Fence",
+    "src": [
+     "levels/las-vegas/level1-lasvegas-fenceblur.png"
+    ],
+    "y": 366,
+    "anchor": "bottom",
+    "speed": 1.2,
+    "fps": 0
+   },
+   {
+    "name": "Front cars",
+    "src": [
+     "levels/las-vegas/level1-lasvegas-frontlayer.png"
+    ],
+    "y": 366,
+    "anchor": "bottom",
+    "speed": 1.4,
+    "fps": 0
+   }
+  ],
+  "pieces": [
+   {
+    "name": "Box",
+    "src": "levels/las-vegas/level1-lasvegas-box.png",
+    "w": 100,
+    "h": 77,
+    "kind": "prop"
+   },
+   {
+    "name": "Car",
+    "src": "levels/las-vegas/level1-lasvegas-car.png",
+    "w": 190,
+    "h": 75,
+    "kind": "prop"
+   },
+   {
+    "name": "ContainerShip A",
+    "src": "levels/las-vegas/level1-lasvegas-containership-a.png",
+    "w": 335,
+    "h": 137,
+    "kind": "prop"
+   },
+   {
+    "name": "ContainerShip B",
+    "src": "levels/las-vegas/level1-lasvegas-containership-b.png",
+    "w": 335,
+    "h": 137,
+    "kind": "prop"
+   },
+   {
+    "name": "ContainerTrash A",
+    "src": "levels/las-vegas/level1-lasvegas-containertrash-a.png",
+    "w": 93,
+    "h": 69,
+    "kind": "prop"
+   },
+   {
+    "name": "SchoolBUS",
+    "src": "levels/las-vegas/level1-lasvegas-schoolbus.png",
+    "w": 271,
+    "h": 121,
+    "kind": "prop"
+   },
+   {
+    "name": "ShopingCar",
+    "src": "levels/las-vegas/level1-lasvegas-shopingcar.png",
+    "w": 48,
+    "h": 70,
+    "kind": "prop"
+   },
+   {
+    "name": "Sign A",
+    "src": "levels/las-vegas/level1-lasvegas-sign-a.png",
+    "w": 125,
+    "h": 239,
+    "kind": "sign",
+    "face": [
+     8,
+     13,
+     109,
+     60
+    ]
+   },
+   {
+    "name": "Sign B",
+    "src": "levels/las-vegas/level1-lasvegas-sign-b.png",
+    "w": 125,
+    "h": 239,
+    "kind": "sign",
+    "face": [
+     8,
+     13,
+     109,
+     60
+    ]
+   },
+   {
+    "name": "Sign C",
+    "src": "levels/las-vegas/level1-lasvegas-sign-c.png",
+    "w": 114,
+    "h": 209,
+    "kind": "sign",
+    "face": [
+     14,
+     15,
+     93,
+     33
+    ]
+   },
+   {
+    "name": "Sign D",
+    "src": "levels/las-vegas/level1-lasvegas-sign-d.png",
+    "w": 143,
+    "h": 249,
+    "kind": "sign",
+    "face": [
+     23,
+     13,
+     112,
+     66
+    ]
+   },
+   {
+    "name": "Sign E",
+    "src": "levels/las-vegas/level1-lasvegas-sign-e.png",
+    "w": 155,
+    "h": 206,
+    "kind": "sign",
+    "face": [
+     19,
+     56,
+     127,
+     31
+    ]
+   },
+   {
+    "name": "Sign F",
+    "src": "levels/las-vegas/level1-lasvegas-sign-f.png",
+    "w": 125,
+    "h": 239,
+    "kind": "sign",
+    "face": [
+     8,
+     13,
+     109,
+     60
+    ]
+   },
+   {
+    "name": "Sign G",
+    "src": "levels/las-vegas/level1-lasvegas-sign-g.png",
+    "w": 143,
+    "h": 249,
+    "kind": "sign",
+    "face": [
+     23,
+     13,
+     112,
+     66
+    ]
+   },
+   {
+    "name": "Sign H",
+    "src": "levels/las-vegas/level1-lasvegas-sign-h.png",
+    "w": 125,
+    "h": 239,
+    "kind": "sign",
+    "face": [
+     8,
+     13,
+     109,
+     60
+    ]
+   },
+   {
+    "name": "Sign I",
+    "src": "levels/las-vegas/level1-lasvegas-sign-i.png",
+    "w": 143,
+    "h": 249,
+    "kind": "sign",
+    "face": [
+     23,
+     13,
+     112,
+     66
+    ]
+   },
+   {
+    "name": "Prop 1",
+    "src": "levels/las-vegas/level1-prop-1.png",
+    "w": 55,
+    "h": 66,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 2",
+    "src": "levels/las-vegas/level1-prop-2.png",
+    "w": 148,
+    "h": 24,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 3",
+    "src": "levels/las-vegas/level1-prop-3-1.png",
+    "w": 69,
+    "h": 52,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 4",
+    "src": "levels/las-vegas/level1-prop-4.png",
+    "w": 163,
+    "h": 103,
+    "kind": "prop"
+   },
+   {
+    "name": "Prop 5",
+    "src": "levels/las-vegas/level1-prop-5.png",
+    "w": 135,
+    "h": 43,
+    "kind": "prop"
+   },
+   {
+    "name": "Security camera",
+    "src": "levels/school/anim/security-camera.png",
+    "w": 15,
+    "h": 13,
+    "kind": "prop",
+    "frames": 4,
+    "fps": 6,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Doors",
+    "src": "levels/school/anim/skool-doors.png",
+    "w": 62,
+    "h": 51,
+    "kind": "prop",
+    "frames": 5,
+    "fps": 8,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   {
+    "name": "Slot machine",
+    "src": "levels/las-vegas/slot-machine.png",
+    "w": 75,
+    "h": 81,
+    "kind": "prop"
+   },
+   {
+    "name": "Slot machine (run)",
+    "src": "levels/las-vegas/slot-machine.png",
+    "w": 75,
+    "h": 81,
+    "kind": "prop",
+    "auto": true
+   },
+   {
+    "name": "SKAPA token",
+    "src": "levels/las-vegas/skapa-token.png",
+    "w": 26,
+    "h": 26,
+    "kind": "prop",
+    "frames": 16,
+    "fps": 12,
+    "token": true
+   }
+  ],
+  "placed": [
+   {
+    "p": "Sign H",
+    "x": 40,
+    "y": 40
+   },
+   {
+    "p": "Sign I",
+    "x": 560,
+    "y": 30
+   },
+   {
+    "p": "SchoolBUS",
+    "x": 720,
+    "y": 180
+   },
+   {
+    "p": "Prop 4",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "p": "Slot machine (run)",
+    "x": 1500,
+    "y": 231,
+    "s": 0.85
+   },
+   {
+    "p": "Slot machine (run)",
+    "x": 1720,
+    "y": 231,
+    "s": 0.85
+   },
+   {
+    "p": "Slot machine (run)",
+    "x": 1940,
+    "y": 231,
+    "s": 0.85
+   },
+   {
+    "p": "SKAPA token",
+    "x": 760,
+    "y": 252,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1010,
+    "y": 252,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1260,
+    "y": 252,
+    "s": 1
+   }
+  ],
+  "ref": "levels/las-vegas/reference.png",
+  "slotRun": {
+   "machines": [
+    1500,
+    1720,
+    1940
+   ],
+   "ground": 300,
+   "mscale": 0.85,
+   "zscale": 1,
+   "bonus": "vegas-bonus",
+   "winChance": 0.75
+  },
+  "spots": [
+   {
+    "name": "Slot machines",
+    "x": 1760,
+    "y": 250,
+    "zoom": 1.6
+   }
+  ],
+  "run": {
+   "label": "Play slot bonus"
+  },
+  "ensure": [
+   {
+    "p": "SKAPA token",
+    "x": 760,
+    "y": 252,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1010,
+    "y": 252,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1260,
+    "y": 252,
+    "s": 1
+   }
+  ],
+  "story": {
+   "tokens": 3,
+   "ground": 300
+  },
+  "drop": [
+   "Blue token",
+   "Pink token"
+  ],
+  "intro": {
+   "cam": 0,
+   "hold": 3,
+   "zoom": {
+    "z": 2,
+    "x": 450,
+    "y": 250
+   },
+   "actor": {
+    "x": 432,
+    "y": 228,
+    "scale": 1,
+    "start": 0.6,
+    "steps": [
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "fps": 10,
+      "dur": 2.6,
+      "vy": 27.7,
+      "depth": [
+       0.375,
+       1
+      ]
+     },
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "free": true,
+      "dur": 9999,
+      "area": [
+       120,
+       640,
+       250,
+       304
+      ]
+     }
+    ]
+   }
+  }
  },
  {
   "id": "vegas-bonus",
@@ -4642,6 +3984,665 @@
   },
   "drop": [
    "Prop 3"
+  ]
+ },
+ {
+  "id": "krasnodar",
+  "name": "Krasnodar",
+  "w": 1184,
+  "h": 361,
+  "bg": "#7f6f8f",
+  "layers": [
+   {
+    "name": "Sky",
+    "src": [
+     "levels/krasnodar/dhf-russia-sky.png"
+    ],
+    "y": 0,
+    "anchor": "top",
+    "speed": 0.05,
+    "fps": 0
+   },
+   {
+    "name": "Clouds",
+    "src": [
+     "levels/krasnodar/dhf-russia-clouds.png"
+    ],
+    "y": 0,
+    "anchor": "top",
+    "speed": 0.12,
+    "fps": 0
+   },
+   {
+    "name": "Back buildings",
+    "src": [
+     "levels/krasnodar/dhf-russia-backbuildings.png"
+    ],
+    "y": 260,
+    "anchor": "bottom",
+    "speed": 0.4,
+    "fps": 0
+   },
+   {
+    "name": "Street",
+    "src": [
+     "levels/krasnodar/dhf-russia-base-1.png",
+     "levels/krasnodar/dhf-russia-base-2.png",
+     "levels/krasnodar/dhf-russia-base-3.png",
+     "levels/krasnodar/dhf-russia-base-4.png",
+     "levels/krasnodar/dhf-russia-base-5.png",
+     "levels/krasnodar/dhf-russia-base-6.png"
+    ],
+    "y": 361,
+    "anchor": "bottom",
+    "speed": 1.0,
+    "fps": 0
+   }
+  ],
+  "pieces": [
+   {
+    "name": "Obstacle 1",
+    "src": "levels/krasnodar/dhf-russia-obstacle-1.png",
+    "w": 217,
+    "h": 35,
+    "kind": "prop"
+   },
+   {
+    "name": "Obstacle 2",
+    "src": "levels/krasnodar/dhf-russia-obstacle-2.png",
+    "w": 83,
+    "h": 42,
+    "kind": "prop"
+   },
+   {
+    "name": "Obstacle 3",
+    "src": "levels/krasnodar/dhf-russia-obstacle-3.png",
+    "w": 123,
+    "h": 49,
+    "kind": "prop"
+   },
+   {
+    "name": "Obstacle 4",
+    "src": "levels/krasnodar/dhf-russia-obstacle-4.png",
+    "w": 143,
+    "h": 32,
+    "kind": "prop"
+   },
+   {
+    "name": "Obstacle 5",
+    "src": "levels/krasnodar/dhf-russia-obstacle-5.png",
+    "w": 94,
+    "h": 35,
+    "kind": "prop"
+   },
+   {
+    "name": "Obstacle 6",
+    "src": "levels/krasnodar/dhf-russia-obstacle-6.png",
+    "w": 69,
+    "h": 37,
+    "kind": "prop"
+   },
+   {
+    "name": "Obstacle 7",
+    "src": "levels/krasnodar/dhf-russia-obstacle-7.png",
+    "w": 146,
+    "h": 60,
+    "kind": "prop"
+   },
+   {
+    "name": "Security camera",
+    "src": "levels/school/anim/security-camera.png",
+    "w": 15,
+    "h": 13,
+    "kind": "prop",
+    "frames": 4,
+    "fps": 6,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Doors",
+    "src": "levels/school/anim/skool-doors.png",
+    "w": 62,
+    "h": 51,
+    "kind": "prop",
+    "frames": 5,
+    "fps": 8,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   {
+    "name": "Coin",
+    "src": "levels/vegas-bonus/coin-gold.png",
+    "w": 22,
+    "h": 22,
+    "kind": "prop",
+    "frames": 16,
+    "fps": 14
+   },
+   {
+    "name": "SKAPA token",
+    "src": "levels/las-vegas/skapa-token.png",
+    "w": 26,
+    "h": 26,
+    "kind": "prop",
+    "frames": 16,
+    "fps": 12,
+    "token": true
+   }
+  ],
+  "placed": [],
+  "intro": {
+   "cam": 0,
+   "hold": 3,
+   "zoom": {
+    "z": 2,
+    "x": 340,
+    "y": 255
+   },
+   "actor": {
+    "x": 330,
+    "y": 300,
+    "scale": 1,
+    "start": 0.3,
+    "steps": [
+     {
+      "path": "preloaded/models/zeke/r16-crash-crash-on-ramp.png",
+      "frames": 16,
+      "seq": [
+       11
+      ],
+      "dur": 2.2,
+      "oy": 18
+     },
+     {
+      "path": "preloaded/models/zeke/r16-crash-crash-on-ramp.png",
+      "frames": 16,
+      "fps": 8,
+      "seq": [
+       11,
+       10,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4,
+       3,
+       2,
+       1,
+       0
+      ],
+      "dur": 1.7,
+      "oy": 18
+     },
+     {
+      "path": "preloaded/models/zeke/x328-walk.png",
+      "frames": 8,
+      "free": true,
+      "dur": 9999,
+      "area": [
+       120,
+       640,
+       250,
+       318
+      ]
+     }
+    ]
+   }
+  },
+  "ensure": [
+   {
+    "p": "Coin",
+    "x": 760,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 788,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 816,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 844,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 872,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 900,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1460,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1488,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1516,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1544,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1572,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 1600,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2160,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2188,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2216,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2244,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2272,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2300,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2860,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2888,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2916,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2944,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 2972,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "Coin",
+    "x": 3000,
+    "y": 262,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1180,
+    "y": 256,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 1880,
+    "y": 256,
+    "s": 1
+   },
+   {
+    "p": "SKAPA token",
+    "x": 2580,
+    "y": 256,
+    "s": 1
+   }
+  ],
+  "story": {
+   "tokens": 3
+  }
+ },
+ {
+  "id": "big-ramp",
+  "name": "Big Ramp",
+  "w": 1536,
+  "h": 512,
+  "bg": "#7a6a6e",
+  "layers": [
+   {
+    "name": "Sky",
+    "src": [
+     "levels/big-ramp/dhf-bigramp-sky.png"
+    ],
+    "y": 0,
+    "anchor": "top",
+    "speed": 0.05,
+    "fps": 0
+   },
+   {
+    "name": "Clouds",
+    "src": [
+     "levels/big-ramp/dhf-bigramp-clouds.png"
+    ],
+    "y": 40,
+    "anchor": "top",
+    "speed": 0.12,
+    "fps": 0
+   },
+   {
+    "name": "Beach",
+    "src": [
+     "levels/big-ramp/dhf-bigramp-beach.png"
+    ],
+    "y": 455,
+    "anchor": "bottom",
+    "speed": 0.4,
+    "fps": 0
+   },
+   {
+    "name": "Floor",
+    "src": [
+     "levels/big-ramp/dhf-bigramp-floor.png"
+    ],
+    "y": 512,
+    "anchor": "bottom",
+    "speed": 1.0,
+    "fps": 0
+   }
+  ],
+  "pieces": [
+   {
+    "name": "Sun",
+    "src": "levels/big-ramp/dhf-bigramp-sun.png",
+    "w": 480,
+    "h": 480,
+    "kind": "prop"
+   },
+   {
+    "name": "Stadium",
+    "src": "levels/big-ramp/dhf-bigramp-stadium.png",
+    "w": 690,
+    "h": 120,
+    "kind": "prop"
+   },
+   {
+    "name": "Ramp 1",
+    "src": "levels/big-ramp/dhf-bigramp-ramp-1.png",
+    "w": 448,
+    "h": 378,
+    "kind": "prop"
+   },
+   {
+    "name": "Ramp 2",
+    "src": "levels/big-ramp/dhf-bigramp-ramp-2.png",
+    "w": 502,
+    "h": 238,
+    "kind": "prop"
+   },
+   {
+    "name": "Ramp 3",
+    "src": "levels/big-ramp/dhf-bigramp-ramp-3.png",
+    "w": 502,
+    "h": 173,
+    "kind": "prop"
+   },
+   {
+    "name": "Ramp 4",
+    "src": "levels/big-ramp/dhf-bigramp-ramp-4.png",
+    "w": 603,
+    "h": 173,
+    "kind": "prop"
+   },
+   {
+    "name": "Bar",
+    "src": "levels/big-ramp/dhf-bigramp-bar.png",
+    "w": 58,
+    "h": 60,
+    "kind": "prop"
+   },
+   {
+    "name": "Security camera",
+    "src": "levels/school/anim/security-camera.png",
+    "w": 15,
+    "h": 13,
+    "kind": "prop",
+    "frames": 4,
+    "fps": 6,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Doors",
+    "src": "levels/school/anim/skool-doors.png",
+    "w": 62,
+    "h": 51,
+    "kind": "prop",
+    "frames": 5,
+    "fps": 8,
+    "seq": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "placed": [
+   {
+    "p": "Sun",
+    "x": 1120,
+    "y": 10
+   },
+   {
+    "p": "Stadium",
+    "x": 440,
+    "y": 340
+   },
+   {
+    "p": "Ramp 1",
+    "x": 20,
+    "y": 134
+   },
+   {
+    "p": "Ramp 4",
+    "x": 860,
+    "y": 339
+   }
   ]
  }
 ]
