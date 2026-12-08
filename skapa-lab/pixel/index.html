@@ -258,6 +258,12 @@
   @media(max-width:700px){.dwmain{flex-direction:column}.dwtools{flex:0 0 auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px;gap:8px}.dwtools .dwx{display:none}.dwtools .tl{flex:1 1 100%;overflow-x:auto}.dwtools .dwpal{flex:1 1 100%;overflow-x:auto;padding:2px}
     .dwtools .tl{display:flex}.dwtools .tl button{padding:10px 12px;white-space:nowrap}.dwpal{display:flex}.dwpal span{flex:0 0 30px;height:30px}.dwtools label{white-space:nowrap}.dwtools>*{flex:0 0 auto}.dwstrip .fr{flex-basis:54px;height:54px}.dwbar label{display:none}}
   .anline{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#000;border:1px solid var(--line);border-radius:12px;min-height:118px;align-items:stretch}
+  .ansug{display:flex;gap:8px;overflow-x:auto;padding:8px;background:#0a0a0a;border:1px solid var(--line);border-radius:12px;min-height:76px;align-items:stretch}
+  .ansug .sug{flex:0 0 62px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:4px 4px 3px;cursor:pointer;text-align:center}
+  .ansug .sug:first-child{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .ansug .sug .th{height:46px;display:flex;align-items:center;justify-content:center;background:#1b1b23;border-radius:7px}
+  .ansug .sug img{max-height:42px;max-width:92%;image-rendering:pixelated}
+  .ansug .sug .nm{font-size:9px;line-height:1.15;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .clip{flex:0 0 104px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;position:relative;text-align:center}
   .clip.on{border-color:var(--accent);background:#2fd6511c}.clip.live{box-shadow:0 0 0 2px var(--accent2)}
   .clip .th{height:56px;display:flex;align-items:center;justify-content:center;background:#1b1b23;border-radius:7px}.clip img{max-height:52px;max-width:92%;image-rendering:pixelated}
@@ -452,6 +458,7 @@
         <div class="box"><div class="lbl"><span>Preview</span><span id="anInfo"></span></div><div class="checker" id="anStage" style="min-height:300px"><canvas id="anCv"></canvas></div></div>
         <div class="controls"><button class="small" id="anPlay">❚❚ Pause</button><label>FPS <input type="range" id="anFps" min="1" max="24" value="10"></label><span id="anFpsV">10</span><label>Frame <input type="range" id="anScrub" min="0" max="0" value="0" style="width:200px"></label><label>Zoom <input type="range" id="anZoom" min="1" max="10" value="5"></label></div>
         <div class="controls" id="anBgRow"><label title="Play the animation in front of a level">Background <select id="anBg" style="width:auto"><option value="">None</option></select></label><span id="anBgOpts" hidden><label title="Where in the level">Spot <input type="range" id="anBgX" min="0" max="1000" value="0" style="width:180px"></label><label title="Where his feet touch the ground">Ground <input type="range" id="anBgY" min="0" max="400" value="300" style="width:120px"></label><label><input type="checkbox" id="anBgGif" checked> In the GIF</label></span></div>
+        <div id="anSugWrap" hidden style="margin-top:16px"><div class="lbl" style="margin-bottom:6px"><span>Smooth next pose</span><span class="muted" style="text-transform:none;letter-spacing:0;font-size:11px">· poses that connect with where the chain ends · tap to add</span></div><div class="ansug" id="anSuggest"></div></div>
         <h3 style="margin-top:18px">Chain <span class="muted" style="text-transform:none;letter-spacing:0;font-size:11px">· clips play left to right · tap one to edit it</span></h3>
         <div class="anline" id="anLine"></div>
         <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="tag">Quick starts</span><span class="chips" id="anPresets" style="margin:0"></span></div>
@@ -2007,7 +2014,23 @@ window.Anim=(()=>{
       <div class="anrow">Nudge up / down <input type="number" data-k="dy" min="-200" max="200" value="${c.dy||0}"></div>
       <div class="row" style="flex-wrap:wrap;margin:8px 0;font-size:13px;gap:12px"><label><input type="checkbox" data-b="mir" ${c.mir?'checked':''}> Flip (face the other way)</label><label><input type="checkbox" data-b="rev" ${c.rev?'checked':''}> Play backwards</label><label><input type="checkbox" data-b="pp" ${c.pp?'checked':''}> Forward then back</label></div>
       <div class="row" style="flex-wrap:wrap"><button class="small" data-act="left">◂ Earlier</button><button class="small" data-act="right">Later ▸</button><button class="small" data-act="dup">Duplicate</button><button class="small" data-act="del">Remove</button></div>`}
-  function refresh(){flatten();renderLine();renderClip();paint();renderSaved()}
+  /* ---- smooth-next suggestions: rank poses whose FIRST frame best matches where the chain ends ---- */
+  const miniCache=new Map();
+  function miniFrom(src,sx,fw,fh,mir){const N=28,k=document.createElement('canvas');k.width=N;k.height=N;const x=k.getContext('2d');x.imageSmoothingEnabled=false;
+    const sc=Math.min(N/fw,N/fh),dw=fw*sc,dh=fh*sc,px=(N-dw)/2,py=N-dh;
+    if(mir){x.save();x.translate(px+dw,py);x.scale(-1,1);x.drawImage(src,sx,0,fw,fh,0,0,dw,dh);x.restore()}else x.drawImage(src,sx,0,fw,fh,px,py,dw,dh);
+    const d=x.getImageData(0,0,N,N).data,out=new Float32Array(N*N*2);
+    for(let i=0,p=0;i<d.length;i+=4,p++){const a=d[i+3]/255;out[p*2]=a;out[p*2+1]=a*(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255}return out}
+  function miniFirst(sh){let m=miniCache.get(sh.path);if(m)return m;const f=Math.max(1,sh.frames||1),fw=Math.floor(sh.w/f);m=miniFrom(srcOf(sh),0,fw,sh.h,false);miniCache.set(sh.path,m);return m}
+  function miniDiff(a,b){let s=0;for(let i=0;i<a.length;i+=2)s+=2*Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1]);return s}
+  function renderSuggest(){const wrap=$('anSugWrap');if(!A.frames.length){wrap.hidden=true;return}
+    const F=A.frames[A.frames.length-1],last=miniFrom(F.src,F.sx,F.fw,F.fh,F.mir),
+      ch=((A.clips[0]&&sheetOf(A.clips[0]))||{}).char||A.char,
+      lastPath=((A.clips[A.clips.length-1]&&sheetOf(A.clips[A.clips.length-1]))||{}).path,
+      scored=S.sheets.filter(s=>s.char===ch).map(s=>({s,d:miniDiff(last,miniFirst(s))+(s.path===lastPath?1e7:0)})).sort((a,b)=>a.d-b.d).slice(0,10);
+    wrap.hidden=false;
+    $('anSuggest').innerHTML=scored.map(({s})=>`<div class="sug" data-p="${s.id}" title="${esc(s.name)} · ${s.frames}f — tap to add"><div class="th"><img src="${thumb(s)}" alt=""></div><div class="nm">${esc(short(s.name))}</div></div>`).join('')||'<div class="muted">No matches</div>'}
+  function refresh(){flatten();renderLine();renderClip();paint();renderSaved();renderSuggest()}
   function renderSaved(){$('anSaved').innerHTML='<option value="">Saved animations…</option>'+A.saved.map((a,i)=>`<option value="${i}">${esc(a.name)} (${a.clips.length})</option>`).join('')}
   function renderPick(){const chars=[...new Set(S.sheets.map(s=>s.char))];if(!chars.includes(A.char))A.char=chars[0]||'';
     $('anChars').innerHTML=chars.map(c=>`<span class="chip ${c===A.char?'on':''}" data-c="${esc(c)}">${esc(c)}</span>`).join('');
@@ -2041,6 +2064,7 @@ window.Anim=(()=>{
   $('anChars').onclick=e=>{const c=e.target.closest('[data-c]');if(c){A.char=c.dataset.c;renderPick()}};
   $('anSearch').oninput=renderPick;
   $('anPick').onclick=e=>{const t=e.target.closest('[data-p]');if(t)add(S.sheets[+t.dataset.p])};
+  $('anSuggest').onclick=e=>{const t=e.target.closest('[data-p]');if(t)add(S.sheets[+t.dataset.p])};
   $('anLine').onclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;A.sel=+c.dataset.i;const at=A.frames.findIndex(F=>F.ci===A.sel);if(at>=0)A.frame=at;renderLine();renderClip();paint()};
   $('anClip').addEventListener('input',e=>{const c=A.clips[A.sel];if(!c)return;const t=e.target;if(t.dataset.k){const v=parseInt(t.value,10);if(isNaN(v))return;c[t.dataset.k]=v;if(t.dataset.k==='from'&&c.to<c.from)c.to=c.from}else if(t.dataset.b)c[t.dataset.b]=t.checked;else return;flatten();renderLine();paint()});
   $('anClip').addEventListener('click',e=>{const a=e.target.dataset.act,i=A.sel;if(!a||i<0)return;
@@ -2066,7 +2090,7 @@ window.Anim=(()=>{
     c.toBlob(async b=>{const ok=await addImage(b,`made/${name}-${Date.now()}.png`,{char:ch,name,folder:ch+' · My animations',frames:A.frames.length});if(ok){CANON={};renderChips();renderList();renderPick();toast(`"${name}" is in Characters under ${ch} · My animations`)}},'image/png')};
   $('toChain').onclick=()=>{if(!S.cur)return;add(S.cur);toast(`Added "${S.cur.name}" to the chain (Animate tab)`)};
   function frameCanvases(){flatten();return A.frames.map(F=>{const c=document.createElement('canvas');c.width=A.W;c.height=A.H;drawFrame(c.getContext('2d'),F,0);return c})}
-  return{add,srcOf,frameCanvases,char:()=>{const f=A.clips[0]&&sheetOf(A.clips[0]);return f?f.char:A.char},open(){A.open=true;srcCache.clear();bgLoad();renderPick();renderPresets();refresh();requestAnimationFrame(loop);if(window.Draw)Draw.listSaved()},close(){A.open=false}};
+  return{add,srcOf,frameCanvases,char:()=>{const f=A.clips[0]&&sheetOf(A.clips[0]);return f?f.char:A.char},open(){A.open=true;srcCache.clear();miniCache.clear();bgLoad();renderPick();renderPresets();refresh();requestAnimationFrame(loop);if(window.Draw)Draw.listSaved()},close(){A.open=false}};
 })();
 
 ;(()=>{const m=document.getElementById('mtabs');if(!m)return;m.onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.body.dataset.mtab=t;m.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.t===t));const a=document.querySelector('main>aside.right');if(t==='r'&&a)a.scrollTop=0};
