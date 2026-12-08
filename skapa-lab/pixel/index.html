@@ -1335,7 +1335,7 @@ const Levels=(()=>{
     if(tt<walk0){zx=from+(wx+sp3[0]-from)*(tt/walk0);const back=wx+sp3[0]<from;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,back))}
     else{tt-=walk0;let px=wx+sp3[0],done=0,tot=8;
       for(let si=0;si<segs.length&&shown==null;si++){const [ox,cl]=segs[si],tx=wx+ox;
-        if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false));shown=1;break}tt-=step}
+        if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);reveal=done/tot;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false));shown=1;break}tt-=step}
         px=tx;const len=cl.length*clip;if(tt<len){const ar=Math.floor((tt%clip)*8)%2;Z.push(()=>cutPut(c,CZ+'x332-back-walk.png',8,ar,tx,fy+ar,false));reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
       if(shown==null){reveal=1;const out=tt;if(C.next&&!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();C.next(px)})}
         if(C.next){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,0,px,fy-15,false))}else if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
