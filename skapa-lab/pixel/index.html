@@ -1377,10 +1377,9 @@ const Levels=(()=>{
     const sx=(u<3.5?W+10-(W-30)*ease(u/3.5):20)-(L.story&&u>25.4?Math.pow(u-25.4,2)*55:0),ty=214;
     const open=u<22.3?0:L.story&&u>24.6?Math.max(0,1-(u-24.6)/.5):Math.min(1,(u-22.3)/.5);const tr=cutTrain(open,u>22.5);if(tr){c.drawImage(tr,Math.round(sx),ty-tr.height);drawTrainLed(c,Math.round(sx),ty-tr.height,u)}
     /* Zia flies in to Zeke, rides beside the train, ducks out left, then loops back writing LOVE YOU in the sky like her points fly-by */
-    if(u>2.2&&u<6.5){const p=ease((u-2.2)/4.3),zx=W+50-(W+50-(sx+150))*p,zy=92+Math.sin(u*2.2)*5;
-      if(u<3.4){const al=Math.min(1,(u-2.2)/.7);cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),zx,zy,false,al)}  /* appear, face to camera */
-      else cutPut(c,CI+'39-angel-flying-03.png',12,Math.floor(u*12),zx,zy,false)}                                       /* turn and glide across the sky */
-    else if(u>=6.5&&u<9.6){const zx=(sx+150)-(u>9?Math.pow((u-9)/.6,2)*(sx+210):0);cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),zx,92+Math.sin(u*2.2)*5,false)}
+    if(u>2.2&&u<4.8){const p=ease((u-2.2)/2.6),zx=W+50-(W+50-(sx+150))*p,zy=92+Math.sin(u*2.2)*5,al=Math.min(1,(u-2.2)/.5);cutPut(c,CI+'39-angel-flying-03.png',12,Math.floor(u*12),zx,zy,false,al)}  /* dynamic glide in */
+    else if(u>=4.8&&u<6.4){cutPut(c,CI+'37-angel-flying-01.png',12,Math.floor(u*12),sx+150,92+Math.sin(u*2.2)*5,false)}                                                              /* turn to face Zeke */
+    else if(u>=6.4&&u<9.6){const uu=u-6.4,zy=(92+Math.sin(u*2.2)*5)-Math.pow(uu/3.2,2)*300;cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),sx+150,zy,false)}                 /* fly up and out */
     const SW=[40,78,93,115,139,161,185,209,233,253,275,299,316,335,353,371,391,409,424,443,458,476,492,509,526,547,565,590,640,700,700,700,700,700],ox=-30,oy=-8;
     if(u>9.8&&u<15){const k=Math.min(33,Math.floor((u-9.8)*12)),txt=fimg('levels/train-tracks/zia/love-you-cloud.png'),tx=ox+200,ty=oy+60;
       if(txt){const rev=Math.max(0,Math.min(txt.width,ox+SW[k]-tx-6)),al=u<13.4?1:Math.max(0,1-(u-13.4)/1.6),drift=u>12.6?(u-12.6)*6:0;
