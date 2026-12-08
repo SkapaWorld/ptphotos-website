@@ -2014,7 +2014,7 @@
     "name": "Station wall",
     "src": "levels/train-tracks/station-wall-blank.png",
     "w": 161,
-    "h": 48,
+    "h": 74,
     "kind": "sign",
     "wall": true,
     "fixed": true,
@@ -2022,7 +2022,7 @@
      0,
      0,
      161,
-     48
+     74
     ],
     "orig": "levels/train-tracks/skapa-graffiti.png",
     "paintFeet": 205
@@ -2038,7 +2038,7 @@
    {
     "p": "Station wall",
     "x": 136,
-    "y": 118,
+    "y": 92,
     "s": 1,
     "blank": true
    }
