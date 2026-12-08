@@ -1134,7 +1134,7 @@ const Levels=(()=>{
       /* coins stay hidden until Zeke is on his board */
       if((pc.name==='Coin'||pc.token)&&i>=0&&L.cur.intro&&L.cur.intro.actor&&L.cur.intro.actor.steps.some(q=>q.free)&&!(L.free&&L.free.riding))return;
       if(L.story&&L.story.lv===L.cur.id&&pc.token&&i>=0){if(L.story.gotT.has(i))return;if(L.rideX!=null&&!L.cut&&!L.run&&x<L.rideX+4&&x>L.rideX-40){L.story.gotT.add(i);L.story.tokens++;coinSound();storyHud();if(L.story.tokens>=L.story.need&&!L.story.slot){L.story.slot=true;(L.cur.id==='krasnodar'?storyHeli:storySlot)()}return}}
-      if(L.story&&L.story.lv===L.cur.id&&pc.name==='Coin'&&i>=0){if(L.story.got.has(i))return;if(L.rideX!=null&&!L.cut&&x<L.rideX+4&&x>L.rideX-40){L.story.got.add(i);L.story.coins++;coinSound();storyHud();if(L.cur.id==='school'&&L.story.coins>=L.story.goal&&!L.story.done){L.story.done=true;storyGoal()}return}}
+      if(L.story&&L.story.lv===L.cur.id&&pc.name==='Coin'&&i>=0){if(L.story.got.has(i))return;if(L.rideX!=null&&!L.cut&&x<L.rideX+4&&x>L.rideX-40&&(pl.y>=240||(L.free&&(L.free.hopY||0)>12))){L.story.got.add(i);L.story.coins++;coinSound();storyHud();if(L.cur.id==='school'&&L.story.coins>=L.story.goal&&!L.story.done){L.story.done=true;storyGoal()}return}}
       if(L.run&&L.run.collect&&L.run.state==='ride'&&pc.name==='Exit portal'&&!L.run.done&&x<L.run.rx-10&&x>L.run.rx-140){L.run.done=true;L.run.state='done';L.run.msg='';$('lvPlay').checked=false;L.run.total=st().placed.filter(q=>q.p==='Coin').length;hudSet()}
       let fi2=fi;if(pc.once&&nf>1){const pass=cm=>Math.floor((cm*psp-pl.x+W)/ww);if(pass(L.cam)!==pass(L.introCam!=null?L.introCam:L.cam))fi2=(pc.seq||[0])[0]}
       c.save();if(pl.flip){c.translate(x+w,pl.y);c.scale(-1,1);c.drawImage(im,fi2*fw,0,fw,im.height,0,0,w,h)}else c.drawImage(im,fi2*fw,0,fw,im.height,x,pl.y,w,h);c.restore();
@@ -1428,25 +1428,27 @@ const Levels=(()=>{
   /* free walk: at the start of a level you steer Zeke around on foot (arrows or the ◀ ▶ buttons, ↑ ↓ on a keyboard);
      double-tap the scene, press Skate or the space bar and he kicks up his board and the level starts rolling */
   function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
-    if(F.riding){const tk=skateTrick(F,now);cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
-    if(F.kick!=null){const f=Math.min(14,3+Math.floor((now-F.kick)/100));cutPut(c,CZ+'r14-big-ramp-start.png',15,f,F.x-L.cam*sp+8,F.y,false);
-      if(f>=14&&now-F.kick>1300){F.riding=true;F.rx=Math.round(F.x-L.cam*sp+8);L.rideX=F.rx;$('lvSkate').hidden=true;$('lvFreeHelp').hidden=true;L.holdUntil=0;$('lvPlay').checked=true;try{introZoomEnd()}catch(e){}}return}
+    if(F.riding){airTrigger(F,now,sp);const tk=skateAnim(F,now);cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
+    if(F.kick!=null){const f=Math.min(14,3+Math.floor((now-F.kick)/50));cutPut(c,CZ+'r14-big-ramp-start.png',15,f,F.rx,F.y,false);
+      if(f>=14&&now-F.kick>560){F.riding=true;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
     const hx=L.hold||0,vy=L.vhold||0,v=58;F.x=Math.max(A[0],Math.min(A[1],F.x+hx*v*dt));F.y=Math.max(A[2],Math.min(A[3],F.y+vy*v*.7*dt));
     if(hx)F.dir=hx<0?'left':'right';else if(vy)F.dir=vy<0?'up':'down';const moving=hx||vy,fr=moving?Math.floor(now/90):0;
     const path=F.dir==='up'?'x332-back-walk.png':F.dir==='down'?'x328-walk.png':'x330-side-walk.png';cutPut(c,CZ+path,8,fr,F.x-L.cam*sp,F.y,F.dir==='left')}
-  /* while he is skating, pop a trick now and then — ollies first, then heelflips, then the bigger flips as the run builds */
-  const TRICKS={ollie:{path:'63-ollie-no-shadow.png',n:14,ms:44,hop:11},heel:{path:'62-heelflip-no-shadow.png',n:14,ms:42,hop:15},big:{path:'x288-zeke-heelflip-me-no-back.png',n:11,ms:46,hop:20}};
-  function skateTrick(F,now){
+  /* he just rides and collects coins on the ground; when a coin is up in the air he ollies to grab it */
+  const TRICKS={ollie:{path:'63-ollie-no-shadow.png',n:14,ms:40,hop:26},heel:{path:'62-heelflip-no-shadow.png',n:14,ms:40,hop:26}};
+  function skateAnim(F,now){
     if(F.trick){const e=now-F.trick.t0,fi=Math.floor(e/F.trick.ms);
-      if(fi<F.trick.n){const oy=Math.round(Math.sin(Math.min(1,fi/(F.trick.n-1))*Math.PI)*F.trick.hop);return{path:F.trick.path,n:F.trick.n,fi,oy}}
-      F.trick=null;F.tnext=now+((F.combo||0)>6?650:1300)+Math.random()*900}
-    if(F.tnext==null)F.tnext=now+1100+Math.random()*1000;
-    if(now>=F.tnext){F.combo=(F.combo||0)+1;const n=F.combo;let key;
-      if(n<3)key='ollie';else if(n<6)key=(n%2)?'heel':'ollie';else{const r=n%3;key=r===0?'big':r===1?'heel':'ollie'}
-      F.trick=Object.assign({t0:now},TRICKS[key]);return{path:F.trick.path,n:F.trick.n,fi:0,oy:0}}
-    return{path:'64-skating-no-shadow.png',n:6,fi:Math.floor(now/100)%6,oy:0};
+      if(fi<F.trick.n){F.hopY=Math.round(Math.sin(Math.min(1,fi/(F.trick.n-1))*Math.PI)*F.trick.hop);return{path:F.trick.path,n:F.trick.n,fi,oy:F.hopY}}
+      F.trick=null}
+    F.hopY=0;return{path:'64-skating-no-shadow.png',n:6,fi:Math.floor(now/100)%6,oy:0};
   }
-  function freeSkate(){const F=L.free;if(!F||F.kick!=null||F.riding)return;F.kick=performance.now()}
+  function airTrigger(F,now,sp){
+    if(F.trick)return;let found=null;
+    (st().placed||[]).forEach((pl,i)=>{if(found)return;const pc=piece(pl);if(!pc||pc.name!=='Coin'||pl.y>=AIRY)return;if(L.story&&L.story.got&&L.story.got.has(i))return;const sx=pl.x-L.cam*sp;if(sx>F.rx+16&&sx<F.rx+66)found=pl});
+    if(found)F.trick=Object.assign({t0:now},found.y<200?TRICKS.heel:TRICKS.ollie);
+  }
+  const AIRY=240;
+  function freeSkate(){const F=L.free;if(!F||F.kick!=null||F.riding)return;F.kick=performance.now();F.rx=Math.round(F.x-L.cam*(street().speed||1)+8);$('lvPlay').checked=true;$('lvSkate').hidden=true;$('lvFreeHelp').hidden=true;L.holdUntil=0}
   function drawIntroActor(c,t,W){if(L.run)return;const it=L.cur.intro,sc=it&&it.actor;if(!sc||!L.t0)return;const now=t||performance.now(),e=(now-L.t0)/1000-(sc.start||0),k=sc.scale||.7,sp=street().speed||1;
     let x=sc.x,y=sc.y,st=0,step=null,ride=false;
     for(const s of sc.steps){if(e<st+s.dur||s.ride){step=s;break}x+=(s.vx||0)*s.dur;y+=(s.vy||0)*s.dur;st+=s.dur}
@@ -1503,7 +1505,7 @@ const Levels=(()=>{
       LX.globalCompositeOperation='copy';LX.drawImage(m,0,0);LX.globalCompositeOperation='source-in';LX.fillStyle=cols[ci];LX.fillRect(0,0,LC.width,LC.height);
       c.save();c.filter='none';c.globalAlpha=Math.max(0,a);c.globalCompositeOperation='lighter';c.drawImage(LC,px,y);c.restore()}}
   function loop(t){if(!L.open)return;raf=requestAnimationFrame(loop);const dt=t-(lastT||t);lastT=t;
-    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6*((L.cur&&L.cur.rideSpeed)||1);if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
+    const sp6=Math.max(1,+$('lvSpeed').value);if($('lvPlay').checked&&!drag&&!pan&&!L.hold&&!(L.free&&!L.free.riding&&L.free.kick==null)&&!(L.holdUntil&&t<L.holdUntil))L.cam+=(L.dir||1)*dt/16*(+$('lvSpeed').value)*0.6*((L.cur&&L.cur.rideSpeed)||1);if(L.hold&&!(L.free&&!L.free.riding))L.cam+=L.hold*dt/16*sp6*1.6;draw(t)}
   // image cache helper: resolve promise values to .__i for sync draw
   const _img=img;
   async function ensure(src){const i=await _img(src);L.imgs[src].__i=i;return i}
