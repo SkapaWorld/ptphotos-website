@@ -1449,11 +1449,11 @@ const Levels=(()=>{
      double-tap the scene, press Skate or the space bar and he kicks up his board and the level starts rolling */
   function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
     if(F.riding){airTrigger(F,now,sp);const tk=skateAnim(F,now);
-      if(F.faceR&&!F.trick){cutPut(c,CZ+'69-skate-06.png',8,Math.floor(now/80)%8,F.rx,F.y,false);return}  /* clean right-facing skate (8f x 96px) */
+      if(F.faceR&&!F.trick){cutPut(c,CZ+'69-skate-06.png',12,Math.floor(now/70)%12,F.rx,F.y,false);return}  /* clean right-facing skate (12f x 64px) */
       cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
     if(F.kick!=null){
       if(F.faceR){/* right-facing kick onto the board (4f x 96px) */
-        const f=Math.min(3,Math.floor((now-F.kick)/105));cutPut(c,CZ+'75-skate-kick-6.png',4,f,F.rx,F.y,false);
+        const f=Math.min(5,Math.floor((now-F.kick)/70));cutPut(c,CZ+'75-skate-kick-6.png',6,f,F.rx,F.y,false);
         if(now-F.kick>420){F.riding=true;F.rideT=now;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
       const f=Math.min(14,3+Math.floor((now-F.kick)/50));cutPut(c,CZ+'r14-big-ramp-start.png',15,f,F.rx,F.y,false);
       if(f>=14&&now-F.kick>560){F.riding=true;F.rideT=now;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
