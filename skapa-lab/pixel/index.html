@@ -1448,13 +1448,11 @@ const Levels=(()=>{
   /* free walk: at the start of a level you steer Zeke around on foot (arrows or the ◀ ▶ buttons, ↑ ↓ on a keyboard);
      double-tap the scene, press Skate or the space bar and he kicks up his board and the level starts rolling */
   function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
-    if(F.riding){airTrigger(F,now,sp);const tk=skateAnim(F,now);
-      if(F.faceR&&!F.trick){cutPut(c,CZ+'68-skate-04.png',9,Math.floor(now/80)%9,F.rx,F.y,false);return}  /* right-facing skate cycle */
-      cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
+    if(F.riding){airTrigger(F,now,sp);const tk=skateAnim(F,now);cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
     if(F.kick!=null){
-      if(F.faceR){/* right-facing kick/step onto the board, facing right */
-        const f=Math.min(3,Math.floor((now-F.kick)/95));cutPut(c,CZ+'74-skate-kick-4.png',4,f,F.rx,F.y,false);
-        if(now-F.kick>420){F.riding=true;F.rideT=now;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
+      if(F.upto){/* walk-up-and-step-onto-board: the 30-frame 2D transition that connects walking into the ride */
+        const f=Math.min(29,Math.floor((now-F.kick)/45));cutPut(c,CZ+'65-uptoskate-no-shadow.png',30,f,F.rx,F.y,false);
+        if(f>=29){F.riding=true;F.rideT=now;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
       const f=Math.min(14,3+Math.floor((now-F.kick)/50));cutPut(c,CZ+'r14-big-ramp-start.png',15,f,F.rx,F.y,false);
       if(f>=14&&now-F.kick>560){F.riding=true;F.rideT=now;L.rideX=F.rx;try{introZoomEnd()}catch(e){}}return}
     const hx=L.hold||0,vy=L.vhold||0,v=58;F.x=Math.max(A[0],Math.min(A[1],F.x+hx*v*dt));F.y=Math.max(A[2],Math.min(A[3],F.y+vy*v*.7*dt));
@@ -1487,9 +1485,8 @@ const Levels=(()=>{
     for(const s of sc.steps){if(e<st+s.dur||s.ride){step=s;break}x+=(s.vx||0)*s.dur;y+=(s.vy||0)*s.dur;st+=s.dur}
     if(!step||e<0)return;const le=Math.max(0,e-st);
     if(step.free||L.free){if(!L.free){L.free={x,y,dir:'down',last:now,area:step.area};$('lvSkate').hidden=false;$('lvFreeHelp').hidden=false;
-        if(step.mount){L.free.automount=true;L.free.faceR=true;/* walk out, turn to face right, then jump onto the board facing right and skate off right */
-          setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)L.free.dir='right'},400);/* stand & turn to the right side */
-          setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)freeSkate()},900)}}drawFree(c,now,W,sp);return}
+        if(step.mount){L.free.automount=true;L.free.upto=true;/* walk out facing front, then the 65-uptoskate walk-up-and-step-on transition -> ride */
+          setTimeout(()=>{if(L.free&&L.free.automount&&L.free.kick==null&&!L.free.riding)freeSkate()},650)}}drawFree(c,now,W,sp);return}
     const sh=sheetByPath(step.path);if(!sh)return;const im=actorImg(step.path);if(!im)return;const n=step.frames||sh.frames||1,fw=sh.w/n;
     let fi=Math.floor(le*(step.fps||10));if(step.seq){fi=step.seq[Math.min(step.seq.length-1,fi)]}else fi=step.once?Math.min(fi,(step.to!=null?step.to:n-1)-(step.from||0)):fi%((step.to!=null?step.to+1:n)-(step.from||0));fi+=step.from||0;
     let sx;if(step.ride){if(L.rideX==null){L.rideX=x-L.cam*sp;setTimeout(introZoomEnd,600)}sx=L.rideX}else{x+=(step.vx||0)*le;y+=(step.vy||0)*le;sx=x-L.cam*sp;L.rideX=null}
