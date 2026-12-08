@@ -1384,10 +1384,10 @@ const Levels=(()=>{
     const sx=(u<3.5?W+10-(W-30)*ease(u/3.5):20)-(L.story&&u>25.4?Math.pow(u-25.4,2)*55:0),ty=214;
     const open=u<22.3?0:L.story&&u>24.6?Math.max(0,1-(u-24.6)/.5):Math.min(1,(u-22.3)/.5);const tr=cutTrain(open,u>22.5);if(tr){c.drawImage(tr,Math.round(sx),ty-tr.height);drawTrainLed(c,Math.round(sx),ty-tr.height,u)}
     /* Zia flies in to Zeke, rides beside the train, ducks out left, then loops back writing LOVE YOU in the sky like her points fly-by */
-    if(u>2.2&&u<4.8){const p=ease((u-2.2)/2.6),zx=W+50-(W+50-(sx+150))*p,zy=92+Math.sin(u*2.2)*5,al=Math.min(1,(u-2.2)/.5);cutPut(c,CI+'39-angel-flying-03.png',12,Math.floor(u*12),zx,zy,false,al)}  /* dynamic glide in */
-    else if(u>=4.8&&u<6.4){cutPut(c,CI+'nft-11-zia-red-classic-camera.png',12,Math.floor(u*12),sx+150,92+Math.sin(u*2.2)*5,false);
-      if(u>6.0){const fa=Math.max(0,1-Math.abs(u-6.12)/.12);if(fa>0){c.save();c.globalAlpha=fa;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.restore()}}}  /* she raises her camera and flashes it before she leaves */
-    else if(u>=6.4&&u<9.6){const uu=u-6.4,zy=(92+Math.sin(u*2.2)*5)-Math.pow(uu/3.2,2)*300;cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),sx+150,zy,false)}                 /* fly up and out */
+    if(u>2.2&&u<6.2){const p=ease(Math.min(1,(u-2.2)/3.6)),zx=-80+(W*0.42+80)*p,zy=96+Math.sin(u*2.2)*6,al=Math.min(1,(u-2.2)/.4);
+      cutPut(c,CI+'nft-11-zia-red-classic-camera.png',12,Math.floor(u*12),zx,zy,true,al);  /* mirrored camera pose, flies in from the left */
+      if(u>5.95){const fa=Math.max(0,1-Math.abs(u-6.05)/.12);if(fa>0){c.save();c.globalAlpha=fa;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.restore()}}}  /* takes the photo */
+    else if(u>=6.2&&u<9.6){const uu=u-6.2,zy=(96+Math.sin(u*2.2)*6)-Math.pow(uu/3.1,2)*300;cutPut(c,CI+'x285-zia-fly-loop.png',10,Math.floor(u*12),W*0.42,zy,false)}  /* fly up and out */
     const SW=[40,78,93,115,139,161,185,209,233,253,275,299,316,335,353,371,391,409,424,443,458,476,492,509,526,547,565,590,640,700,700,700,700,700],ox=-30,oy=-8;
     if(u>9.8&&u<15){const k=Math.min(33,Math.floor((u-9.8)*12)),txt=fimg('levels/train-tracks/zia/love-you-cloud.png'),tx=ox+200,ty=oy+60;
       if(txt){const rev=Math.max(0,Math.min(txt.width,ox+SW[k]-tx-6)),al=u<13.4?1:Math.max(0,1-(u-13.4)/1.6),drift=u>12.6?(u-12.6)*6:0;
