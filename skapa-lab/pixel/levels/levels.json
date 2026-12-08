@@ -1118,7 +1118,7 @@
     "start": 2.1,
     "steps": [
      {
-      "path": "preloaded/models/zeke/x328-walk.png",
+      "path": "preloaded/models/zeke/x330-side-walk.png",
       "frames": 8,
       "fps": 10,
       "dur": 2.6,
@@ -1130,7 +1130,8 @@
       "zoom": [
        1.7,
        1
-      ]
+      ],
+      "faceRight": true
      },
      {
       "path": "preloaded/models/zeke/x328-walk.png",

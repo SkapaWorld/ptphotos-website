@@ -1482,7 +1482,10 @@ const Levels=(()=>{
       let kk;
       if(step.zoom){kk=Math.round(raw*20)/20}/* smooth scale; the pull-out zoom is set at the top of drawIntroActor */
       else{const S=[.375,.5,.75,1];kk=S.reduce((m,v)=>Math.abs(v-raw)<Math.abs(m-raw)?v:m,S[0])}
-      if(kk<1){const sa=scaledActor(step.path,kk);if(sa){c.save();c.imageSmoothingEnabled=false;c.filter='none';c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(sx-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th);c.restore()}return}}
+      if(kk<1||step.faceRight){const sa=scaledActor(step.path,Math.min(1,kk));if(sa){c.save();c.imageSmoothingEnabled=false;c.filter='none';const dy=Math.round(y-sa.th);
+        if(step.faceRight){c.translate(Math.round(sx),0);c.scale(-1,1);c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(-sa.tw/2),dy,sa.tw,sa.th)}
+        else c.drawImage(sa.c,(fi%sa.n)*sa.tw,0,sa.tw,sa.th,Math.round(sx-sa.tw/2),dy,sa.tw,sa.th);
+        c.restore()}return}}
     const w=fw*k,h=sh.h*k,dx=(step.dx||0)*k;c.save();c.imageSmoothingEnabled=false;c.filter='none';
     /* prop: a piece of a later step's art (the skateboard waiting on the ground) drawn where that step will start, until it does */
     const pr=sc.prop;if(pr){let px=sc.x,py=sc.y,ps=0,pi=0;for(const s of sc.steps){if(pi===pr.step)break;px+=(s.vx||0)*s.dur;py+=(s.vy||0)*s.dur;ps+=s.dur;pi++}
