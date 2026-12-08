@@ -1339,14 +1339,18 @@ const Levels=(()=>{
         c.restore()}}
     for(const z of Z)z();if(C.fadeIn&&t<.6){c.fillStyle='rgba(0,0,0,'+(1-t/.6)+')';c.fillRect(0,0,W,H)}}
   function subwayRide(){if(L.run)endRun();if(L.cur.id!=='school'){pick('school').then(subwayRide);return}
-    $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
+    $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'school',hide:true};L.cam=-410;L.sel=-1;renderSel();cutHud('skip');draw()}
   function drawCut(c,W,H){const C=L.cut;if(!C)return;const t=(performance.now()-C.t0)/1000;c.save();c.filter='none';c.imageSmoothingEnabled=false;
-    if(C.stage==='school'){L.cam=0;
-      if(t<2.4){const p=ease(t/2.4);cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor(t*10),620-370*p,300,true)}
-      else if(t<3.4)cutPut(c,CZ+'r14-big-ramp-start.png',15,14-Math.min(9,Math.floor((t-2.4)*10)),250,300,true);
-      else if(t<7.2){const q=Math.min(1,(t-3.4)/3);cutPut(c,CZ+'x332-back-walk.png',8,Math.floor(t*10),250-87*q,300-95*q-(t>6.4?(t-6.4)*8:0),false,t>6.4?1-(t-6.4)/.8:1)}
-      if(t>7.2){c.fillStyle='rgba(0,0,0,'+Math.min(1,(t-7.2)/.8)+')';c.fillRect(0,0,W,H)}
-      if(t>8.0&&!C.switching){C.switching=true;pick('train-tracks').then(()=>{if(L.cut!==C)return;C.stage='train';C.t1=performance.now();C.cam=0;C.last=0;L.cam=0;$('lvPlay').checked=false})}
+    if(C.stage==='school'){L.cam=-410;const DX=572,DY=204;/* subway doors, centred on screen */
+      if(t<2.2){const p=ease(t/2.2);cutPut(c,CZ+'64-skating-no-shadow.png',6,Math.floor(t*10),940-(940-(DX+30))*p,300,true)}
+      else if(t<3.1)cutPut(c,CZ+'r14-big-ramp-start.png',15,14-Math.min(9,Math.floor((t-2.2)*11)),DX+30,300,true);
+      else{const walk=Math.min(1,(t-3.1)/1.5);                 /* step up to the doors */
+        const op=Math.max(0,Math.min(1,(t-4.5)/.5));           /* doors part into the dark */
+        if(op>0){const dw=Math.round(42*op);c.fillStyle='#05060a';c.fillRect(Math.round(DX-dw/2),DY-46,dw,44)}
+        const into=Math.max(0,t-5.0),al=t>5.2?Math.max(0,1-(t-5.2)/.8):1;   /* walk into the black */
+        cutPut(c,CZ+'x332-back-walk.png',8,Math.floor(t*10),DX,300-96*walk-into*7,false,al)}
+      if(t>6.4){c.fillStyle='rgba(0,0,0,'+Math.min(1,(t-6.4)/.9)+')';c.fillRect(0,0,W,H)}
+      if(t>7.4&&!C.switching){C.switching=true;pick('train-tracks').then(()=>{if(L.cut!==C)return;C.stage='train';C.t1=performance.now();C.cam=0;C.last=0;L.cam=0;$('lvPlay').checked=false})}
       c.restore();return}
     if(C.stage==='alley'){drawAlley(c,W,H,C);c.restore();return}
     if(C.stage==='paint'){drawPaint(c,W,H,C);c.restore();return}
