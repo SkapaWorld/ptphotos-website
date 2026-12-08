@@ -1450,9 +1450,7 @@ const Levels=(()=>{
   function drawFree(c,now,W,sp){const F=L.free,dt=Math.min(.1,(now-F.last)/1000);F.last=now;const A=F.area||[4640,5200,236,322];
     if(F.riding){airTrigger(F,now,sp);
       if(F.lineY!=null)F.y+=(F.lineY-F.y)*Math.min(1,dt*3.2);  /* on mount, glide up to the top line (the lane the game rides) */
-      const tk=skateAnim(F,now);
-      if(F.faceR&&!F.trick){cutPut(c,CZ+'69-skate-06.png',12,Math.floor(now/70)%12,F.rx,F.y,false);return}  /* clean right-facing skate (12f x 64px) */
-      cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}
+      const tk=skateAnim(F,now);cutPut(c,CZ+tk.path,tk.n,tk.fi,F.rx,F.y-(tk.oy||0),false);return}  /* front-facing skate/trick pose - the correct riding pose for moving right */
     if(F.kick!=null){
       if(F.faceR){/* right-facing kick onto the board (4f x 96px) */
         const f=Math.min(5,Math.floor((now-F.kick)/70));cutPut(c,CZ+'75-skate-kick-6.png',6,f,F.rx,F.y,false);
