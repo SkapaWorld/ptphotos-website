@@ -103,6 +103,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
             try {
                 const formData = new FormData(form);
+                // Also ping Paul on Telegram via n8n (Lead Catcher). Fire-and-forget: never blocks the email.
+                try { navigator.sendBeacon('https://automation.ptphotos.vegas/webhook/new-lead', formData); } catch (_) {}
                 const response = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     body: formData
