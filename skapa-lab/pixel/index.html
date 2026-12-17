@@ -1368,7 +1368,7 @@ const Levels=(()=>{
     if(st.kind===0)put(side,n,zx,fy-15);else if(st.kind===1)put(side,n,zx,fy-15,true);else if(st.kind===3)put(back,0,zx,fy-15);
     else{c.fillStyle=st.pi===0?'rgb(150,157,74)':st.pi===1?'rgb(30,30,34)':'rgb(205,224,120)';const cx=PX+Math.floor((MV.secA[st.si]+Math.min(MV.secB[st.si],147))/2);
       for(let i=0;i<8;i++){const h=(Math.imul(i,2654435761|0)^Math.imul(n,40503))>>>0;c.fillRect(cx-10+(h%10)*2,PY+12+((h>>>7)%20)*2,2,2)}
-      put(spray,st.k,zx,fy)}
+      put(spray,st.k<4?st.k:4+(st.k-4)%4,zx,fy)}
     if(C.fadeIn&&t<.6){c.fillStyle='rgba(0,0,0,'+(1-t/.6)+')';c.fillRect(0,0,W,H)}}
   function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);if(pc.mvp){L.cam=C.cam;drawPaintMvp(c,W,H,C,pl,pc);return}L.cam=C.cam;const t=(performance.now()-C.t0)/1000,fy=pc.paintFeet||219,pw=pc.w;
     let wx=Math.round(pl.x-L.cam*(street().speed||1));const ww=Math.max(worldW||W,W);wx=((wx%ww)+ww)%ww;if(wx>W)wx-=ww;
