@@ -2024,7 +2024,8 @@
      161,
      74
     ],
-    "orig": "levels/train-tracks/skapa-graffiti.png",
+    "orig": "levels/train-tracks/mvp/station-skapa-done.png",
+    "mvp": "levels/train-tracks/mvp/",
     "paintFeet": 205
    }
   ],

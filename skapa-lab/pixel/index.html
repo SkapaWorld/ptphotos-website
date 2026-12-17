@@ -1327,7 +1327,50 @@ const Levels=(()=>{
   const SPC={};function sprayTinted(path){const src=actorImg(path),sh=sheetByPath(path);if(!src)return null;const key=path+'|'+src.width;if(SPC[key])return SPC[key];
     const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);const id=x.getImageData(0,0,c.width,c.height),d=id.data;
     for(let i=0;i<d.length;i+=4){if(d[i+3]&&d[i+1]>180&&d[i]<60&&d[i+2]<60){const alt=((i>>2)*7)%3===0;d[i]=alt?143:157;d[i+1]=alt?144:163;d[i+2]=alt?101:78}}x.putImageData(id,0,0);return SPC[key]={c,n:sh.frames||8,fw:sh.w/(sh.frames||8),h:sh.h}}
-  function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);L.cam=C.cam;const t=(performance.now()-C.t0)/1000,fy=pc.paintFeet||219,pw=pc.w;
+  /* the station wall, exactly as the game (Unity SubwayRide.cs RenderPaint) plays it, from the game's own files in levels/train-tracks/mvp/:
+     12 steps a second; green SK / AP / A! (a little longer on SK), walk back, then black + highlights per section, drips late, stand, walk off right */
+  const MV={PX:122,PY:102,stop:[171,216,260],secA:[0,84,113],secB:[84,113,201],fillA:[35,84,113],fillB:[84,113,145],
+    drips:[[150,27,150,31,2],[33,30,37,39,0],[148,36,148,36,2],[42,51,45,57,0],[147,54,147,58,2],[50,57,50,58,0],[118,58,118,58,2],[81,59,81,59,0]]};
+  function mvBuild(){const T=[],S=MV.stop,n0=Math.floor((S[0]+30)/70*12),steps=[9,6,4];
+    for(let i=0;i<n0;i++)T.push({kind:0,x:-30+(S[0]+30)*i/n0});
+    for(let trip=0;trip<2;trip++){if(trip===1)for(let i=0;i<14;i++)T.push({kind:1,x:S[2]+(S[0]-S[2])*i/14});
+      for(let si=0;si<3;si++){if(si>0)for(let i=0;i<8;i++)T.push({kind:0,x:S[si-1]+(S[si]-S[si-1])*i/8});
+        let k=0;for(let pi=trip===0?0:1;pi<=(trip===0?0:2);pi++){const ns=steps[pi]+(si===0&&pi===0?6:0);
+          for(let b=0;b<ns;b++)T.push({kind:2,x:S[si],si,pi,k:k++,on:b%2===0||b>=ns-2})}}}
+    const standAt=T.length;for(let i=0;i<7;i++)T.push({kind:3,x:S[2]});
+    const F=[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]],Lz=[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]];
+    T.forEach((s,i)=>{if(s.kind===2){if(F[s.si][s.pi]<0)F[s.si][s.pi]=i;Lz[s.si][s.pi]=i}});
+    return MV.tl={T,F,L:Lz,dripAt:[F[1][1],F[2][1],standAt]}}
+  function mvData(im){if(!im._d){const k=document.createElement('canvas');k.width=im.width;k.height=im.height;const kx=k.getContext('2d');kx.drawImage(im,0,0);im._d=kx.getImageData(0,0,im.width,im.height).data}return im._d}
+  function drawPaintMvp(c,W,H,C,pl,pc){const dir=pc.mvp,g=n=>fimg(dir+n+'.png'),t=(performance.now()-C.t0)/1000,tl=MV.tl||mvBuild(),n=Math.floor(t*12),ox=pl.x-136,oy=pl.y-99,PX=MV.PX+ox,PY=MV.PY+oy,fy=pc.paintFeet||205;
+    const fill=g('wall-fill'),line=g('wall-line'),hi=g('wall-hi'),dr=g('wall-drips'),side=g('zeke-side'),back=g('zeke-back'),spray=g('zeke-spray'),done=g('wall-done');
+    const cols=(im,a,b)=>{if(im&&b>a)c.drawImage(im,a,0,b-a,im.height,PX+a,PY,b-a,im.height)};
+    const put=(im,fi,x,y,flip)=>{if(!im)return;const fw=im.width/8,f=((fi%8)+8)%8,dx=Math.round(x-fw/2),dy=Math.round(y-im.height);c.save();if(flip){c.translate(dx+fw,dy);c.scale(-1,1);c.drawImage(im,f*fw,0,fw,im.height,0,0,fw,im.height)}else c.drawImage(im,f*fw,0,fw,im.height,dx,dy,fw,im.height);c.restore()};
+    if(n>=tl.T.length){if(done)c.drawImage(done,PX,PY);const px=MV.stop[2]+ox,out=t-tl.T.length/12;
+      const fin=cb=>{C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();cb()})};
+      if(C.next){put(back,0,px,fy-15);if(!C.done)fin(()=>C.next(px-20))}
+      else if(out<1.6)put(side,Math.floor(t*12),px+out*90,fy-15);
+      else if(!C.done)fin(()=>{L.cut=null;cutHud(false);draw()});
+      return}
+    const st=tl.T[n];
+    if(fill)for(let si=0;si<3;si++){if(n>tl.L[si][0]){cols(fill,MV.secA[si],MV.secB[si]);continue}
+      if(st.kind!==2||st.pi!==0||st.si!==si)continue;
+      const band=12,e=MV.fillA[si]+Math.floor((st.k+1)/(tl.L[si][0]-tl.F[si][0]+1)*(MV.fillB[si]-MV.fillA[si]+band)),solid=Math.min(e-band,MV.secB[si]);
+      if(solid>MV.secA[si])cols(fill,MV.secA[si],solid);
+      const D=mvData(fill),fw=fill.width;
+      for(let kk=0;kk<band;kk++){const cc=e-1-kk;if(cc<MV.secA[si]||cc>=MV.secB[si]||cc<0||cc>=fw)continue;let dens=(kk+1)/band;dens=dens*dens*1.15;
+        for(let y=0;y<fill.height;y++){const j=(y*fw+cc)*4;if(!D[j+3])continue;const h=(Math.imul(cc,73856093)^Math.imul(y,19349663)^Math.imul(n,83492791))>>>0;if((h%1000)/1000>dens)continue;
+          c.fillStyle='rgb('+D[j]+','+D[j+1]+','+D[j+2]+')';c.fillRect(PX+cc,PY+y,1,1)}}}
+    for(let pi=1;pi<=2;pi++)for(let si=0;si<3;si++)if(n>tl.L[si][pi]||(st.kind===2&&st.pi===pi&&st.si===si&&st.on))cols(pi===1?line:hi,MV.secA[si],MV.secB[si]);
+    if(dr)for(const d of MV.drips){const si=d[4];if(n<=tl.L[si][1])continue;const gk=Math.max(0,Math.min(1,(n-tl.dripAt[si])/6)),rows=Math.round(gk*(d[3]-d[1]+1));if(rows<=0)continue;
+      c.drawImage(dr,d[0],d[1],d[2]-d[0]+1,rows,PX+d[0],PY+d[1],d[2]-d[0]+1,rows)}
+    const zx=Math.floor(Math.floor(st.x)/2)*2+ox;
+    if(st.kind===0)put(side,n,zx,fy-15);else if(st.kind===1)put(side,n,zx,fy-15,true);else if(st.kind===3)put(back,0,zx,fy-15);
+    else{c.fillStyle=st.pi===0?'rgb(150,157,74)':st.pi===1?'rgb(30,30,34)':'rgb(205,224,120)';const cx=PX+Math.floor((MV.secA[st.si]+Math.min(MV.secB[st.si],147))/2);
+      for(let i=0;i<8;i++){const h=(Math.imul(i,2654435761|0)^Math.imul(n,40503))>>>0;c.fillRect(cx-10+(h%10)*2,PY+12+((h>>>7)%20)*2,2,2)}
+      put(spray,st.k,zx,fy)}
+    if(C.fadeIn&&t<.6){c.fillStyle='rgba(0,0,0,'+(1-t/.6)+')';c.fillRect(0,0,W,H)}}
+  function drawPaint(c,W,H,C){const pl=C.pl,pc=piece(pl);if(pc.mvp){L.cam=C.cam;drawPaintMvp(c,W,H,C,pl,pc);return}L.cam=C.cam;const t=(performance.now()-C.t0)/1000,fy=pc.paintFeet||219,pw=pc.w;
     let wx=Math.round(pl.x-L.cam*(street().speed||1));const ww=Math.max(worldW||W,W);wx=((wx%ww)+ww)%ww;if(wx>W)wx-=ww;
     const sp3=[.22,.5,.77].map(k=>Math.round(pw*k)),segs=[[sp3[0],[0,1,2]],[sp3[1],[3,4,5]],[sp3[2],[6,7]]],step=.7,clip=.8,from=C.zx0!=null?C.zx0:wx-110,walk0=Math.max(.8,Math.abs(wx+sp3[0]-from)/70);
     /* timeline: walk in, then for each spot: (walk there) spray its clips */
