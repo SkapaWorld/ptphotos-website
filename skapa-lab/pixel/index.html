@@ -1312,7 +1312,7 @@ const Levels=(()=>{
     $('lvPlay').checked=false;L.cut={t0:performance.now(),stage:'alley',skip:['Train'],x0:x0==null?110:x0,next:arguments[1]};L.cam=0;L.sel=-1;renderSel();cutHud('skip');draw()}
   function drawAlley(c,W,H,C){const A=L.cur.alley||{x:392,y:196,ex:398,ey:173},t=(performance.now()-C.t0)/1000;L.cam=0;
     const d1=Math.max(.5,(A.x-C.x0)/62);
-    if(t<d1){const x=C.x0+(A.x-C.x0)*(t/d1);cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),x,A.y,false);return}
+    if(t<d1){const x=C.x0+(A.x-C.x0)*(t/d1);cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),x,A.y+((Math.floor(t*12)&3)<2?-1:0),false);return}
     const u=t-d1,dur=6,p=Math.min(1,u/dur),steps=[1,.75,.5,.375],k=steps[Math.min(3,Math.floor(p*4))];
     const x=A.x+(A.ex-A.x)*p,y=A.y+(A.ey-A.y)*(1-Math.pow(1-p,1.4)),sa=scaledActor(CZ+'x332-back-walk.png',k);
     if(sa){const f=p<1?Math.floor(u*10*Math.max(.6,k))%sa.n:0;c.drawImage(sa.c,f*sa.tw,0,sa.tw,sa.th,Math.round(x-sa.tw/2),Math.round(y-sa.th),sa.tw,sa.th)}
@@ -1332,13 +1332,13 @@ const Levels=(()=>{
     const sp3=[.22,.5,.77].map(k=>Math.round(pw*k)),segs=[[sp3[0],[0,1,2]],[sp3[1],[3,4,5]],[sp3[2],[6,7]]],step=.7,clip=.8,from=C.zx0!=null?C.zx0:wx-110,walk0=Math.max(.8,Math.abs(wx+sp3[0]-from)/70);
     /* timeline: walk in, then for each spot: (walk there) spray its clips */
     let tt=t,zx=wx-110,shown=null,reveal=0,spraying=false;const Z=[];
-    if(tt<walk0){zx=from+(wx+sp3[0]-from)*(tt/walk0);const back=wx+sp3[0]<from;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,back))}
+    if(tt<walk0){zx=from+(wx+sp3[0]-from)*(tt/walk0);const back=wx+sp3[0]<from;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15+((Math.floor(t*12)&3)<2?-1:0),back))}
     else{tt-=walk0;let px=wx+sp3[0],done=0,tot=8;
       for(let si=0;si<segs.length&&shown==null;si++){const [ox,cl]=segs[si],tx=wx+ox;
-        if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);reveal=done/tot;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15,false));shown=1;break}tt-=step}
+        if(si>0){if(tt<step){zx=px+(tx-px)*(tt/step);reveal=done/tot;Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),zx,fy-15+((Math.floor(t*12)&3)<2?-1:0),false));shown=1;break}tt-=step}
         px=tx;const len=cl.length*clip;if(tt<len){spraying=true;const sf=Math.floor(tt*12)%8;Z.push(()=>cutPut(c,CZ+'x298-zeke-spray-01.png',8,sf,tx,fy,false));reveal=(done+tt/clip)/tot;shown=1;break}tt-=len;done+=cl.length}
       if(shown==null){reveal=1;const out=tt;if(C.next&&!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();C.next(px)})}
-        if(C.next){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,0,px,fy-15,false))}else if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15,false))}
+        if(C.next){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,0,px,fy-15,false))}else if(out<1.6){Z.push(()=>cutPut(c,CZ+'x330-side-walk.png',8,Math.floor(t*12),px+out*90,fy-15+((Math.floor(t*12)&3)<2?-1:0),false))}
         else if(!C.done){C.done=true;pl.blank=false;pl.art={kind:'img',src:pc.orig,full:true};bakeArt(pl).then(()=>{save();L.cut=null;cutHud(false);draw()})}}}
     /* the graffiti so far: solid behind him, and a dusty edge where the can is working, its pixels flickering on and off like spray mist */
     const og=fimg(pc.orig);if(og&&reveal>0){const f=pc.face,rx=f[0]+Math.round(f[2]*Math.min(1,reveal)),band=(spraying&&reveal<1)?22:0,solid=Math.max(0,rx-band);
