@@ -1327,9 +1327,9 @@ const Levels=(()=>{
   const SPC={};function sprayTinted(path){const src=actorImg(path),sh=sheetByPath(path);if(!src)return null;const key=path+'|'+src.width;if(SPC[key])return SPC[key];
     const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);const id=x.getImageData(0,0,c.width,c.height),d=id.data;
     for(let i=0;i<d.length;i+=4){if(d[i+3]&&d[i+1]>180&&d[i]<60&&d[i+2]<60){const alt=((i>>2)*7)%3===0;d[i]=alt?143:157;d[i+1]=alt?144:163;d[i+2]=alt?101:78}}x.putImageData(id,0,0);return SPC[key]={c,n:sh.frames||8,fw:sh.w/(sh.frames||8),h:sh.h}}
-  /* the station wall, exactly as the game (Unity SubwayRide.cs RenderPaint) plays it, from the game's own files in levels/train-tracks/mvp/:
+  /* the station wall, exactly as the game (Unity SubwayRide.cs RenderPaint) plays it, from the game's own art, packed into two sheets in levels/train-tracks/mvp/ (wall-layers.png = fill, line, drips, highlights, finished; zeke.png = side walk, back, spray):
      12 steps a second; green SK / AP / A! (a little longer on SK), walk back, then black + highlights per section, drips late, stand, walk off right */
-  const MV={PX:122,PY:102,stop:[171,216,260],secA:[0,84,113],secB:[84,113,201],fillA:[35,84,113],fillB:[84,113,145],
+  const MV={at:{'wall-fill':['wall-layers',0,0,201,66],'wall-line':['wall-layers',0,66,201,66],'wall-drips':['wall-layers',0,132,201,66],'wall-hi':['wall-layers',0,198,201,66],'wall-done':['wall-layers',0,264,201,66],'zeke-side':['zeke',0,0,512,64],'zeke-back':['zeke',0,64,512,64],'zeke-spray':['zeke',0,128,720,90]},PX:122,PY:102,stop:[171,216,260],secA:[0,84,113],secB:[84,113,201],fillA:[35,84,113],fillB:[84,113,145],
     drips:[[150,27,150,31,2],[33,30,37,39,0],[148,36,148,36,2],[42,51,45,57,0],[147,54,147,58,2],[50,57,50,58,0],[118,58,118,58,2],[81,59,81,59,0]]};
   function mvBuild(){const T=[],S=MV.stop,n0=Math.floor((S[0]+30)/70*12),steps=[9,6,4];
     for(let i=0;i<n0;i++)T.push({kind:0,x:-30+(S[0]+30)*i/n0});
@@ -1342,7 +1342,7 @@ const Levels=(()=>{
     T.forEach((s,i)=>{if(s.kind===2){if(F[s.si][s.pi]<0)F[s.si][s.pi]=i;Lz[s.si][s.pi]=i}});
     return MV.tl={T,F,L:Lz,dripAt:[F[1][1],F[2][1],standAt]}}
   function mvData(im){if(!im._d){const k=document.createElement('canvas');k.width=im.width;k.height=im.height;const kx=k.getContext('2d');kx.drawImage(im,0,0);im._d=kx.getImageData(0,0,im.width,im.height).data}return im._d}
-  function drawPaintMvp(c,W,H,C,pl,pc){const dir=pc.mvp,g=n=>fimg(dir+n+'.png'),t=(performance.now()-C.t0)/1000,tl=MV.tl||mvBuild(),n=Math.floor(t*12),ox=pl.x-136,oy=pl.y-99,PX=MV.PX+ox,PY=MV.PY+oy,fy=pc.paintFeet||205;
+  function drawPaintMvp(c,W,H,C,pl,pc){const dir=pc.mvp,g=n=>{const q=MV.at[n],im=fimg(dir+q[0]+'.png');if(!im)return null;const key='_'+n;if(!im[key]){const k=document.createElement('canvas');k.width=q[3];k.height=q[4];k.getContext('2d').drawImage(im,q[1],q[2],q[3],q[4],0,0,q[3],q[4]);im[key]=k}return im[key]},t=(performance.now()-C.t0)/1000,tl=MV.tl||mvBuild(),n=Math.floor(t*12),ox=pl.x-136,oy=pl.y-99,PX=MV.PX+ox,PY=MV.PY+oy,fy=pc.paintFeet||205;
     const fill=g('wall-fill'),line=g('wall-line'),hi=g('wall-hi'),dr=g('wall-drips'),side=g('zeke-side'),back=g('zeke-back'),spray=g('zeke-spray'),done=g('wall-done');
     const cols=(im,a,b)=>{if(im&&b>a)c.drawImage(im,a,0,b-a,im.height,PX+a,PY,b-a,im.height)};
     const put=(im,fi,x,y,flip)=>{if(!im)return;const fw=im.width/8,f=((fi%8)+8)%8,dx=Math.round(x-fw/2),dy=Math.round(y-im.height);c.save();if(flip){c.translate(dx+fw,dy);c.scale(-1,1);c.drawImage(im,f*fw,0,fw,im.height,0,0,fw,im.height)}else c.drawImage(im,f*fw,0,fw,im.height,dx,dy,fw,im.height);c.restore()};
